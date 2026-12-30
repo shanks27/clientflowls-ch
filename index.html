@@ -202,7 +202,7 @@
   .offer.featured .offer-note b{color:#e9c987}
   .offer .btn{width:100%}
   .offers-note{text-align:center;color:var(--muted);max-width:720px;margin:44px auto 0;font-size:.95rem}
-  /* Mini-site add-on band */
+  /* Site vitrine add-on band */
   .site-band{background:#fff;border-bottom:1px solid var(--line)}
   .site-band-inner{
     display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;
@@ -679,15 +679,15 @@
     </div>
   </section>
 
-  <!-- Mini-site add-on -->
-  <section class="site-band" id="mini-site" aria-labelledby="mini-site-titre" style="padding:0">
+  <!-- Site vitrine add-on -->
+  <section class="site-band" id="site-vitrine" aria-labelledby="site-vitrine-titre" style="padding:0">
     <div class="wrap site-band-inner">
       <div class="reveal">
         <p class="eyebrow">Option · Sans site aujourd’hui</p>
-        <h2 id="mini-site-titre">Pas de site&nbsp;? <span class="serif">On vous en fait un.</span></h2>
-        <p>Un mini-site joli et professionnel, en une seule page, qui présente votre entreprise et transforme les visites en demandes. Il s’ajoute à l’offre que vous choisissez — le système ClientFlowLS se branche directement dessus.</p>
+        <h2 id="site-vitrine-titre">Pas de site&nbsp;? <span class="serif">On vous en fait un.</span></h2>
+        <p>Pas encore de site, ou un site daté&nbsp;? On crée votre site vitrine professionnel&nbsp;: une page claire avec vos services, vos horaires, vos coordonnées et la prise de rendez-vous intégrée. Il s’ajoute à l’offre que vous choisissez — le système ClientFlowLS se branche directement dessus.</p>
         <p class="site-price"><b>500&nbsp;CHF</b><span>paiement unique — pas d’abonnement en plus</span></p>
-        <a class="btn btn-ghost" href="#demo" data-site-option="1">Ajouter le mini-site à ma demande</a>
+        <a class="btn btn-ghost" href="#demo" data-site-option="1">Ajouter le site vitrine à ma demande</a>
       </div>
       <ul class="site-list reveal">
         <li><b>Présentation</b> de votre entreprise, en une page claire et soignée</li>
@@ -829,7 +829,7 @@
         </details>
         <details>
           <summary>Je n’ai pas de site internet, ça marche quand même&nbsp;?</summary>
-          <p>Oui. Le système fonctionne avec votre fiche Google, WhatsApp ou votre email, et un lien de rendez-vous. Et si vous voulez une présence en ligne propre, on vous fait un mini-site one-page pour 500 CHF en paiement unique&nbsp;: présentation, services, horaires, contact, bouton WhatsApp, rendez-vous et avis Google intégrés, avec le chatbot branché dessus.</p>
+          <p>Oui. Le système fonctionne avec votre fiche Google, WhatsApp ou votre email, et un lien de rendez-vous. Pas encore de site, ou un site daté&nbsp;? On crée votre site vitrine professionnel&nbsp;: une page claire avec vos services, vos horaires, vos coordonnées et la prise de rendez-vous intégrée — 500 CHF, paiement unique, avec le chatbot branché dessus.</p>
         </details>
         <details>
           <summary>Les résultats sont-ils garantis&nbsp;?</summary>
@@ -949,7 +949,7 @@
           <label for="f-site">Votre site internet</label>
           <select id="f-site" name="site">
             <option selected>J’ai déjà un site</option>
-            <option>Pas de site — je veux le mini-site one-page (500 CHF, paiement unique)</option>
+            <option>Pas de site — je veux le site vitrine (500 CHF, paiement unique)</option>
             <option>Pas de site — pas pour le moment</option>
           </select>
         </div>
@@ -1715,7 +1715,7 @@
     });
   });
 
-  /* Mini-site button: preselect the website option in the form */
+  /* Site vitrine button: preselect the website option in the form */
   document.querySelectorAll("[data-site-option]").forEach(function(btn){
     btn.addEventListener("click", function(){
       document.getElementById("f-site").selectedIndex = 1;
