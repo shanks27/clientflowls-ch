@@ -444,10 +444,11 @@
   }
   @media (max-width:640px){
     .wrap{padding:0 20px}
-    .nav{gap:10px}
+    .nav{gap:8px;flex-wrap:wrap;row-gap:6px;padding-top:8px;padding-bottom:8px;min-height:0}
     .brand{font-size:.92rem}
-    .lang-btn{padding:7px 9px;font-size:.8rem}
-    .nav .btn-nav{padding:11px 13px;font-size:.88rem}
+    .lang-switch{order:3}
+    .lang-btn{padding:6px 10px;font-size:.78rem;min-height:32px}
+    .nav .btn-nav{padding:11px 13px;font-size:.88rem;margin-left:auto}
     .hero-stats{grid-template-columns:1fr 1fr;gap:22px;margin-top:48px}
     .hero-ctas .btn{width:100%}
     .step-grid{grid-template-columns:1fr;gap:30px}
@@ -498,9 +499,11 @@
       <a href="#demo-live" data-i18n="navDemo">Démo par offre</a>
       <a href="#faq" data-i18n="navFaq">FAQ</a>
     </nav>
-    <div class="lang-switch" role="group" aria-label="Langue / Language">
+    <div class="lang-switch" role="group" aria-label="Langue / Language / Sprache / Lingua">
       <button type="button" class="lang-btn" data-lang-btn="fr" aria-pressed="true">FR</button>
       <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+      <button type="button" class="lang-btn" data-lang-btn="de" aria-pressed="false">DE</button>
+      <button type="button" class="lang-btn" data-lang-btn="it" aria-pressed="false">IT</button>
     </div>
     <a class="btn btn-bronze btn-nav" href="#demo-live" data-i18n="navCta">Voir la démo</a>
   </div>
@@ -994,9 +997,11 @@
     <a class="brand" href="#top">CLIENTFLOW&nbsp;LS</a>
     <p data-i18n="footP">Système clients pour PME locales · Suisse · Paiement par Stripe</p>
     <p><a href="#offres" data-i18n="footOffers">Offres</a> &nbsp;·&nbsp; <a href="#exemples" data-i18n="footExamples">Exemples</a> &nbsp;·&nbsp; <a href="#faq" data-i18n="footFaq">FAQ</a> &nbsp;·&nbsp; <a href="#demo-live" data-i18n="footDemo">Démo par offre</a> &nbsp;·&nbsp; <a href="#demo" data-i18n="footBook">Réserver</a></p>
-    <div class="lang-switch" role="group" aria-label="Langue / Language">
+    <div class="lang-switch" role="group" aria-label="Langue / Language / Sprache / Lingua">
       <button type="button" class="lang-btn" data-lang-btn="fr" aria-pressed="true">FR</button>
       <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+      <button type="button" class="lang-btn" data-lang-btn="de" aria-pressed="false">DE</button>
+      <button type="button" class="lang-btn" data-lang-btn="it" aria-pressed="false">IT</button>
     </div>
   </div>
 </footer>
@@ -1009,9 +1014,16 @@
   var LANG = "fr";
   var UI = {
     fr: { step: "Étape", of: "sur", next: "Étape suivante →", done: "Démo terminée ✓", prev: "← Précédent", cta: "Réserver ma démo de 15 min — offre " },
-    en: { step: "Step", of: "of", next: "Next step →", done: "Demo complete ✓", prev: "← Previous", cta: "Book my 15-min demo — plan " }
+    en: { step: "Step", of: "of", next: "Next step →", done: "Demo complete ✓", prev: "← Previous", cta: "Book my 15-min demo — plan " },
+    de: { step: "Schritt", of: "von", next: "Nächster Schritt →", done: "Demo abgeschlossen ✓", prev: "← Zurück", cta: "Meine 15-Min.-Demo buchen — Angebot " },
+    it: { step: "Passo", of: "di", next: "Passo successivo →", done: "Demo completata ✓", prev: "← Indietro", cta: "Prenota la mia demo di 15 min — offerta " }
   };
-  var COPY_STR = { fr: ["Copié ✓", "Copier le message"], en: ["Copied ✓", "Copy the message"] };
+  var COPY_STR = {
+    fr: ["Copié ✓", "Copier le message"],
+    en: ["Copied ✓", "Copy the message"],
+    de: ["Kopiert ✓", "Nachricht kopieren"],
+    it: ["Copiato ✓", "Copia il messaggio"]
+  };
   var FS = {
     fr: {
       error: "Merci de remplir le nom de l’entreprise, votre nom et un email valide.",
@@ -1044,6 +1056,38 @@
       situation: "My situation:",
       closing: "Please suggest a few time slots.",
       regards: "Kind regards,"
+    },
+    de: {
+      error: "Bitte geben Sie den Firmennamen, Ihren Namen und eine gültige E-Mail-Adresse an.",
+      subject: "ClientFlowLS — Anfrage für eine 15-Min.-Demo (",
+      subjectLabel: "Betreff: ",
+      hello: "Guten Tag,",
+      intro: "Ich wünsche eine 15-minütige ClientFlowLS-Demo.",
+      entreprise: "Firma: ",
+      nom: "Name: ",
+      email: "E-Mail: ",
+      tel: "Telefon: ",
+      offre: "Angebot, das mich interessiert: ",
+      site: "Website: ",
+      situation: "Meine Situation:",
+      closing: "Bitte schlagen Sie mir einige Termine vor.",
+      regards: "Freundliche Grüsse,"
+    },
+    it: {
+      error: "Inserite il nome dell'azienda, il vostro nome e un indirizzo e-mail valido.",
+      subject: "ClientFlowLS — richiesta di demo di 15 min (",
+      subjectLabel: "Oggetto: ",
+      hello: "Buongiorno,",
+      intro: "Desidero una demo ClientFlowLS di 15 minuti.",
+      entreprise: "Azienda: ",
+      nom: "Nome: ",
+      email: "E-mail: ",
+      tel: "Telefono: ",
+      offre: "Offerta che mi interessa: ",
+      site: "Sito web: ",
+      situation: "La mia situazione:",
+      closing: "Vi prego di propormi alcuni orari.",
+      regards: "Cordiali saluti,"
     }
   };
 
@@ -1311,10 +1355,27 @@
   var demoStepsEl = document.getElementById("demo-steps");
   var demoTradeBtns = Array.prototype.slice.call(document.querySelectorAll(".demo-trade"));
   var demoOfferBtns = Array.prototype.slice.call(document.querySelectorAll(".demo-offer"));
+  function demoData(){
+    if (LANG === "en") { return { trades: DEMO_TRADES_EN, offers: DEMO_OFFERS_EN, stepsFn: demoStepsEN }; }
+    if (LANG === "de") { return { trades: DEMO_TRADES_DE, offers: DEMO_OFFERS_DE, stepsFn: demoStepsDE }; }
+    if (LANG === "it") { return { trades: DEMO_TRADES_IT, offers: DEMO_OFFERS_IT, stepsFn: demoStepsIT }; }
+    return { trades: DEMO_TRADES, offers: DEMO_OFFERS, stepsFn: demoSteps };
+  }
+  function currentExamples(){
+    if (LANG === "en") { return EXAMPLES_EN; }
+    if (LANG === "de") { return EXAMPLES_DE; }
+    if (LANG === "it") { return EXAMPLES_IT; }
+    return EXAMPLES;
+  }
+  function currentOfferWhen(){
+    if (LANG === "en") { return OFFER_WHEN_EN; }
+    if (LANG === "de") { return OFFER_WHEN_DE; }
+    if (LANG === "it") { return OFFER_WHEN_IT; }
+    return OFFER_WHEN;
+  }
   function renderDemo(){
-    var steps = LANG === "en"
-      ? demoStepsEN(DEMO_TRADES_EN[demoTrade], demoOffer)
-      : demoSteps(DEMO_TRADES[demoTrade], demoOffer);
+    var dd = demoData();
+    var steps = dd.stepsFn(dd.trades[demoTrade], demoOffer);
     if (demoIdx > steps.length - 1) { demoIdx = steps.length - 1; }
     var step = steps[demoIdx];
     demoStepsEl.innerHTML = steps.map(function(st, i){
@@ -1352,7 +1413,7 @@
     document.getElementById("demo-cta-link").textContent =
       UI[LANG].cta + demoOffer;
     document.getElementById("demo-summary").innerHTML =
-      (LANG === "en" ? DEMO_OFFERS_EN : DEMO_OFFERS)[demoOffer].summary;
+      dd.offers[demoOffer].summary;
     demoTradeBtns.forEach(function(b){
       b.setAttribute("aria-pressed", b.getAttribute("data-trade") === demoTrade ? "true" : "false");
     });
@@ -1383,9 +1444,8 @@
     if (demoIdx > 0) { demoIdx--; renderDemo(); }
   });
   document.getElementById("demo-next").addEventListener("click", function(){
-    var total = (LANG === "en"
-      ? demoStepsEN(DEMO_TRADES_EN[demoTrade], demoOffer)
-      : demoSteps(DEMO_TRADES[demoTrade], demoOffer)).length;
+    var dd = demoData();
+    var total = dd.stepsFn(dd.trades[demoTrade], demoOffer).length;
     if (demoIdx < total - 1) { demoIdx++; renderDemo(); }
   });
   renderDemo();
@@ -1726,9 +1786,9 @@
   var currentBiz = "garage";
   var currentOffer = 1;
   function showExample(){
-    var biz = (LANG === "en" ? EXAMPLES_EN : EXAMPLES)[currentBiz];
+    var biz = currentExamples()[currentBiz];
     var s = biz.offers[currentOffer];
-    document.getElementById("sc-when").textContent = biz.label + " · " + (LANG === "en" ? OFFER_WHEN_EN : OFFER_WHEN)[currentOffer];
+    document.getElementById("sc-when").textContent = biz.label + " · " + currentOfferWhen()[currentOffer];
     document.getElementById("sc-title").textContent = s.title;
     document.getElementById("sc-body").textContent = s.body;
     document.getElementById("sc-body2").textContent = s.body2;
@@ -2651,6 +2711,1580 @@
     ]}
   };
 
+  /* ================= German content ================= */
+  var META_DE = "ClientFlowLS — Google-Bewertungen, sofortige automatische Antworten auf Ihrer Website, per WhatsApp und E-Mail, Online-Buchung, Erinnerungen und ein Monatsabonnement, das automatisch per Karte über Stripe abgebucht wird — für lokale KMU. Sehen Sie den Service in Aktion, Angebot für Angebot.";
+  var I18N_DE = {
+    brandTag: "· Kundensystem für KMU",
+    navOffers: "Angebote",
+    navExamples: "Beispiele",
+    navDemo: "Demo pro Angebot",
+    navFaq: "FAQ",
+    navCta: "Demo ansehen",
+    heroH1: "Verlieren Sie keine <span class=\"serif\">Kunden</span> mehr.",
+    heroSub: "Google-Bewertungen, sofortige automatische Antworten auf Ihrer Website, per WhatsApp und E-Mail, Online-Buchung und Terminerinnerungen: ein einfaches System, für Sie installiert, das weiterarbeitet, auch wenn Sie beschäftigt — oder geschlossen — sind.",
+    heroCta1: "Den Service in Aktion sehen",
+    heroCta2: "Angebote ansehen",
+    heroNote: "Anklickbare Demo unten, Angebot für Angebot — der Service in Aktion, nicht die Installation. Ohne Verpflichtung; Ihr Abonnement wird jeden Monat automatisch per Karte über Stripe abgebucht.",
+    phoneBiz: "Ihr Salon",
+    phoneWhen: "Samstag · 18:12 Uhr",
+    phoneMsg1: "Guten Tag, hätten Sie nächsten Samstag einen Termin für einen Haarschnitt?<span class=\"time\">18:12 Uhr</span>",
+    phoneMsg2: "Guten Tag, sehr gerne. Am Samstag sind noch 10:00 Uhr oder 14:30 Uhr frei. Was passt Ihnen besser?<span class=\"time\">Automatische Antwort · 18:12 Uhr</span>",
+    phoneMsg3: "10:00 Uhr, perfekt.<span class=\"time\">18:14 Uhr</span>",
+    phoneMsg4: "Notiert: Samstag, 10:00 Uhr. Sie erhalten am Vortag eine Erinnerung. Bis Samstag!<span class=\"time\">18:14 Uhr</span>",
+    phoneRdvB: "Termin im Kalender eingetragen",
+    phoneRdvSpan: "Automatische Erinnerung am Vortag",
+    phoneCaption: "<b>Illustratives Beispiel.</b> Der Salon ist geschlossen, die Kundin ist trotzdem gebucht.",
+    stat1b: "Sofort",
+    stat1s: "automatische Antwort auf schriftliche Anfragen",
+    stat2b: "24/7",
+    stat2s: "abends, an Wochenenden und Feiertagen",
+    stat3b: "Unter 2 Std.",
+    stat3s: "Installationszeit, sobald die Zugänge bereit sind",
+    stat4b: "Stripe",
+    stat4s: "Monatsabo wird automatisch per Karte abgebucht",
+    catLabel: "<b>Ihr Beruf?</b> 16 Beispiele in 4 Kategorien — klicken Sie auf Ihren.",
+    cat1: "<b>Auto &amp; Handwerk</b> <span>6 Berufe <span class=\"arrow\" aria-hidden=\"true\">→</span></span>",
+    cat2: "<b>Gesundheit &amp; Fitness</b> <span>5 Berufe <span class=\"arrow\" aria-hidden=\"true\">→</span></span>",
+    cat3: "<b>Handel &amp; Alltag</b> <span>2 Berufe <span class=\"arrow\" aria-hidden=\"true\">→</span></span>",
+    cat4: "<b>Beratung &amp; Immobilien</b> <span>3 Berufe <span class=\"arrow\" aria-hidden=\"true\">→</span></span>",
+    probEyebrow: "Das Problem",
+    probH2: "Eine unbeantwortete Anfrage <span class=\"serif\">kommt nicht zurück.</span>",
+    probP: "Ihre Kunden schreiben, wenn es ihnen passt — oft abends, auf Ihrer Website, per WhatsApp oder E-Mail — während Sie arbeiten oder geschlossen haben. Müssen sie bis zum nächsten Tag warten, haben sie längst bei einem Mitbewerber angefragt.",
+    loss1When: "Sonntag, 21:00 Uhr",
+    loss1H: "Die Anfrage am Abend",
+    loss1P: "Ein Interessent schreibt auf Ihrer Website oder per WhatsApp. Niemand antwortet vor Montagmorgen. Ihr Mitbewerber hat innert einer Minute geantwortet.",
+    loss2When: "Nach jeder Leistung",
+    loss2H: "Die nie angefragte Bewertung",
+    loss2P: "Der Kunde geht zufrieden — aber niemand bittet ihn um eine Google-Bewertung. Ihre Note stagniert, und die nächsten Kunden wählen den besser bewerteten Betrieb.",
+    loss3When: "5 Tage später",
+    loss3H: "Die Offerte ohne Nachfassung",
+    loss3P: "Offerte gesendet, dann Funkstille. Ohne Nachfassung unterschreibt dieser fast gewonnene Kunde anderswo — obwohl er greifbar nahe war.",
+    offEyebrow: "Die Angebote",
+    offH2: "Drei Stufen. Ein <span class=\"serif\">Ziel.</span>",
+    offHeadP: "Beginnen Sie mit Ihrem Ruf — oder decken Sie die ganze Kundenreise ab. Einmalige Installation, danach ein Monatsabonnement, das automatisch per Karte über Stripe abgebucht wird.",
+    o1kicker: "Angebot 1",
+    o1h: "Google-Bewertungen",
+    o1for: "Für einen einfachen Start: Ihr Ruf auf Google — und sonst nichts.",
+    o1per: "/ Monat",
+    o1install: "Einmalige Installation: <b>790 CHF</b>",
+    o1li1: "<b>Automatische Anfragen für Google-Bewertungen</b> nach jedem Termin",
+    o1li2: "<b>Direktlink und QR-Code</b> zum Vorzeigen an Ihre Kunden",
+    o1li3: "<b>Antworten auf Bewertungen</b>, in Ihrem Ton",
+    o1note: "<b>Ideal, wenn</b> Sie starten und zuerst einen Google-Eintrag wollen, der Vertrauen schafft.",
+    o1btn: "Angebot 1 wählen",
+    o2badge: "Empfohlen",
+    o2kicker: "Angebot 2",
+    o2h: "Keine Kunden verlieren",
+    o2for: "Alles, was Sie brauchen, um keine schriftliche Anfrage mehr zu verlieren — und Ihre Agenda zu füllen.",
+    o2per: "/ Monat",
+    o2install: "Einmalige Installation: <b>1'690 CHF</b>",
+    o2li1: "<b>Alles aus Angebot 1 inklusive</b> — automatische Anfragen für Google-Bewertungen nach jedem Termin, Link und QR-Code, Antworten auf Bewertungen",
+    o2li2: "<b>Sofortige automatische Antworten, rund um die Uhr</b>, auf schriftliche Anfragen Ihrer Kunden",
+    o2li3: "<b>Intelligenter Chatbot auf Ihrer Website</b>, der häufige Fragen beantwortet",
+    o2li4: "<b>WhatsApp</b> — Ihre Kunden schreiben, das System antwortet sofort",
+    o2li5: "<b>E-Mail</b> — automatische Antworten auf eingehende Anfragen",
+    o2li6: "<b>Online-Buchung</b>, mit Ihrer Agenda verbunden",
+    o2li7: "<b>Automatische Terminerinnerungen</b> — weniger vergessene Termine und Absagen in letzter Minute",
+    o2li8: "<b>300 Nachrichten inklusive</b> pro Monat — darüber hinaus 0,10 CHF pro zusätzlicher Nachricht, monatlich abgerechnet",
+    o2note: "<b>Ideal, wenn</b> Ihre Kunden abends, am Wochenende oder während Ihrer Arbeit schreiben — und jede Anfrage zählt.",
+    o2btn: "Angebot 2 wählen",
+    o3kicker: "Angebot 3",
+    o3h: "Komplettsystem",
+    o3for: "Für ausgelastete Betriebe, die auch das Geld zurückholen wollen, das bereits auf dem Tisch liegt.",
+    o3per: "/ Monat",
+    o3install: "Einmalige Installation: <b>2'690 CHF</b>",
+    o3li1: "<b>Alles aus Angebot 2</b> — Bewertungen, automatische Antworten, Chatbot, WhatsApp, E-Mail, Buchung und Erinnerungen",
+    o3li2: "<b>Automatische Nachfassung von Offerten</b> nach 3 und 7 Tagen",
+    o3li3: "<b>Reaktivierung früherer Kunden</b>: Rückkehr, saisonale Angebote",
+    o3li4: "<b>Detaillierter Monatsbericht</b>: Anfragen, Termine, nachgefasste Offerten, Bewertungen",
+    o3li5: "<b>800 Nachrichten inklusive</b> pro Monat — darüber hinaus 0,10 CHF pro zusätzlicher Nachricht, monatlich abgerechnet",
+    o3li6: "<b>Support</b> — Bearbeitung innerhalb von 4 Arbeitsstunden",
+    o3note: "<b>Ideal, wenn</b> Sie viele Offerten senden oder einen Kundenstamm haben, den Sie zurückholen möchten.",
+    o3btn: "Angebot 3 wählen",
+    offersNote: "Preise in CHF. Die Installation wird vor der Einrichtung über einen Stripe-Zahlungslink bezahlt; das Abonnement wird jeden Monat automatisch per Karte über Stripe abgebucht. Über das in Ihrem Angebot enthaltene Nachrichtenkontingent hinaus werden zusätzliche Nachrichten mit 0,10 CHF pro Nachricht einmal pro Monat verrechnet — der Service läuft ohne Unterbruch weiter. Resultate werden nicht garantiert: Das System antwortet, fasst nach und organisiert — Ihre Kunden entscheiden. <a href=\"#exemples\"><b>Sehen Sie, wie das in Ihrem Beruf aussieht ↓</b></a>",
+    siteEyebrow: "Option · Noch keine Website",
+    siteH2: "Keine Website? <span class=\"serif\">Wir erstellen Ihnen eine.</span>",
+    siteP: "Noch keine Website — oder eine veraltete? Wir erstellen Ihre professionelle Visitenkarten-Website: eine klare Seite mit Ihren Leistungen, Ihren Öffnungszeiten, Ihren Kontaktdaten und integrierter Online-Buchung. Sie ergänzt das Angebot Ihrer Wahl — das ClientFlowLS-System wird direkt daran angeschlossen.",
+    sitePriceSpan: "Einmalzahlung — kein zusätzliches Abonnement",
+    siteBtn: "Die Visitenkarten-Website zu meiner Anfrage hinzufügen",
+    siteLi1: "<b>Präsentation</b> Ihres Betriebs auf einer klaren, gepflegten Seite",
+    siteLi2: "<b>Leistungen und Öffnungszeiten</b>, einfach dargestellt und leicht zu aktualisieren",
+    siteLi3: "<b>Direkter Kontakt</b> und gut sichtbarer WhatsApp-Button",
+    siteLi4: "<b>Online-Buchung</b> direkt auf der Seite integriert",
+    siteLi5: "<b>Google-Bewertungen</b> eingebettet — für Vertrauen ab dem ersten Besuch",
+    siteLi6: "<b>Chatbot angeschlossen</b> — er beantwortet Fragen und bucht Termine",
+    stepsEyebrow: "So funktioniert es",
+    stepsH2: "In weniger als 2 Stunden installiert. <span class=\"serif\">Danach läuft es von selbst.</span>",
+    stepsHeadP: "Keine Software zu lernen, kein Dashboard zu überwachen. Sie behalten Ihre Werkzeuge — wir schliessen das System daran an.",
+    step1h: "15-minütige Demo",
+    step1p: "Wir zeigen Ihnen den Service in Aktion in Ihrem Beruf, Angebot für Angebot, und wo Sie heute Kunden verlieren. Sie wählen das passende Angebot, ohne Druck — die Installation folgt danach.",
+    step2h: "Installation in weniger als 2 Std.",
+    step2p: "Wir verbinden Ihren Kalender, Ihren Google-Bewertungslink, Ihre Website, WhatsApp und Ihre E-Mail. Die Nachrichten werden in Ihrem Ton verfasst und mit Ihnen freigegeben.",
+    step3h: "Kompletter Test, gemeinsam",
+    step3p: "Wir simulieren eine echte Anfrage von Anfang bis Ende: Antwort, Termin, Erinnerung, Bewertungsanfrage. Alles wird vor dem Start geprüft.",
+    step4h: "Es läuft — von allein",
+    step4p: "Das System antwortet und fasst rund um die Uhr nach. Sie erhalten einen klaren Monatsbericht und greifen nur ein, wenn ein Fall Sie braucht.",
+    stripeH: "Automatisierte Zahlung über Stripe, null Papierkram",
+    stripeP: "Jeden Monat wird Ihr Abonnement automatisch per Karte über Stripe abgebucht, zum Betrag Ihres Angebots, mit Quittung per E-Mail — nichts zu suchen, niemanden zu mahnen. Die Installationskosten werden einmalig über einen Stripe-Zahlungslink bezahlt.",
+    stripeAmtB: "190 bis 690 CHF",
+    stripeAmtS: "pro Monat, je nach Angebot",
+    dlEyebrow: "Demo des Service in Aktion · pro Angebot",
+    dlH2: "Sehen Sie, was Ihre Kunden erhalten, <span class=\"serif\">Angebot für Angebot.</span>",
+    dlHeadP: "Wählen Sie einen Beruf, dann Angebot 1, 2 oder 3: Verfolgen Sie die Nachrichten an Ihre Kunden, vom ersten Kontakt bis zur Zahlung über Stripe. Dies ist keine Installationsdemo — die Installation, weniger als 2 Stunden, erfolgt danach mit Ihnen. Simulierte Zeit, illustrative Beispiele, keine echten Kunden.",
+    dlLabel1: "1 · Ihr Beruf",
+    dlTrade1: "Garage",
+    dlTrade2: "Zahnarzt / Klinik",
+    dlTrade3: "Coiffeur / Barbier",
+    dlTrade4: "Immobilienagentur",
+    dlLabel2: "2 · Das Angebot in Aktion",
+    dlOffer1: "<b>Angebot 1</b><span>Google-Bewertungen · 190 CHF/Monat</span>",
+    dlOffer2: "<b>Angebot 2</b><span>Keine Kunden verlieren · 490 CHF/Monat</span>",
+    dlOffer3: "<b>Angebot 3</b><span>Komplettsystem · 690 CHF/Monat</span>",
+    dlNote: "Illustratives Beispiel: fiktive Nachrichten und Zahlen, keine echten Kunden, kein Resultatversprechen. Bei der Installation wird alles an Ihren Beruf, Ihre Öffnungszeiten und Ihren Google-Bewertungslink angepasst. Das Abonnement wird jeden Monat automatisch per Karte über Stripe abgebucht.",
+    faqEyebrow: "Häufige Fragen",
+    faqH2: "Einfach, <span class=\"serif\">ohne Überraschungen.</span>",
+    faqQ1: "Muss ich meine bisherigen Werkzeuge wechseln?",
+    faqA1: "Nein. Das System schliesst an das an, was Sie bereits haben: Ihren Kalender, Ihren Google-Eintrag, Ihre Website, Ihre E-Mail oder WhatsApp. Sie arbeiten weiter wie bisher.",
+    faqQ2: "Was passiert, wenn ein Kunde eine negative Bewertung hinterlässt?",
+    faqA2: "Eine ruhige, professionelle Antwort wird im mit Ihnen vereinbarten Ton vorbereitet. In einem heiklen Fall werden Sie vor jedem Versand informiert, damit Sie die Kontrolle behalten.",
+    faqQ3: "Kann ich mit Angebot 1 starten und später zu Angebot 2 wechseln?",
+    faqA3: "Ja. Viele beginnen mit den Google-Bewertungen und fügen die automatischen Antworten und Buchungen hinzu, sobald sie das System laufen sehen. Wir passen die Installation an das an, was Sie bereits haben.",
+    faqQ4: "Wie bezahle ich?",
+    faqA4: "Ihr Abonnement wird jeden Monat automatisch per Karte über Stripe abgebucht, zum Betrag Ihres Angebots, mit Quittung per E-Mail. Die Installationskosten werden einmalig vor der Einrichtung über einen Stripe-Zahlungslink bezahlt.",
+    faqQ5: "Was passiert, wenn ich die enthaltenen Nachrichten überschreite?",
+    faqA5: "Der Service läuft ohne Unterbruch weiter; zusätzliche Nachrichten werden mit 0,10 CHF pro Nachricht einmal pro Monat verrechnet.",
+    faqQ6: "Über welche Kanäle antwortet das System meinen Kunden?",
+    faqA6: "Nur schriftlich: der Chatbot auf Ihrer Website, WhatsApp und E-Mail. Mit den Angeboten 2 und 3 erhält jede schriftliche Anfrage eine sofortige automatische Antwort, rund um die Uhr — und Sie können das Gespräch jederzeit übernehmen.",
+    faqQ7: "Ich habe keine Website — funktioniert es trotzdem?",
+    faqA7: "Ja. Das System funktioniert mit Ihrem Google-Eintrag, WhatsApp oder Ihrer E-Mail, plus einem Buchungslink. Noch keine Website oder eine veraltete? Wir erstellen Ihre professionelle Visitenkarten-Website: eine klare Seite mit Ihren Leistungen, Ihren Öffnungszeiten, Ihren Kontaktdaten und integrierter Online-Buchung — 500 CHF, Einmalzahlung, mit angeschlossenem Chatbot.",
+    faqQ8: "Sind Resultate garantiert?",
+    faqA8: "Nein — und seien Sie vorsichtig bei jedem, der Ihnen das verspricht. ClientFlowLS garantiert das System: sofortige automatische Antworten, Nachfassungen, Erinnerungen und Berichte. Wie viele Kunden Sie gewinnen, hängt von Ihrem Markt und Ihrem Angebot ab.",
+    exEyebrow: "Beispiele nach Beruf",
+    exH2: "Klicken Sie auf Ihren Beruf, <span class=\"serif\">vergleichen Sie die Angebote.</span>",
+    exHeadP: "16 abgedeckte Berufe, illustrative Situationen, keine echten Kunden: Wählen Sie Ihren, dann vergleichen Sie die drei Angebote.",
+    exLabel1: "1 · Ihr Beruf",
+    grp1: "Auto &amp; Handwerk",
+    grp2: "Gesundheit &amp; Fitness",
+    grp3: "Handel &amp; Alltag",
+    grp4: "Beratung &amp; Immobilien",
+    bizGarage: "Garage",
+    bizArtisan: "Handwerker",
+    bizTechnique: "Elektriker / Installateur / Heizungstechniker",
+    bizPaysagiste: "Landschaftsgärtner / Gärtner",
+    bizDemenageur: "Umzugsfirma",
+    bizNettoyage: "Reinigungsfirma",
+    bizDentiste: "Zahnarzt / Klinik",
+    bizPhysio: "Physio / Osteopath",
+    bizVeterinaire: "Tierarzt",
+    bizOpticien: "Optiker",
+    bizSport: "Fitnessstudio / Coach",
+    bizCoiffeur: "Coiffeur / Barbier",
+    bizRestaurant: "Restaurant",
+    bizImmo: "Immobilienagentur",
+    bizAvocat: "Anwalt / Notar",
+    bizFiduciaire: "Treuhänder / Buchhalter",
+    exLabel2: "2 · Das zu vergleichende Angebot",
+    offTab1: "Angebot 1 · 190 CHF/Monat",
+    offTab2: "Angebot 2 · 490 CHF/Monat",
+    offTab3: "Angebot 3 · 690 CHF/Monat",
+    demoEyebrow: "Kostenlose Demo · 15 Minuten",
+    demoH2: "Sehen Sie, was Sie <span class=\"serif\">heute verlieren.</span>",
+    demoP: "Füllen Sie das Formular aus: Es bereitet eine versandfertige E-Mail vor. Nichts wird automatisch gesendet — Sie lesen sie durch und senden sie dann aus Ihrem eigenen Postfach.",
+    demoPt1: "<b>15 Minuten, per Videoanruf</b> — zu einer Zeit, die Ihnen passt.",
+    demoPt2: "<b>Wir schauen uns Ihre aktuellen Anfragen an</b> und wo sie verloren gehen.",
+    demoPt3: "<b>Sie gehen mit einer klaren Einschätzung</b>, auch wenn Sie nichts nehmen — die Stripe-Zahlung in einer Minute erklärt.",
+    lblEntreprise: "Firmenname",
+    lblNom: "Ihr Name",
+    lblEmail: "Ihre E-Mail",
+    lblTel: "Telefon <span class=\"opt\">(optional)</span>",
+    lblOffre: "Angebot, das Sie interessiert",
+    lblSite: "Ihre Website",
+    lblMessage: "Ihre Situation <span class=\"opt\">(optional)</span>",
+    formSubmit: "Meine Demo-E-Mail vorbereiten",
+    formNote: "Kein automatischer Versand. Die E-Mail öffnet sich in Ihrem Postfach, bereit zur Durchsicht.",
+    previewH: "Ihre E-Mail ist bereit",
+    previewP: "Lesen Sie sie durch, dann öffnen Sie sie in Ihrem Postfach oder kopieren Sie sie.",
+    emailOpen: "In meinem Postfach öffnen",
+    emailCopy: "Nachricht kopieren",
+    footP: "Kundensystem für lokale KMU · Schweiz · Zahlung über Stripe",
+    footOffers: "Angebote",
+    footExamples: "Beispiele",
+    footFaq: "FAQ",
+    footDemo: "Demo pro Angebot",
+    footBook: "Buchen"
+  };
+  var I18N_PH_DE = {
+    phEntreprise: "z. B. Salon Belle Vue",
+    phNom: "z. B. Maria Muster",
+    phEmail: "sie@firma.ch",
+    phTel: "+41 …",
+    phMessage: "z. B. Wir erhalten abends Anfragen und antworten erst am nächsten Tag…"
+  };
+  var I18N_ARIA_DE = {
+    ariaNav: "Hauptnavigation",
+    ariaPhone: "Illustratives Beispiel eines automatischen Gesprächs mit einer Kundin eines Coiffeursalons",
+    ariaCats: "Berufskategorien",
+    ariaDemoTrades: "Beruf der Demo",
+    ariaDemoOffers: "Angebot der Demo",
+    ariaProgress: "Fortschritt der Demo",
+    ariaScenario: "Ausgewähltes Beispiel"
+  };
+  var SELECT_DE = {
+    offre: [
+      "Noch unsicher — beraten Sie mich",
+      "Angebot 1 — Google-Bewertungen (790 CHF + 190 CHF/Monat)",
+      "Angebot 2 — Keine Kunden verlieren (1'690 CHF + 490 CHF/Monat)",
+      "Angebot 3 — Komplettsystem (2'690 CHF + 690 CHF/Monat)"
+    ],
+    site: [
+      "Ich habe bereits eine Website",
+      "Keine Website — ich möchte die Visitenkarten-Website (500 CHF, Einmalzahlung)",
+      "Keine Website — im Moment nicht"
+    ]
+  };
+  /* ---------- Interactive demo, German ---------- */
+  var DEMO_TRADES_DE = {
+    garage: {
+      biz: "Ihre Garage",
+      demande: "Guten Tag, meine Bremsen quietschen seit gestern. Hätten Sie diese Woche einen Termin?",
+      reponse: "Guten Tag, ja. Dienstag 9:00 Uhr oder Mittwoch 14:00 Uhr für eine Bremsenkontrolle. Was passt Ihnen?",
+      choix: "Dienstag 9:00 Uhr, perfekt.",
+      rdv: "Bremsenkontrolle — Dienstag 9:00 Uhr",
+      rappel: "Erinnerung: Ihre Bremsenkontrolle ist morgen um 9:00 Uhr. Bis morgen!",
+      avis: "Vielen Dank für Ihren Besuch. Eine Google-Bewertung würde uns sehr helfen — der Direktlink ist hier, es dauert 30 Sekunden.",
+      apres: "das Auto nach der Reparatur abgeholt wurde",
+      avisRelance: "Guten Tag, kurze Erinnerung: Wenn Sie mit unserer Arbeit zufrieden waren, würde uns eine Google-Bewertung sehr helfen. Der Direktlink ist hier — vielen Dank!",
+      avisRecu: "★★★★★ — Schneller Service, der offerierte Preis wurde eingehalten. Sehr empfehlenswert.",
+      avisReponse: "Vielen Dank für Ihr Vertrauen! Wir freuen uns auf Ihren nächsten Service bei uns.",
+      devisMsg: "Guten Tag, ich melde mich zur Kupplungs-Offerte, die vor 3 Tagen gesendet wurde. Möchten Sie einen Termin reservieren, oder haben Sie eine Frage zur Offerte?",
+      devisDetail: "Offerte Kupplung — Nachfassung nach 3 Tagen, dann nach 7 Tagen bei Schweigen",
+      reactMsg: "Guten Tag, Ihr letzter Service bei uns ist 8 Monate her. Soll ich Ihnen einen Termin für diese oder nächste Woche vorschlagen?",
+      reactDetail: "Früherer Kunde — Service fällig"
+    },
+    dentiste: {
+      biz: "Ihre Zahnarztpraxis",
+      demande: "Guten Tag, ich habe seit dem Wochenende einen empfindlichen Zahn. Können Sie mich bald empfangen?",
+      reponse: "Guten Tag, ja. Morgen 8:30 Uhr oder 11:00 Uhr für eine erste Kontrolle. Was passt Ihnen?",
+      choix: "Morgen 8:30 Uhr, danke.",
+      rdv: "Erste Kontrolle — morgen 8:30 Uhr",
+      rappel: "Erinnerung: Ihr Termin ist morgen um 8:30 Uhr. Bitte bringen Sie Ihre Versicherungskarte mit.",
+      avis: "Vielen Dank für Ihren Besuch. Ihre Google-Bewertung hilft anderen Patienten, uns zu finden — der Direktlink ist hier.",
+      apres: "der Patient die Praxis nach seiner Kontrolle verlassen hat",
+      avisRelance: "Guten Tag, kurze Erinnerung: Wenn Ihr Besuch gut verlaufen ist, hilft eine Google-Bewertung anderen Patienten, uns zu finden. Der Direktlink ist hier — vielen Dank!",
+      avisRecu: "★★★★★ — Sanfter Empfang, klare Erklärungen, null Schmerzen.",
+      avisReponse: "Vielen Dank für Ihr Vertrauen und Ihre freundlichen Worte. Wir freuen uns auf Ihre nächste Kontrolle.",
+      devisMsg: "Guten Tag, ich melde mich zum Behandlungsplan (Offerte), der vor 3 Tagen übergeben wurde. Möchten Sie ihn besprechen oder die erste Sitzung reservieren?",
+      devisDetail: "Behandlungsplan — Nachfassung nach 3 Tagen, dann nach 7 Tagen bei Schweigen",
+      reactMsg: "Guten Tag, Ihre letzte Jahreskontrolle ist 12 Monate her. Möchten Sie Ihre nächste Kontrolle reservieren?",
+      reactDetail: "Früherer Patient — Jahreskontrolle fällig"
+    },
+    coiffeur: {
+      biz: "Ihr Salon",
+      demande: "Guten Tag, hätten Sie nächsten Samstag einen Termin für einen Haarschnitt?",
+      reponse: "Guten Tag, sehr gerne. Am Samstag sind noch 10:00 Uhr oder 14:30 Uhr frei. Was passt Ihnen?",
+      choix: "10:00 Uhr, perfekt.",
+      rdv: "Haarschnitt — Samstag 10:00 Uhr",
+      rappel: "Erinnerung: Ihr Haarschnitt ist morgen um 10:00 Uhr. Bis morgen!",
+      avis: "Vielen Dank für Ihren Besuch. Eine Google-Bewertung würde uns sehr freuen — der Direktlink ist hier, es dauert 30 Sekunden.",
+      apres: "die Kundin den Salon mit frischem Schnitt verlassen hat",
+      avisRelance: "Guten Tag, kurze Erinnerung: Wenn Ihnen Ihr Haarschnitt gefällt, würde uns eine Google-Bewertung sehr freuen. Der Direktlink ist hier — vielen Dank!",
+      avisRecu: "★★★★★ — Makelloser Schnitt, einladender Salon, ich komme wieder.",
+      avisReponse: "Vielen Dank! Es ist uns eine Freude, Sie zu frisieren — bis ganz bald im Salon.",
+      devisMsg: "Guten Tag, ich melde mich zur Balayage-Offerte, die vor 3 Tagen gesendet wurde. Möchten Sie den nötigen Termin reservieren oder den Vorschlag anpassen?",
+      devisDetail: "Offerte Balayage — Nachfassung nach 3 Tagen, dann nach 7 Tagen bei Schweigen",
+      reactMsg: "Guten Tag, Ihre letzte Farbe ist etwa 10 Wochen her. Soll ich Ihnen einen Termin für den Ansatz vorschlagen?",
+      reactDetail: "Frühere Kundin — Farbe zur Auffrischung fällig"
+    },
+    immo: {
+      biz: "Ihre Agentur",
+      demande: "Guten Tag, ich möchte die 3,5-Zimmer-Wohnung besichtigen, die ich auf Ihrer Website gesehen habe. Ist das diese Woche möglich?",
+      reponse: "Guten Tag, ja. Donnerstag 17:00 Uhr oder Freitag 12:15 Uhr für die Besichtigung. Was passt Ihnen?",
+      choix: "Donnerstag 17:00 Uhr, danke.",
+      rdv: "Besichtigung 3,5-Zimmer-Wohnung — Donnerstag 17:00 Uhr",
+      rappel: "Erinnerung: Ihre Besichtigung ist morgen um 17:00 Uhr. Die genaue Adresse wurde Ihnen per E-Mail gesendet.",
+      avis: "Vielen Dank für Ihr Vertrauen. Ihre Google-Bewertung hilft anderen Verkäufern und Käufern — der Direktlink ist hier.",
+      apres: "die Unterschrift abgeschlossen ist",
+      avisRelance: "Guten Tag, kurze Erinnerung: Ihre Google-Bewertung hilft anderen Verkäufern und Käufern, uns zu vertrauen. Der Direktlink ist hier — vielen Dank!",
+      avisRecu: "★★★★★ — Klare Begleitung vom ersten Termin bis zur Unterschrift.",
+      avisReponse: "Vielen Dank für Ihr Vertrauen während des ganzen Projekts. Wir wünschen Ihnen alles Gute in Ihrem neuen Zuhause.",
+      devisMsg: "Guten Tag, ich melde mich zum Vorschlag, der vor 3 Tagen gesendet wurde. Möchten Sie ihn diese Woche besprechen?",
+      devisDetail: "Vorschlag / Schätzung — Nachfassung nach 3 Tagen, dann nach 7 Tagen bei Schweigen",
+      reactMsg: "Guten Tag, wir hatten letztes Jahr über Ihr Projekt gesprochen. Der Markt in Ihrer Gegend hat sich entwickelt: Möchten Sie eine kurze Einschätzung, ohne Verpflichtung?",
+      reactDetail: "Früherer Kontakt — Projekt zu reaktivieren"
+    }
+  };
+  var DEMO_OFFERS_DE = {
+    1: {
+      name: "Angebot 1 · Google-Bewertungen",
+      price: "190 CHF",
+      summary: "<b>Angebot 1 — Google-Bewertungen (190 CHF/Monat).</b> Nur der Ruf: Bewertungsanfrage, eine sanfte Erinnerung, Antworten auf Bewertungen und ein einfacher Bericht. Keine automatischen Antworten auf Anfragen und keine Buchungen — das ist Angebot 2."
+    },
+    2: {
+      name: "Angebot 2 · Keine Kunden verlieren",
+      price: "490 CHF",
+      summary: "<b>Angebot 2 — Keine Kunden verlieren (490 CHF/Monat).</b> Alles aus Angebot 1, plus sofortige automatische Antworten rund um die Uhr auf Ihrer Website, per WhatsApp und E-Mail, Online-Buchung mit Ihrer Agenda verbunden, Terminerinnerungen und 300 Nachrichten pro Monat inklusive (darüber hinaus: 0,10 CHF pro zusätzlicher Nachricht, monatlich abgerechnet)."
+    },
+    3: {
+      name: "Angebot 3 · Komplettsystem",
+      price: "690 CHF",
+      summary: "<b>Angebot 3 — Komplettsystem (690 CHF/Monat).</b> Alles aus Angebot 2, plus Nachfassung von Offerten, Reaktivierung früherer Kunden, detaillierter Bericht, Support mit Bearbeitung innerhalb von 4 Arbeitsstunden und 800 Nachrichten pro Monat inklusive (darüber hinaus: 0,10 CHF pro zusätzlicher Nachricht, monatlich abgerechnet)."
+    }
+  };
+  function stripeStepDE(offer){
+    var o = DEMO_OFFERS_DE[offer];
+    return {
+      min: "Jeden Monat · Zahlung",
+      title: "Jeden Monat per Karte über Stripe abgebucht — ohne daran zu denken",
+      text: "Ihr Abonnement " + o.name + " wird jeden Monat automatisch per Karte über Stripe abgebucht, mit Quittung per E-Mail. Die Installationskosten werden einmalig über einen Stripe-Zahlungslink bezahlt.",
+      visual: '<div class="wise-card"><span class="wise-pill">Stripe</span>' +
+        '<p class="wise-amount">' + o.price + ' <span>/ Monat · ' + o.name + '</span></p>' +
+        '<p>Ihr Abonnement wird jeden Monat automatisch per Karte über Stripe abgebucht.</p>' +
+        '<p class="wise-alt">Hier ist nichts einzugeben — die Abbuchung erfolgt über Stripe, mit Quittung per E-Mail.</p></div>'
+    };
+  }
+  function demoStepsDE(t, offer){
+    var demande = {
+      min: "Sonntag, 21:00 Uhr · Kundenanfrage",
+      title: "Eine Kundenanfrage trifft ein",
+      text: t.biz + " ist geschlossen — genau dort gehen Kunden verloren. Das macht das System, ohne dass Sie etwas anfassen.",
+      visual: '<div class="msg in">' + t.demande + '<span class="time">Sonntag · 21:00 Uhr</span></div>'
+    };
+    var reponse = {
+      min: "21:01 Uhr · Automatische Antwort",
+      title: "Sofortige automatische Antwort",
+      text: "Das System antwortet sofort, in Ihrem Ton, und schlägt echte Termine nach Ihren Öffnungszeiten vor. Keine Warteschleifen-Nachricht: eine nützliche Antwort.",
+      visual: '<div class="msg in">' + t.demande + '<span class="time">21:00 Uhr</span></div>' +
+              '<div class="msg out">' + t.reponse + '<span class="time">Automatische Antwort · 21:01 Uhr</span></div>'
+    };
+    var canaux = {
+      min: "Rund um die Uhr · Website, WhatsApp und E-Mail",
+      title: "Alle Ihre schriftlichen Kanäle antworten sofort",
+      text: "Chatbot auf Ihrer Website, WhatsApp oder E-Mail: Wo auch immer der Kunde schreibt, das System antwortet sofort, rund um die Uhr, in Ihrem Ton — 300 Nachrichten pro Monat mit Angebot 2 inklusive, darüber hinaus 0,10 CHF pro zusätzlicher Nachricht.",
+      visual: '<div class="msg in">Guten Tag, sind Sie am Samstag geöffnet?<span class="time">WhatsApp · häufige Frage</span></div>' +
+              '<div class="msg out">Guten Tag, ja, samstags von 9:00 bis 17:00 Uhr. Möchten Sie einen Termin reservieren?<span class="time">Automatische Antwort · sofort</span></div>' +
+              '<div class="rdv-card"><div class="tick" aria-hidden="true">✓</div><div><b>Website, WhatsApp und E-Mail abgedeckt</b><span>300 Nachrichten pro Monat inklusive · Antworten rund um die Uhr</span></div></div>'
+    };
+    var rdv = {
+      min: "21:03 Uhr · Termin bestätigt",
+      title: "Der Termin bucht sich von selbst",
+      text: "Der Kunde wählt, der Termin landet in Ihrem Kalender und die Bestätigung geht sofort raus. Sie mussten nichts tun.",
+      visual: '<div class="msg in">' + t.choix + '<span class="time">21:03 Uhr</span></div>' +
+              '<div class="rdv-card"><div class="tick" aria-hidden="true">✓</div><div><b>' + t.rdv + '</b><span>In den Kalender eingetragen · Bestätigung gesendet</span></div></div>'
+    };
+    var rappel = {
+      min: "Am Vortag · Automatische Erinnerung",
+      title: "Automatische Erinnerung",
+      text: "Am Vortag des Termins erhält der Kunde eine Erinnerung. Weniger vergessene Termine, weniger verlorene Zeitfenster.",
+      visual: '<div class="msg out">' + t.rappel + '<span class="time">Automatische Erinnerung · am Vortag</span></div>'
+    };
+    var avis = {
+      min: "Nach dem Termin · Google-Bewertung",
+      title: "Anfrage für eine Google-Bewertung",
+      text: "Der Termin ist vorbei, der Kunde ist zufrieden: Die Bewertungsanfrage geht im richtigen Moment raus, mit Ihrem direkten Google-Link. Eine einzige sanfte Erinnerung, falls nichts kommt.",
+      visual: '<div class="msg out">' + t.avis + '<span class="time">Nach dem Termin</span></div>'
+    };
+    var rapport = {
+      min: "Monatsende · Bericht",
+      title: "Ein Monatsbericht, in 1 Minute gelesen",
+      text: "Kein Dashboard zu überwachen: eine klare Zusammenfassung dessen, was das System getan hat. Die Zahlen sind ein Präsentationsbeispiel, kein Versprechen.",
+      visual: reportVisual([
+        ["Erhaltene Anfragen", "42", 100],
+        ["Sofort beantwortet", "40", 95],
+        ["Nachrichten in diesem Monat", "186 / 300", 62],
+        ["Gebuchte Termine", "27", 64],
+        ["Angefragte Google-Bewertungen", "25", 60]
+      ])
+    };
+
+    if (offer === 1) {
+      return [
+        {
+          min: "Tag 1 · Nach der Leistung",
+          title: "Anfrage für eine Google-Bewertung",
+          text: "Sobald " + t.apres + ", geht die Bewertungsanfrage automatisch raus, mit Ihrem direkten Google-Link — im Moment, in dem der Kunde am zufriedensten ist.",
+          visual: '<div class="msg out">' + t.avis + '<span class="time">Nach der Leistung</span></div>'
+        },
+        {
+          min: "Tag 3 · Falls keine Bewertung",
+          title: "Eine sanfte Erinnerung, nur einmal",
+          text: "Keine Bewertung nach 3 Tagen? Eine einzige, höfliche Erinnerung, ohne Druck. Danach wird der Kunde in Ruhe gelassen.",
+          visual: '<div class="msg out">' + t.avisRelance + '<span class="time">Automatische Erinnerung · Tag 3</span></div>'
+        },
+        {
+          min: "Bewertung erhalten · Illustratives Beispiel",
+          title: "Antwort auf die Bewertung, in Ihrem Ton",
+          text: "Jede erhaltene Bewertung bekommt eine Antwort, die im mit Ihnen vereinbarten Ton vorbereitet ist. In einem heiklen Fall werden Sie vor jedem Versand informiert.",
+          visual: '<div class="msg in">' + t.avisRecu + '<span class="time">Google-Bewertung · Beispiel</span></div>' +
+                  '<div class="msg out">' + t.avisReponse + '<span class="time">Antwort veröffentlicht</span></div>'
+        },
+        {
+          min: "Monatsende · Einfacher Bericht",
+          title: "Einfacher Bericht: Ihre Bewertungen, Ihre Note",
+          text: "Eine kurze Zusammenfassung Ihres Rufs: gesendete Anfragen, neue Bewertungen, Durchschnittsnote. Die Zahlen sind ein Präsentationsbeispiel, kein Versprechen.",
+          visual: reportVisual([
+            ["Gesendete Bewertungsanfragen", "32", 100],
+            ["Sanfte Erinnerungen", "9", 28],
+            ["Neue Google-Bewertungen", "18", 56],
+            ["Durchschnittsnote", "4,8 / 5", 96]
+          ])
+        },
+        stripeStepDE(1)
+      ];
+    }
+
+    if (offer === 3) {
+      return [demande, reponse, canaux, rdv, rappel, avis,
+        {
+          min: "Tag 3, dann Tag 7 · Offerte ohne Antwort",
+          title: "Automatische Nachfassung von Offerten",
+          text: "Eine Offerte ohne Rückmeldung wird nach 3 Tagen nachgefasst, dann ein letztes Mal nach 7. Bereits eröffnete Dossiers erhalten eine echte zweite Chance.",
+          visual: '<div class="msg out">' + t.devisMsg + '<span class="time">Automatische Nachfassung · Tag 3</span></div>' +
+                  '<div class="rdv-card"><div class="tick" aria-hidden="true">↻</div><div><b>' + t.devisDetail + '</b><span>Bei weiterhin fehlender Antwort bleibt es dabei</span></div></div>'
+        },
+        {
+          min: "Im richtigen Moment · Früherer Kunde",
+          title: "Reaktivierung früherer Kunden",
+          text: "Ihre früheren Kunden werden kontaktiert, wenn es für sie relevant ist — Fälligkeit, Saison, logische Rückkehr — nicht in einer Massenkampagne.",
+          visual: '<div class="msg out">' + t.reactMsg + '<span class="time">Automatische Reaktivierung</span></div>' +
+                  '<div class="rdv-card"><div class="tick" aria-hidden="true">✓</div><div><b>' + t.reactDetail + '</b><span>Nachricht an Ihren Beruf angepasst</span></div></div>'
+        },
+        {
+          min: "Monatsende · Detaillierter Bericht",
+          title: "Detaillierter Bericht, die ganze Reise",
+          text: "Anfragen, Termine, nachgefasste Offerten, reaktivierte frühere Kunden und Bewertungen: Sie sehen auf einer Seite, was das System bewegt hat. Beispielzahlen, kein Versprechen.",
+          visual: reportVisual([
+            ["Erhaltene Anfragen", "42", 100],
+            ["Nachrichten in diesem Monat", "512 / 800", 64],
+            ["Gebuchte Termine", "27", 64],
+            ["Nachgefasste Offerten", "11", 26],
+            ["Rekontaktierte frühere Kunden", "36", 86],
+            ["Angefragte Google-Bewertungen", "25", 60],
+            ["Neue Google-Bewertungen", "18", 43]
+          ])
+        },
+        stripeStepDE(3)
+      ];
+    }
+
+    return [demande, reponse, canaux, rdv, rappel, avis, rapport, stripeStepDE(2)];
+  }
+  var OFFER_WHEN_DE = [
+    "Angebot 1 · Google-Bewertungen — 190 CHF/Monat",
+    "Angebot 2 · Keine Kunden verlieren — 490 CHF/Monat",
+    "Angebot 3 · Komplettsystem — 690 CHF/Monat"
+  ];
+
+  /* ---------- Examples by trade, German ---------- */
+  var EXAMPLES_DE = {
+    garage: { label: "Garage", offers: [
+      {
+        title: "Nach dem Service fragt sich die Bewertung von selbst.",
+        body: "Der Kunde holt sein Auto ab und erhält sofort eine Dankesnachricht mit dem Direktlink zu Ihrem Google-Eintrag.",
+        body2: "Schweigen nach 3 Tagen? Eine einzige Erinnerung, ohne Druck. Jede erhaltene Bewertung bekommt eine Antwort in Ihrem Ton, und der Monatsbericht zeigt Ihre Note und die neuen Bewertungen.",
+        result: "<b>Was sich ändert:</b> Ihr Google-Eintrag füllt sich, während die Werkstatt läuft. Eine Nachricht am Sonntagabend hingegen wartet weiterhin bis Montag."
+      },
+      {
+        title: "Sonntag, 21:00 Uhr: Eine Bremsanfrage wird behandelt.",
+        body: "«Bremsen zu wechseln — diese Woche ein Termin?» trifft per WhatsApp ein. Sofortige Antwort, zwei Termine zur Auswahl — Dienstag 9:00 Uhr oder Mittwoch 14:00 Uhr — und der Termin landet in Ihrem Kalender.",
+        body2: "Automatische Erinnerung am Vortag, Nachfassung, falls der Kunde nicht antwortet, dann Bewertungsanfrage nach der Reparatur.",
+        result: "<b>Was sich ändert:</b> Der Kunde ist gebucht, bevor Sie überhaupt öffnen — statt bei der nächsten Garage anzufragen."
+      },
+      {
+        title: "Kupplungs-Offerten und vergessene Services werden nachgefasst.",
+        body: "Eine Offerte ohne Antwort wird nach 3, dann nach 7 Tagen nachgefasst. Ein Kunde, der seit 8 Monaten nicht da war, erhält eine Einladung zu seinem Service — im richtigen Moment.",
+        body2: "Der Monatsbericht detailliert Anfragen, Termine, nachgefasste Offerten und Bewertungen, damit Sie sehen, was das System bewegt hat.",
+        result: "<b>Was sich ändert:</b> Bereits offerierte Arbeiten erhalten eine echte zweite Chance — ohne Werbekampagne."
+      }
+    ]},
+    dentiste: { label: "Zahnarzt / Klinik", offers: [
+      {
+        title: "Nach einer Zahnreinigung erhält der Patient den Bewertungslink.",
+        body: "Beim Verlassen der Praxis erhält der Patient eine kurze Nachricht mit dem Link zu Ihrem Google-Eintrag — solange der Eindruck noch frisch ist.",
+        body2: "Eine einzige Erinnerung, falls nichts kommt. Eine negative Bewertung? Eine ruhige Antwort wird vorbereitet, und Sie werden vor dem Versand informiert, wenn der Fall heikel ist.",
+        result: "<b>Was sich ändert:</b> Neue Patienten, die Praxen vergleichen, sehen einen lebendigen Eintrag mit aktuellen Bewertungen."
+      },
+      {
+        title: "Abends gemeldete Zahnschmerzen finden einen Termin.",
+        body: "Um 20:30 Uhr schreibt eine Patientin über die Website. Sofortige Antwort, einige einfache Fragen zur Vorbereitung des Besuchs, dann die Notfalltermine des nächsten Tages nach Ihren Regeln — ohne jede medizinische Beratung.",
+        body2: "Bestätigung, Erinnerung am Vortag gegen vergessene Termine und eine sanfte Nachfassung, falls sie nicht bestätigt.",
+        result: "<b>Was sich ändert:</b> Der Empfang findet am Morgen einen bereits gebuchten Termin vor — kein Postfach zum Sortieren."
+      },
+      {
+        title: "Jahreskontrollen gehen nicht mehr vergessen.",
+        body: "Patienten, die seit 12 Monaten nicht da waren, erhalten eine Einladung zu ihrer Kontrolle. Ein unbeantworteter Behandlungsplan wird höflich nachgefasst, mit der Möglichkeit, Fragen zu stellen.",
+        body2: "Detaillierter Bericht jeden Monat: Anfragen, Termine, Nachfassungen und Bewertungen.",
+        result: "<b>Was sich ändert:</b> Die Agenda füllt sich auch mit Patienten, die Sie bereits kennen."
+      }
+    ]},
+    artisan: { label: "Handwerker", offers: [
+      {
+        title: "Arbeit fertig, Bewertung noch am selben Abend angefragt.",
+        body: "Das Leck ist repariert, und am selben Abend erhält der Kunde einen Dank und den Google-Bewertungslink — im Moment, in dem er am zufriedensten ist.",
+        body2: "Eine Erinnerung nach 3 Tagen, vorbereitete Antworten auf Bewertungen, einfacher Bericht am Monatsende.",
+        result: "<b>Was sich ändert:</b> Wenn ein Nachbar auf Google einen Handwerker sucht, sprechen Ihre aktuellen Bewertungen für Sie."
+      },
+      {
+        title: "Ein Leck am Samstag — Antwort vor dem Mitbewerber.",
+        body: "«Wasser unter dem Spülbecken — können Sie vorbeikommen?» Das System antwortet sofort, fragt nach Adresse und Dringlichkeit und schlägt dann einen Besuch nach Ihrer Verfügbarkeit vor.",
+        body2: "Bestätigung und Erinnerung vor dem Einsatz, Nachfassung bei Schweigen, Bewertungsanfrage nach getaner Arbeit.",
+        result: "<b>Was sich ändert:</b> Sie sind auf einer Baustelle, und die Anfrage wird übernommen, statt an einen anderen zu gehen."
+      },
+      {
+        title: "Renovations-Offerten nachgefasst, Wartungen erinnert.",
+        body: "Eine Offerte für ein Badezimmer ohne Rückmeldung wird nach 3, dann nach 7 Tagen nachgefasst. Ihre Heizungskunden erhalten die Erinnerung an die jährliche Wartung vor der kalten Saison.",
+        body2: "Der Monatsbericht verfolgt Anfragen, Termine, nachgefasste Offerten und gewonnene Bewertungen.",
+        result: "<b>Was sich ändert:</b> Bereits offerierte Arbeiten haben eine Chance, unterschrieben zu werden — ohne dass Sie abends daran denken müssen."
+      }
+    ]},
+    immo: { label: "Immobilienagentur", offers: [
+      {
+        title: "Nach einem Verkauf folgt die Bewertung, ohne daran zu denken.",
+        body: "Verkäufer oder Käufer erhält nach der Unterschrift eine Bewertungsanfrage — im Moment, in dem die Zufriedenheit am höchsten ist.",
+        body2: "Eine einzige sanfte Erinnerung, Antworten im Ton der Agentur vorbereitet, Monatsbericht zu Ihrer Note.",
+        result: "<b>Was sich ändert:</b> Ihr lokaler Ruf baut sich Dossier für Dossier auf, sichtbar für die nächsten Verkäufer."
+      },
+      {
+        title: "Eine Besichtigungsanfrage um 22:00 Uhr erhält Termine.",
+        body: "Ein Interessent schreibt abends zu einem Inserat. Sofortige Antwort, einige einfache Fragen, dann Besichtigungstermine direkt in der Agenda des Maklers.",
+        body2: "Erinnerung vor der Besichtigung, Nachfassung bei Schweigen, Bewertungsanfrage nach der Transaktion.",
+        result: "<b>Was sich ändert:</b> Der Interessent besichtigt bei Ihnen, statt zum nächsten Inserat zu wechseln."
+      },
+      {
+        title: "Zögernde Verkäufer und frühere Kontakte werden betreut.",
+        body: "Eine Schätzung ohne Rückmeldung wird im richtigen Rhythmus nachgefasst. Ihre früheren Kunden erhalten einen Bericht zu ihrem Quartier oder eine Neuigkeit, die sie interessieren könnte.",
+        body2: "Detaillierter Bericht: Anfragen, Besichtigungen, Nachfassungen und Bewertungen, Monat für Monat.",
+        result: "<b>Was sich ändert:</b> Ihre Kontaktdatei arbeitet für Sie, statt in einer Tabelle zu schlafen."
+      }
+    ]},
+    coiffeur: { label: "Coiffeur / Barbier", offers: [
+      {
+        title: "Die Kundin geht frisiert, die Bewertung geht am selben Abend raus.",
+        body: "Nach der Leistung trifft eine Dankesnachricht mit dem Google-Link ein, solange der Schnitt noch wirkt — und Komplimente einbringt.",
+        body2: "Eine einzige Erinnerung, falls nichts kommt, Antworten auf Bewertungen im Ton des Salons und die Monatsübersicht.",
+        result: "<b>Der angestrebte Effekt:</b> Ein Eintrag, der Bewertung für Bewertung beweist, dass sich der Weg in Ihren Stuhl lohnt."
+      },
+      {
+        title: "Dienstag, 20:00 Uhr: Eine Balayage-Anfrage wird richtig gerahmt.",
+        body: "«Machen Sie Balayage auf langem Haar?» Sofortige Antwort, zwei Fragen zu Länge und Farbgeschichte, dann Termine, die lang genug für die Leistung sind — keine 30-Minuten-Lücke.",
+        body2: "Bestätigung, Erinnerung am Vortag mit nützlichen Hinweisen, Nachfassung bei Zögern, Bewertungsanfrage nach dem Termin.",
+        result: "<b>Für die Agenda:</b> Die richtige Leistung, im richtigen Zeitfenster, gebucht, ohne Ihre Arbeit im Salon zu unterbrechen."
+      },
+      {
+        title: "Ansätze nach 10 Wochen gehen nicht mehr vergessen.",
+        body: "Eine Farb-Kundin, die seit zweieinhalb Monaten nicht da war, erhält eine Einladung im richtigen Moment. Vor den Festtagen erhalten Ihre treuen Kundinnen das Pflegeangebot als Erste.",
+        body2: "Der Bericht verfolgt Anfragen, Termine, Nachfassungen und Bewertungen, um zu sehen, welche Nachrichten Kunden zurückbringen.",
+        result: "<b>Für den Salon:</b> Regelmässige Rückkehr statt Kundinnen, die mangels Erinnerung zum Mitbewerber gehen."
+      }
+    ]},
+    restaurant: { label: "Restaurant", offers: [
+      {
+        title: "Nach der Rechnung wird die Bewertung am Tisch gefragt — oder gleich danach.",
+        body: "Gäste, die reserviert haben, erhalten am selben Abend einen Dank und den Google-Bewertungslink, solange das Essen noch in Erinnerung ist. Die Anfrage geht an alle, ohne Auswahl.",
+        body2: "Eine einzige Erinnerung, vorbereitete Antworten auf Bewertungen — auch auf gemischte, mit Freigabe bei heiklen Fällen.",
+        result: "<b>Auf Google:</b> Eine Note, die von echten, aktuellen Services gespeist wird — nicht von drei Bewertungen von vor einem Jahr."
+      },
+      {
+        title: "Freitag, 17:00 Uhr: Ein Tisch für sechs am Samstag wird behandelt.",
+        body: "«Ein Tisch für sechs am Samstagabend?» Das System antwortet sofort, prüft Ihre Reservationsregeln, schlägt die noch offenen Zeiten vor und notiert gemeldete Allergien.",
+        body2: "Sofortige Bestätigung, Erinnerung am selben Tag gegen No-Shows, Nachfassung, falls der Gast nicht bestätigt.",
+        result: "<b>Im Saal:</b> Weniger Tische, die für Phantomgäste blockiert sind, weniger Anfragen mitten im Service zu behandeln."
+      },
+      {
+        title: "Saisonale Menüs und Bankette bringen Stammgäste zurück.",
+        body: "Ihre früheren Gäste erhalten die neue Karte oder das Festmenü vor allen anderen. Eine unbeantwortete Bankettanfrage wird höflich nachgefasst, mit den noch freien Daten.",
+        body2: "Der Monatsbericht trennt Reservationen, Nachfassungen und Bewertungen, damit Sie wissen, was den Saal wirklich füllt.",
+        result: "<b>Der Hebel:</b> Gäste, die Sie bereits kennen, kommen leichter zurück als Unbekannte, die erst überzeugt werden müssen."
+      }
+    ]},
+    physio: { label: "Physio / Osteopath", offers: [
+      {
+        title: "Am Ende der Behandlung erhält der Patient den Bewertungslink.",
+        body: "Die Anfrage geht am Ende der Behandlung raus, nie mittendrin — und ohne jede Erwähnung des Behandlungsgrundes.",
+        body2: "Eine einzige Erinnerung, nüchterne Antworten im Voraus vorbereitet, und Sie behalten die Kontrolle über jede heikle Bewertung.",
+        result: "<b>Für die Praxis:</b> Vertrauen ist auf Ihrem Eintrag sichtbar, ohne je die Gesundheit Ihrer Patienten offenzulegen."
+      },
+      {
+        title: "Abends findet eine Anfrage wegen Rückenschmerzen ihren Termin.",
+        body: "Sofortige Antwort, einfache Fragen zur Vorbereitung der Sitzung — Verordnung oder nicht, Erstkonsultation oder Folgebehandlung — ohne jede Ferndiagnose.",
+        body2: "Termin in der Agenda, Erinnerung mit den mitzubringenden Dokumenten, sanfte Nachfassung, falls der Patient nicht bestätigt.",
+        result: "<b>Am Morgen:</b> Sie öffnen die Agenda, und die erste Sitzung ist bereits organisiert."
+      },
+      {
+        title: "Unterbrochene Behandlungen nehmen den Faden wieder auf.",
+        body: "Ein Patient, der mitten im Plan aufgehört hat, erhält eine Einladung zur Standortbestimmung. Ihre sportlichen früheren Patienten werden vor dem Saisonstart erinnert.",
+        body2: "Detaillierter Bericht: Anfragen, Termine, Nachfassungen und Bewertungen, Monat für Monat.",
+        result: "<b>Konkret:</b> Weniger still abgebrochene Behandlungen, eine regelmässigere Agenda."
+      }
+    ]},
+    avocat: { label: "Anwalt / Notar", offers: [
+      {
+        title: "Dossier geschlossen, diskrete Bewertungsanfrage.",
+        body: "Nach einer Unterschrift oder dem Abschluss eines Dossiers erhält der Mandant eine nüchterne Bewertungsanfrage. Die vorbereiteten Antworten bleiben allgemein: nie Details zum Dossier.",
+        body2: "Eine einzige Erinnerung, und jede heikle Bewertung wird Ihnen vor jeder Antwort gemeldet.",
+        result: "<b>Ruf:</b> Ihre Seriosität ist öffentlich sichtbar, Ihre Vertraulichkeit bleibt intakt."
+      },
+      {
+        title: "Eine erste Anfrage am Abend wird qualifiziert, nicht beraten.",
+        body: "Das System antwortet sofort, erfasst die Art des Anliegens und die Dringlichkeit und schlägt dann ein erstes Gespräch vor — ohne je automatisch Rechtsauskünfte zu geben.",
+        body2: "Bestätigung mit der Liste der vorzubereitenden Dokumente, Erinnerung vor dem Gespräch, Nachfassung bei Schweigen.",
+        result: "<b>Für die Kanzlei:</b> Vorbereitete Ersttermine statt vager Nachrichten, die am Morgen zu sortieren sind."
+      },
+      {
+        title: "Fehlende Unterlagen und Fristen werden verfolgt.",
+        body: "Ein Dossier, das auf Dokumente wartet, wird im gemeinsam definierten Rhythmus nachgefasst. Ihre früheren Mandanten erhalten eine nützliche Erinnerung, wenn eine Frist naht — nach Ihren Regeln.",
+        body2: "Der Bericht verfolgt Anfragen, Termine und Nachfassungen, ohne den Inhalt der Dossiers offenzulegen.",
+        result: "<b>Der Gewinn:</b> Weniger Dossiers, die mangels eines Dokuments oder einer Erinnerung schlafen."
+      }
+    ]},
+    fiduciaire: { label: "Treuhänder / Buchhalter", offers: [
+      {
+        title: "Nach der Steuererklärung folgt die Bewertung.",
+        body: "Der Mandant, erleichtert, seine Erklärung abgeschlossen zu haben, erhält den Bewertungslink im richtigen Moment — wenn Ihre Arbeit ihm gerade eine Last abgenommen hat.",
+        body2: "Eine einzige Erinnerung, Antworten in professionellem Ton, monatliche Übersicht Ihrer Note.",
+        result: "<b>Sichtbar:</b> KMU, die einen Treuhänder suchen, sehen aktuelle, zufriedene Mandanten."
+      },
+      {
+        title: "Ein KMU fragt um 21:00 Uhr eine Buchhaltungs-Offerte an.",
+        body: "Sofortige Antwort und Rahmungsfragen: Firmengrösse, MwSt, Anzahl Löhne, aktuelle Software. Dann ein Kennenlerntermin in Ihrer Agenda.",
+        body2: "Erinnerung mit den vorzubereitenden Unterlagen, Nachfassung bei Schweigen, Bewertungsanfrage nach dem ersten Abschluss.",
+        result: "<b>Am nächsten Tag:</b> Sie erhalten einen bereits gerahmten Interessenten — kein blosses «Ihre Tarife?»."
+      },
+      {
+        title: "Fehlende Dokumente werden vor den Fristen nachgefasst.",
+        body: "MwSt, Abschluss, Löhne: Mandanten, die mit Unterlagen im Rückstand sind, erhalten programmierte Erinnerungen vor der Frist — ohne dass Ihr Team jedem einzelnen nachrennt.",
+        body2: "In der Steuersaison werden Ihre früheren Mandanten eingeladen, früh einzureichen. Detaillierter Bericht inklusive.",
+        result: "<b>In der Hochsaison:</b> Weniger manuelle Nachfassungen, weniger Dossiers, die im letzten Moment blockiert sind."
+      }
+    ]},
+    nettoyage: { label: "Reinigungsfirma", offers: [
+      {
+        title: "Übergabe bestanden, Bewertung gleich angefragt.",
+        body: "Der Kunde, der dank einer makellosen Reinigung seine Kaution zurückerhalten hat, erhält den Bewertungslink noch am selben Tag.",
+        body2: "Eine einzige Erinnerung, vorbereitete Antworten und die Verfolgung Ihrer Note jeden Monat.",
+        result: "<b>Auf Google:</b> Der Beweis, dass Ihre Wohnungsübergaben gut laufen — geschrieben von Ihren Kunden."
+      },
+      {
+        title: "Eine dringende Endreinigung wird in einer Minute gerahmt.",
+        body: "«Reinigung 3 Zimmer vor dem 30., möglich?» Das System fragt nach Fläche, Übergabedatum und Zugang und schlägt dann einen Besichtigungs- oder Einsatztermin nach Ihren Regeln vor.",
+        body2: "Bestätigung, Erinnerung vor dem Einsatz, Nachfassung bei Schweigen.",
+        result: "<b>Für Ihre Teams:</b> Vollständige, datierte Anfragen statt vager Anfragen zwischen zwei Baustellen."
+      },
+      {
+        title: "Aus einmalig wird regelmässig.",
+        body: "Eine Offerte ohne Antwort wird nach 3, dann nach 7 Tagen nachgefasst. Ihre Einmal-Kunden erhalten einen Vorschlag für regelmässige Reinigung und die Fenster-Erinnerung vor dem Frühling.",
+        body2: "Der Bericht trennt Anfragen, Einsätze, Nachfassungen und Bewertungen.",
+        result: "<b>Der Hebel:</b> Wiederkehrende Verträge, aufgebaut auf Kunden, die bereits einmal überzeugt wurden."
+      }
+    ]},
+    demenageur: { label: "Umzugsfirma", offers: [
+      {
+        title: "Kartons abgestellt, Bewertung im Moment der Erleichterung angefragt.",
+        body: "Am Abend des Umzugs, wenn alles gut gelaufen ist, erhält der Kunde einen Dank und den Google-Bewertungslink.",
+        body2: "Eine einzige Erinnerung einige Tage später bei Bedarf, Antworten in Ihrem Ton vorbereitet.",
+        result: "<b>Vertrauen:</b> Die nächsten Kunden anvertrauen ihre Möbel der Firma, die andere empfehlen."
+      },
+      {
+        title: "Eine Anfrage am Samstag wird sofort qualifiziert.",
+        body: "Ungefähres Volumen, Stockwerke, Lift, Distanz: Die richtigen Fragen gehen sofort raus, dann wird ein Termin für eine Schätzungsbesichtigung vorgeschlagen.",
+        body2: "Bestätigung, Erinnerung vor der Besichtigung, Nachfassung, falls der Interessent noch vergleicht.",
+        result: "<b>Am Montag:</b> Bereits geplante und dokumentierte Schätzungen — kein Stapel unvollständiger Anfragen."
+      },
+      {
+        title: "Unbeantwortete Offerten werden nachgefasst, bevor die Daten voll sind.",
+        body: "Eine stille Offerte erhält eine Nachfassung nach 3, dann nach 7 Tagen, mit einer ehrlichen Erinnerung: Die Monatsenden sind schnell weg. Ihre früheren Kunden erfahren von Ihren Karton- und Lager-Services.",
+        body2: "Monatsbericht: Anfragen, Besichtigungen, nachgefasste Offerten und Bewertungen.",
+        result: "<b>Planung:</b> Weniger halb leere Lastwagen mangels Nachfassung im richtigen Moment."
+      }
+    ]},
+    paysagiste: { label: "Landschaftsgärtner / Gärtner", offers: [
+      {
+        title: "Hecke geschnitten, Garten sauber: Die Bewertung geht am selben Abend raus.",
+        body: "Der Kunde, der seinen wiederhergestellten Garten bewundert, erhält den Google-Bewertungslink, solange das Resultat noch sichtbar ist.",
+        body2: "Eine einzige Erinnerung, vorbereitete Antworten, die Übersicht Ihrer Note am Monatsende.",
+        result: "<b>Im Quartier:</b> Nachbarn, die einen Gärtner suchen, stossen auf Ihre aktuellen Bewertungen."
+      },
+      {
+        title: "Eine Anfrage zum Baumschnitt erhält die richtigen Fragen.",
+        body: "Sofortige Antwort, Bitte um Fotos und Fläche, dann ein Besichtigungstermin nach Ihren Touren — ohne einen Preis zu versprechen, bevor Sie gesehen haben.",
+        body2: "Bestätigung, Erinnerung vor der Besichtigung, Nachfassung bei Schweigen, Bewertung nach der Arbeit.",
+        result: "<b>Vor Ort:</b> Sie besichtigen bereits dokumentierte Gärten, statt Informationen hinterherzulaufen."
+      },
+      {
+        title: "Frühling und Herbst: Ihre Kunden werden rechtzeitig erinnert.",
+        body: "Schnitt, Vertikutieren, Einwinterung: Die Einladungen gehen im richtigen Moment der Saison raus. Eine Gestaltungs-Offerte ohne Rückmeldung wird höflich nachgefasst.",
+        body2: "Der Bericht verfolgt Anfragen, Besichtigungen, Nachfassungen und Bewertungen, Saison für Saison.",
+        result: "<b>Der Rhythmus:</b> Ein Auftragsbuch, das sich vor dem Ansturm füllt — nicht währenddessen."
+      }
+    ]},
+    technique: { label: "Elektriker / Installateur / Heizungstechniker", offers: [
+      {
+        title: "Störung behoben, Bewertung noch am selben Tag angefragt.",
+        body: "Das warme Wasser ist zurück, das Licht auch: Der Kunde erhält den Google-Bewertungslink, solange die Erleichterung frisch ist.",
+        body2: "Eine einzige Erinnerung, vorbereitete Antworten, monatliche Verfolgung Ihrer Note.",
+        result: "<b>Im Notfall:</b> Der am besten bewertete Betrieb der Gegend wird zuerst kontaktiert."
+      },
+      {
+        title: "Heizungspanne an einem Winterabend — ohne Warten sortiert.",
+        body: "Das System antwortet sofort, erfasst die Art der Anlage und den Grad der Dringlichkeit nach Ihren Regeln und schlägt dann einen Einsatztermin vor.",
+        body2: "Bestätigung, Erinnerung vor dem Einsatz, Nachfassung, falls der Kunde nicht bestätigt, Bewertungsanfrage nach der Reparatur.",
+        result: "<b>Für den Pikettdienst:</b> Qualifizierte und geplante Notfälle statt Anfragen, die über Nacht verloren gehen."
+      },
+      {
+        title: "Jährliche Wartungen und Offerten fassen sich von selbst nach.",
+        body: "Ihre Heizungskunden erhalten die Wartungserinnerung vor der kalten Saison. Eine Offerte für eine Elektro- oder Sanitärrenovation ohne Antwort wird nach 3, dann nach 7 Tagen nachgefasst.",
+        body2: "Detaillierter Bericht: Anfragen, Einsätze, Nachfassungen und Bewertungen.",
+        result: "<b>Das Stammgeschäft:</b> Wiederkehrende Wartungen, die jedes Jahr zurückkommen — ohne Akquise."
+      }
+    ]},
+    veterinaire: { label: "Tierarzt", offers: [
+      {
+        title: "Nach einer Konsultation die Bewertung — mit Takt.",
+        body: "Die Anfrage geht nach Routinebesuchen raus, nie nach einem Notfall oder einem Todesfall: Die sensiblen Situationen, die Sie definieren, sind ausgeschlossen.",
+        body2: "Eine einzige Erinnerung, herzliche Antworten im Voraus vorbereitet, Freigabe vor jedem heiklen Versand.",
+        result: "<b>Für die Praxis:</b> Die Sanftheit Ihres Teams liest sich in Ihren Bewertungen, ohne je einen Besitzer zu verletzen."
+      },
+      {
+        title: "Abends wird ein besorgter Besitzer orientiert, nicht diagnostiziert.",
+        body: "Sofortige Antwort, einfache Fragen zur Vorbereitung der Konsultation, dann ein Termin am nächsten Tag — oder die Weiterleitung an den Notfalldienst nach den Regeln, die Sie festgelegt haben.",
+        body2: "Bestätigung, Erinnerung mit dem mitzubringenden Impfausweis, Nachfassung, falls der Termin nicht bestätigt wird.",
+        result: "<b>Am Morgen:</b> Eine bereits gebuchte und vorbereitete Konsultation statt einer ängstlichen Nachricht, die spät entdeckt wird."
+      },
+      {
+        title: "Impfungen und Kontrollen gehen nicht mehr unter.",
+        body: "Impferinnerungen, Parasitenschutz, Senioren-Check: Jedes Tier wird zu seiner Fälligkeit erinnert, im Namen seines Besitzers.",
+        body2: "Der Bericht verfolgt Anfragen, Termine, gesendete Erinnerungen und erhaltene Bewertungen.",
+        result: "<b>Prävention:</b> Regelmässig betreute Tiere und eine Agenda, die sich sanft füllt."
+      }
+    ]},
+    opticien: { label: "Optiker", offers: [
+      {
+        title: "Brille geliefert und angepasst, Bewertung danach angefragt.",
+        body: "Einige Tage nach der Lieferung, wenn der Kunde scharf sieht und die Fassung ihm steht, trifft der Google-Bewertungslink ein.",
+        body2: "Eine einzige Erinnerung, vorbereitete Antworten, die Verfolgung Ihrer Note jeden Monat.",
+        result: "<b>In der Google-Vitrine:</b> Service und Beratung, erzählt von denen, die Ihre Brillen tragen."
+      },
+      {
+        title: "Ein Sehtest, vom Sofa aus um 21:00 Uhr reserviert.",
+        body: "Sofortige Antwort, einfache Fragen — erste Brille, Erneuerung, Linsen — dann die Test- oder Anprobetermine in Ihrer Agenda.",
+        body2: "Bestätigung, Erinnerung am Vortag, Nachfassung bei Zögern, Bewertungsanfrage nach der Lieferung.",
+        result: "<b>Im Geschäft:</b> Termine ausserhalb der Öffnungszeiten gebucht, ohne eine laufende Anprobe zu unterbrechen."
+      },
+      {
+        title: "Erneuerungen und Linsen werden im richtigen Moment erinnert.",
+        body: "Zwei Jahre nach dem Kauf erhält der Kunde eine Einladung zur Kontrolle und Erneuerung. Linsenträger werden erinnert, bevor ihr Vorrat ausgeht.",
+        body2: "Eine unbeantwortete Gläser-Offerte wird nachgefasst, und der Bericht verfolgt alles.",
+        result: "<b>Treue:</b> Ihre Kunden kommen zu Ihnen zurück, statt zufällig online zu bestellen."
+      }
+    ]},
+    sport: { label: "Fitnessstudio / Coach", offers: [
+      {
+        title: "Nach dem ersten Monat: die Bewertung der Mitglieder, die dranbleiben.",
+        body: "Die Anfrage geht raus, wenn sich die Resultate zu zeigen beginnen — nicht am Tag der Anmeldung. Der Google-Link trifft im Moment des Stolzes ein.",
+        body2: "Eine einzige Erinnerung, motivierende Antworten in Ihrem Ton vorbereitet, die Monatsübersicht.",
+        result: "<b>Sozialer Beweis:</b> Bewertungen echter Mitglieder, die Lust machen, die Tür zu öffnen."
+      },
+      {
+        title: "Ein Probetraining um 21:00 Uhr reserviert — für den nächsten Tag.",
+        body: "«Kann ich morgen probieren?» Sofortige Antwort, zwei Fragen zu Ziel und Niveau, dann ein Probetermin im Plan des Coaches.",
+        body2: "Erinnerung, was mitzubringen ist, Nachfassung, falls der Interessent nicht bestätigt, Bewertungsanfrage nach dem Probetraining.",
+        result: "<b>Umwandlung:</b> Die Motivation des Abends wird zu einem Termin, bevor sie wieder abfällt."
+      },
+      {
+        title: "Inaktive Mitglieder und auslaufende Abos werden nachgefasst.",
+        body: "Ein Mitglied, das seit drei Wochen fehlt, erhält eine ermutigende Nachricht — keine Schuldgefühle. Vor dem Abo-Ende geht rechtzeitig ein Erneuerungsvorschlag raus.",
+        body2: "Frühere Probe-Interessenten werden wieder kontaktiert, und der Bericht verfolgt Anfragen, Probetrainings und Nachfassungen.",
+        result: "<b>Bindung:</b> Ein Mitglied zu halten kostet weniger, als ein neues zu gewinnen."
+      }
+    ]}
+  };
+
+  /* ================= Italian content ================= */
+  var META_IT = "ClientFlowLS — recensioni Google, risposte automatiche immediate sul vostro sito, su WhatsApp e via e-mail, prenotazione online, promemoria e abbonamento mensile addebitato automaticamente su carta tramite Stripe, per PMI locali. Guardate il servizio in azione, offerta per offerta.";
+  var I18N_IT = {
+    brandTag: "· Sistema clienti per PMI",
+    navOffers: "Offerte",
+    navExamples: "Esempi",
+    navDemo: "Demo per offerta",
+    navFaq: "FAQ",
+    navCta: "Vedere la demo",
+    heroH1: "Non perdete più <span class=\"serif\">clienti.</span>",
+    heroSub: "Recensioni Google, risposte automatiche immediate sul vostro sito, su WhatsApp e via e-mail, prenotazione online e promemoria degli appuntamenti: un sistema semplice, installato per voi, che lavora anche quando siete occupati — o chiusi.",
+    heroCta1: "Vedere il servizio in azione",
+    heroCta2: "Vedere le offerte",
+    heroNote: "Demo cliccabile qui sotto, offerta per offerta — il servizio in azione, non l'installazione. Senza impegno; l'abbonamento viene addebitato automaticamente ogni mese su carta tramite Stripe.",
+    phoneBiz: "Il vostro salone",
+    phoneWhen: "Sabato · 18:12",
+    phoneMsg1: "Buongiorno, avreste un posto per un taglio sabato prossimo?<span class=\"time\">18:12</span>",
+    phoneMsg2: "Buongiorno, con piacere. Sabato restano le 10:00 o le 14:30. Quale preferite?<span class=\"time\">Risposta automatica · 18:12</span>",
+    phoneMsg3: "Le 10:00, perfetto.<span class=\"time\">18:14</span>",
+    phoneMsg4: "Annotato: sabato alle 10:00. Riceverete un promemoria il giorno prima. A sabato!<span class=\"time\">18:14</span>",
+    phoneRdvB: "Appuntamento aggiunto al calendario",
+    phoneRdvSpan: "Promemoria automatico il giorno prima",
+    phoneCaption: "<b>Esempio illustrativo.</b> Il salone è chiuso, ma la cliente è comunque prenotata.",
+    stat1b: "Immediata",
+    stat1s: "risposta automatica alle richieste scritte",
+    stat2b: "24/7",
+    stat2s: "sere, fine settimana e giorni festivi",
+    stat3b: "Meno di 2 ore",
+    stat3s: "di installazione, con gli accessi pronti",
+    stat4b: "Stripe",
+    stat4s: "abbonamento mensile addebitato automaticamente su carta",
+    catLabel: "<b>La vostra attività?</b> 16 esempi in 4 categorie — cliccate sulla vostra.",
+    cat1: "<b>Auto e artigianato</b> <span>6 attività <span class=\"arrow\" aria-hidden=\"true\">→</span></span>",
+    cat2: "<b>Salute e forma</b> <span>5 attività <span class=\"arrow\" aria-hidden=\"true\">→</span></span>",
+    cat3: "<b>Commercio e quotidiano</b> <span>2 attività <span class=\"arrow\" aria-hidden=\"true\">→</span></span>",
+    cat4: "<b>Consulenza e immobiliare</b> <span>3 attività <span class=\"arrow\" aria-hidden=\"true\">→</span></span>",
+    probEyebrow: "Il problema",
+    probH2: "Una richiesta senza risposta non <span class=\"serif\">torna indietro.</span>",
+    probP: "I vostri clienti scrivono quando ci pensano — spesso la sera, sul vostro sito, su WhatsApp o via e-mail — mentre voi lavorate o siete chiusi. Se devono aspettare fino al giorno dopo, hanno già scritto a un concorrente.",
+    loss1When: "Domenica, 21:00",
+    loss1H: "La richiesta della sera",
+    loss1P: "Un potenziale cliente scrive sul vostro sito o su WhatsApp. Nessuno risponde prima di lunedì mattina. Il concorrente, invece, ha risposto in un minuto.",
+    loss2When: "Dopo ogni prestazione",
+    loss2H: "La recensione mai chiesta",
+    loss2P: "Il cliente se ne va contento, ma nessuno gli chiede una recensione Google. Il vostro punteggio ristagna e i prossimi clienti scelgono chi è valutato meglio.",
+    loss3When: "5 giorni dopo",
+    loss3H: "Il preventivo senza seguito",
+    loss3P: "Preventivo inviato, poi silenzio. Senza un sollecito, quel cliente quasi convinto firma altrove — anche se era a portata di mano.",
+    offEyebrow: "Le offerte",
+    offH2: "Tre livelli. Un solo <span class=\"serif\">obiettivo.</span>",
+    offHeadP: "Partite dalla reputazione, oppure coprite l'intero percorso del cliente. Installazione unica, poi abbonamento mensile addebitato automaticamente su carta tramite Stripe.",
+    o1kicker: "Offerta 1",
+    o1h: "Recensioni Google",
+    o1for: "Per partire in modo semplice: la vostra reputazione su Google, e nient'altro.",
+    o1per: "/ mese",
+    o1install: "Installazione unica: <b>790 CHF</b>",
+    o1li1: "<b>Richieste automatiche di recensioni Google</b> dopo ogni appuntamento",
+    o1li2: "<b>Link diretto e codice QR</b> da mostrare ai vostri clienti",
+    o1li3: "<b>Risposte alle recensioni</b>, nel vostro tono",
+    o1note: "<b>Ideale se</b> partite ora e volete prima una scheda Google che ispira fiducia.",
+    o1btn: "Scegliere l'offerta 1",
+    o2badge: "Consigliata",
+    o2kicker: "Offerta 2",
+    o2h: "Clienti senza perdite",
+    o2for: "Tutto ciò che serve per non perdere più nessuna richiesta scritta — e riempire la vostra agenda.",
+    o2per: "/ mese",
+    o2install: "Installazione unica: <b>1'690 CHF</b>",
+    o2li1: "<b>Tutta l'offerta 1 inclusa</b> — richieste automatiche di recensioni Google dopo ogni appuntamento, link e codice QR, risposte alle recensioni",
+    o2li2: "<b>Risposte automatiche immediate, 24 ore su 24 e 7 giorni su 7</b>, alle richieste scritte dei vostri clienti",
+    o2li3: "<b>Chatbot intelligente sul vostro sito</b> che risponde alle domande frequenti",
+    o2li4: "<b>WhatsApp</b> — i vostri clienti scrivono, il sistema risponde subito",
+    o2li5: "<b>E-mail</b> — risposte automatiche alle richieste ricevute",
+    o2li6: "<b>Prenotazione online</b> collegata alla vostra agenda",
+    o2li7: "<b>Promemoria automatici degli appuntamenti</b> — meno dimenticanze e annullamenti all'ultimo minuto",
+    o2li8: "<b>300 messaggi inclusi</b> al mese — oltre, 0,10 CHF per messaggio aggiuntivo, fatturati mensilmente",
+    o2note: "<b>Ideale se</b> i vostri clienti vi scrivono la sera, nel fine settimana o mentre lavorate — e ogni richiesta conta.",
+    o2btn: "Scegliere l'offerta 2",
+    o3kicker: "Offerta 3",
+    o3h: "Sistema completo",
+    o3for: "Per le aziende con molto lavoro che vogliono anche recuperare il denaro già sul tavolo.",
+    o3per: "/ mese",
+    o3install: "Installazione unica: <b>2'690 CHF</b>",
+    o3li1: "<b>Tutta l'offerta 2</b> — recensioni, risposte automatiche, chatbot, WhatsApp, e-mail, prenotazione e promemoria",
+    o3li2: "<b>Solleciti automatici dei preventivi</b> dopo 3 e 7 giorni",
+    o3li3: "<b>Riattivazione dei vecchi clienti</b>: ritorni, offerte stagionali",
+    o3li4: "<b>Rapporto mensile dettagliato</b>: richieste, appuntamenti, preventivi sollecitati, recensioni",
+    o3li5: "<b>800 messaggi inclusi</b> al mese — oltre, 0,10 CHF per messaggio aggiuntivo, fatturati mensilmente",
+    o3li6: "<b>Assistenza</b> — presa in carico entro 4 ore lavorative",
+    o3note: "<b>Ideale se</b> inviate molti preventivi o avete una clientela da far tornare.",
+    o3btn: "Scegliere l'offerta 3",
+    offersNote: "Prezzi in CHF. L'installazione si paga prima dell'attivazione tramite un link di pagamento Stripe; l'abbonamento viene addebitato automaticamente ogni mese su carta tramite Stripe. Oltre la quota di messaggi inclusa nella vostra offerta, i messaggi aggiuntivi vengono fatturati a 0,10 CHF per messaggio, una volta al mese — il servizio continua senza interruzioni. Nessun risultato è garantito: il sistema risponde, sollecita e organizza — i vostri clienti decidono. <a href=\"#exemples\"><b>Guardate cosa significa nella vostra attività ↓</b></a>",
+    siteEyebrow: "Opzione · Ancora senza sito",
+    siteH2: "Niente sito? <span class=\"serif\">Ve ne creiamo uno.</span>",
+    siteP: "Ancora nessun sito, o un sito datato? Creiamo il vostro sito vetrina professionale: una pagina chiara con i vostri servizi, i vostri orari, i vostri recapiti e la prenotazione online integrata. Si aggiunge all'offerta che scegliete — il sistema ClientFlowLS si collega direttamente.",
+    sitePriceSpan: "pagamento unico — nessun abbonamento in più",
+    siteBtn: "Aggiungere il sito vetrina alla mia richiesta",
+    siteLi1: "<b>Presentazione</b> della vostra azienda, in una pagina chiara e curata",
+    siteLi2: "<b>Servizi e orari</b> mostrati in modo semplice, facili da aggiornare",
+    siteLi3: "<b>Contatto diretto</b> e pulsante WhatsApp ben visibile",
+    siteLi4: "<b>Prenotazione online</b> integrata nella pagina",
+    siteLi5: "<b>Recensioni Google</b> integrate, per rassicurare fin dalla prima visita",
+    siteLi6: "<b>Chatbot collegato</b> — risponde alle domande e prende gli appuntamenti",
+    stepsEyebrow: "Come funziona",
+    stepsH2: "Installato in meno di 2 ore. <span class=\"serif\">Poi, gira da solo.</span>",
+    stepsHeadP: "Nessun software da imparare, nessuna dashboard da controllare. Voi conservate i vostri strumenti, noi colleghiamo il sistema.",
+    step1h: "Demo di 15 minuti",
+    step1p: "Vi mostriamo il servizio in azione nella vostra attività, offerta per offerta, e dove perdete clienti oggi. Scegliete l'offerta adatta, senza pressioni — l'installazione viene dopo.",
+    step2h: "Installazione in meno di 2 ore",
+    step2p: "Collegamento del vostro calendario, del vostro link per le recensioni Google, del vostro sito, di WhatsApp e della vostra e-mail. I messaggi sono scritti nel vostro tono e convalidati con voi.",
+    step3h: "Test completo, insieme",
+    step3p: "Simuliamo una richiesta reale dall'inizio alla fine: risposta, appuntamento, promemoria, richiesta di recensione. Tutto viene verificato prima del lancio.",
+    step4h: "Gira, da solo",
+    step4p: "Il sistema risponde e sollecita 24 ore su 24. Ricevete un rapporto mensile chiaro e intervenite solo quando un caso lo richiede.",
+    stripeH: "Pagamento automatizzato con Stripe, zero burocrazia",
+    stripeP: "Ogni mese, il vostro abbonamento viene addebitato automaticamente su carta tramite Stripe, per l'importo della vostra offerta, con ricevuta via e-mail — niente da cercare, nessuno da sollecitare. I costi di installazione si pagano una sola volta, tramite un link di pagamento Stripe.",
+    stripeAmtB: "Da 190 a 690 CHF",
+    stripeAmtS: "al mese, a seconda dell'offerta",
+    dlEyebrow: "Demo del servizio in azione · per offerta",
+    dlH2: "Guardate cosa ricevono i vostri clienti, <span class=\"serif\">offerta per offerta.</span>",
+    dlHeadP: "Scegliete un'attività, poi l'offerta 1, 2 o 3: seguite i messaggi inviati ai vostri clienti, dal primo contatto al pagamento con Stripe. Non è una demo di installazione — l'installazione, meno di 2 ore, avviene dopo, insieme a voi. Tempo simulato, esempi illustrativi, nessun cliente reale.",
+    dlLabel1: "1 · La vostra attività",
+    dlTrade1: "Garage / officina",
+    dlTrade2: "Dentista / clinica",
+    dlTrade3: "Parrucchiere / barbiere",
+    dlTrade4: "Agenzia immobiliare",
+    dlLabel2: "2 · L'offerta da vedere in azione",
+    dlOffer1: "<b>Offerta 1</b><span>Recensioni Google · 190 CHF/mese</span>",
+    dlOffer2: "<b>Offerta 2</b><span>Clienti senza perdite · 490 CHF/mese</span>",
+    dlOffer3: "<b>Offerta 3</b><span>Sistema completo · 690 CHF/mese</span>",
+    dlNote: "Esempio illustrativo: messaggi e cifre fittizi, nessun cliente reale, nessuna promessa di risultati. Durante l'installazione, tutto viene adattato alla vostra attività, ai vostri orari e al vostro link per le recensioni Google. Abbonamento addebitato automaticamente ogni mese su carta tramite Stripe.",
+    faqEyebrow: "Domande frequenti",
+    faqH2: "Semplice, <span class=\"serif\">senza sorprese.</span>",
+    faqQ1: "Devo cambiare i miei strumenti attuali?",
+    faqA1: "No. Il sistema si collega a ciò che avete già: il vostro calendario, la vostra scheda Google, il vostro sito, la vostra e-mail o WhatsApp. Continuate a lavorare come prima.",
+    faqQ2: "Cosa succede se un cliente lascia una recensione negativa?",
+    faqA2: "Viene preparata una risposta calma e professionale, nel tono definito insieme. Per un caso delicato, venite avvisati prima di qualsiasi invio, così mantenete il controllo.",
+    faqQ3: "Posso iniziare con l'offerta 1 e poi passare all'offerta 2?",
+    faqA3: "Sì. Molti iniziano con le recensioni Google, poi aggiungono la risposta automatica e le prenotazioni quando vedono il sistema in funzione. Adattiamo l'installazione a ciò che avete già.",
+    faqQ4: "Come pago?",
+    faqA4: "Il vostro abbonamento viene addebitato automaticamente ogni mese su carta tramite Stripe, per l'importo della vostra offerta, con ricevuta via e-mail. I costi di installazione si pagano una sola volta, tramite un link di pagamento Stripe, prima dell'attivazione.",
+    faqQ5: "Cosa succede se supero i messaggi inclusi?",
+    faqA5: "Il servizio continua senza interruzioni; i messaggi aggiuntivi vengono fatturati a 0,10 CHF per messaggio, una volta al mese.",
+    faqQ6: "Attraverso quali canali il sistema risponde ai miei clienti?",
+    faqA6: "Solo per iscritto: il chatbot sul vostro sito, WhatsApp e l'e-mail. Con le offerte 2 e 3, ogni richiesta scritta riceve una risposta automatica immediata, 24 ore su 24 e 7 giorni su 7 — e potete riprendere la conversazione in qualsiasi momento.",
+    faqQ7: "Non ho un sito internet: funziona lo stesso?",
+    faqA7: "Sì. Il sistema funziona con la vostra scheda Google, WhatsApp o la vostra e-mail, e un link di prenotazione. Ancora nessun sito, o un sito datato? Creiamo il vostro sito vetrina professionale: una pagina chiara con i vostri servizi, i vostri orari, i vostri recapiti e la prenotazione online integrata — 500 CHF, pagamento unico, con il chatbot collegato.",
+    faqQ8: "I risultati sono garantiti?",
+    faqA8: "No — e diffidate di chi ve lo promette. ClientFlowLS garantisce il sistema: risposta automatica immediata, solleciti, promemoria e rapporti. Quanti clienti guadagnate dipende dal vostro mercato e dalla vostra offerta.",
+    exEyebrow: "Esempi per attività",
+    exH2: "Cliccate sulla vostra attività, <span class=\"serif\">confrontate le offerte.</span>",
+    exHeadP: "16 attività coperte, situazioni illustrative, nessun cliente reale: scegliete la vostra, poi confrontate le tre offerte.",
+    exLabel1: "1 · La vostra attività",
+    grp1: "Auto e artigianato",
+    grp2: "Salute e forma",
+    grp3: "Commercio e quotidiano",
+    grp4: "Consulenza e immobiliare",
+    bizGarage: "Garage / officina",
+    bizArtisan: "Artigiano",
+    bizTechnique: "Elettricista / idraulico / tecnico del riscaldamento",
+    bizPaysagiste: "Paesaggista / giardiniere",
+    bizDemenageur: "Impresa di traslochi",
+    bizNettoyage: "Impresa di pulizie",
+    bizDentiste: "Dentista / clinica",
+    bizPhysio: "Fisioterapista / osteopata",
+    bizVeterinaire: "Veterinario",
+    bizOpticien: "Ottico",
+    bizSport: "Palestra / coach",
+    bizCoiffeur: "Parrucchiere / barbiere",
+    bizRestaurant: "Ristorante",
+    bizImmo: "Agenzia immobiliare",
+    bizAvocat: "Avvocato / notaio",
+    bizFiduciaire: "Fiduciaria / contabile",
+    exLabel2: "2 · L'offerta da confrontare",
+    offTab1: "Offerta 1 · 190 CHF/mese",
+    offTab2: "Offerta 2 · 490 CHF/mese",
+    offTab3: "Offerta 3 · 690 CHF/mese",
+    demoEyebrow: "Demo gratuita · 15 minuti",
+    demoH2: "Guardate cosa perdete <span class=\"serif\">oggi.</span>",
+    demoP: "Compilate il modulo: prepara un'e-mail pronta da inviare. Niente viene inviato automaticamente — la rileggete voi, poi la inviate dalla vostra casella e-mail.",
+    demoPt1: "<b>15 minuti, in videochiamata</b> — all'ora che vi conviene.",
+    demoPt2: "<b>Guardiamo le vostre richieste attuali</b> e dove si perdono.",
+    demoPt3: "<b>Ne uscite con un parere chiaro</b>, anche se non prendete nulla — il pagamento con Stripe spiegato in un minuto.",
+    lblEntreprise: "Nome dell'azienda",
+    lblNom: "Il vostro nome",
+    lblEmail: "La vostra e-mail",
+    lblTel: "Telefono <span class=\"opt\">(facoltativo)</span>",
+    lblOffre: "Offerta che vi interessa",
+    lblSite: "Il vostro sito internet",
+    lblMessage: "La vostra situazione <span class=\"opt\">(facoltativo)</span>",
+    formSubmit: "Preparare la mia e-mail di demo",
+    formNote: "Nessun invio automatico. L'e-mail si apre nella vostra casella, pronta da rileggere.",
+    previewH: "La vostra e-mail è pronta",
+    previewP: "Rileggetela, poi apritela nella vostra casella o copiatela.",
+    emailOpen: "Aprire nella mia casella e-mail",
+    emailCopy: "Copiare il messaggio",
+    footP: "Sistema clienti per PMI locali · Svizzera · Pagamento con Stripe",
+    footOffers: "Offerte",
+    footExamples: "Esempi",
+    footFaq: "FAQ",
+    footDemo: "Demo per offerta",
+    footBook: "Prenotare"
+  };
+  var I18N_PH_IT = {
+    phEntreprise: "Es. Salone Belle Vue",
+    phNom: "Es. Maria Rossi",
+    phEmail: "voi@azienda.ch",
+    phTel: "+41 …",
+    phMessage: "Es. Riceviamo richieste la sera e rispondiamo il giorno dopo…"
+  };
+  var I18N_ARIA_IT = {
+    ariaNav: "Navigazione principale",
+    ariaPhone: "Esempio illustrativo di una conversazione automatica con una cliente di un salone di parrucchiere",
+    ariaCats: "Categorie di attività",
+    ariaDemoTrades: "Attività della demo",
+    ariaDemoOffers: "Offerta della demo",
+    ariaProgress: "Avanzamento della demo",
+    ariaScenario: "Esempio selezionato"
+  };
+  var SELECT_IT = {
+    offre: [
+      "Non lo so ancora — consigliatemi",
+      "Offerta 1 — Recensioni Google (790 CHF + 190 CHF/mese)",
+      "Offerta 2 — Clienti senza perdite (1'690 CHF + 490 CHF/mese)",
+      "Offerta 3 — Sistema completo (2'690 CHF + 690 CHF/mese)"
+    ],
+    site: [
+      "Ho già un sito",
+      "Niente sito — voglio il sito vetrina (500 CHF, pagamento unico)",
+      "Niente sito — non per il momento"
+    ]
+  };
+  /* ---------- Interactive demo, Italian ---------- */
+  var DEMO_TRADES_IT = {
+    garage: {
+      biz: "La vostra officina",
+      demande: "Buongiorno, i miei freni cigolano da ieri. Avreste un posto questa settimana?",
+      reponse: "Buongiorno, sì. Martedì alle 9:00 o mercoledì alle 14:00 per un controllo dei freni. Quale preferite?",
+      choix: "Martedì alle 9:00, perfetto.",
+      rdv: "Controllo dei freni — martedì alle 9:00",
+      rappel: "Promemoria: il vostro controllo dei freni è domani alle 9:00. A domani!",
+      avis: "Grazie per la vostra visita. Una recensione Google ci aiuterebbe molto — il link diretto è qui, bastano 30 secondi.",
+      apres: "l'auto è stata ritirata dopo la riparazione",
+      avisRelance: "Buongiorno, piccolo promemoria: se siete rimasti soddisfatti del nostro lavoro, una recensione Google ci aiuterebbe molto. Il link diretto è qui — grazie!",
+      avisRecu: "★★★★★ — Servizio rapido, prezzo annunciato rispettato. Lo consiglio.",
+      avisReponse: "Grazie mille per la vostra fiducia! Vi aspettiamo per la prossima manutenzione.",
+      devisMsg: "Buongiorno, torno da voi riguardo al preventivo per la frizione inviato 3 giorni fa. Desiderate prenotare un appuntamento, o avete una domanda sul preventivo?",
+      devisDetail: "Preventivo frizione — sollecito dopo 3 giorni, poi dopo 7 in caso di silenzio",
+      reactMsg: "Buongiorno, la vostra ultima manutenzione da noi risale a 8 mesi fa. Desiderate che vi proponga un appuntamento questa settimana o la prossima?",
+      reactDetail: "Vecchio cliente — manutenzione in scadenza"
+    },
+    dentiste: {
+      biz: "Il vostro studio dentistico",
+      demande: "Buongiorno, ho un dente sensibile dal fine settimana. Potete ricevermi presto?",
+      reponse: "Buongiorno, sì. Domani alle 8:30 o alle 11:00 per un primo controllo. Quale preferite?",
+      choix: "Domani alle 8:30, grazie.",
+      rdv: "Primo controllo — domani alle 8:30",
+      rappel: "Promemoria: il vostro appuntamento è domani alle 8:30. Ricordate la tessera dell'assicurazione.",
+      avis: "Grazie per la vostra visita. La vostra recensione Google aiuta altri pazienti a trovarci — il link diretto è qui.",
+      apres: "il paziente è uscito dallo studio dopo il controllo",
+      avisRelance: "Buongiorno, piccolo promemoria: se la vostra visita è andata bene, una recensione Google aiuta altri pazienti a trovarci. Il link diretto è qui — grazie!",
+      avisRecu: "★★★★★ — Accoglienza dolce, spiegazioni chiare, zero dolore.",
+      avisReponse: "Grazie per la vostra fiducia e le vostre parole. Vi aspettiamo per il prossimo controllo.",
+      devisMsg: "Buongiorno, torno da voi riguardo al piano di trattamento (preventivo) consegnato 3 giorni fa. Desiderate parlarne o prenotare la prima seduta?",
+      devisDetail: "Piano di trattamento — sollecito dopo 3 giorni, poi dopo 7 in caso di silenzio",
+      reactMsg: "Buongiorno, il vostro ultimo controllo annuale risale a 12 mesi fa. Desiderate prenotare il prossimo?",
+      reactDetail: "Vecchio paziente — controllo annuale in scadenza"
+    },
+    coiffeur: {
+      biz: "Il vostro salone",
+      demande: "Buongiorno, avreste un posto per un taglio sabato prossimo?",
+      reponse: "Buongiorno, con piacere. Sabato restano le 10:00 o le 14:30. Quale preferite?",
+      choix: "Le 10:00, perfetto.",
+      rdv: "Taglio — sabato alle 10:00",
+      rappel: "Promemoria: il vostro taglio è domani alle 10:00. A domani!",
+      avis: "Grazie per la vostra visita. Una recensione Google ci farebbe molto piacere — il link diretto è qui, bastano 30 secondi.",
+      apres: "la cliente è uscita dal salone, taglio terminato",
+      avisRelance: "Buongiorno, piccolo promemoria: se il vostro taglio vi piace, una recensione Google ci farebbe molto piacere. Il link diretto è qui — grazie!",
+      avisRecu: "★★★★★ — Taglio impeccabile, salone accogliente, tornerò.",
+      avisReponse: "Grazie mille! È un piacere acconciarvi, a prestissimo al salone.",
+      devisMsg: "Buongiorno, torno da voi riguardo al preventivo per il balayage inviato 3 giorni fa. Desiderate prenotare l'appuntamento necessario, o modificare la proposta?",
+      devisDetail: "Preventivo balayage — sollecito dopo 3 giorni, poi dopo 7 in caso di silenzio",
+      reactMsg: "Buongiorno, sono passate circa 10 settimane dal vostro ultimo colore. Desiderate che vi proponga un appuntamento per le radici?",
+      reactDetail: "Vecchia cliente — colore da rinnovare"
+    },
+    immo: {
+      biz: "La vostra agenzia",
+      demande: "Buongiorno, vorrei visitare l'appartamento di 3,5 locali visto sul vostro sito. È possibile questa settimana?",
+      reponse: "Buongiorno, sì. Giovedì alle 17:00 o venerdì alle 12:15 per la visita. Quale preferite?",
+      choix: "Giovedì alle 17:00, grazie.",
+      rdv: "Visita appartamento 3,5 locali — giovedì alle 17:00",
+      rappel: "Promemoria: la vostra visita è domani alle 17:00. L'indirizzo esatto vi è stato inviato via e-mail.",
+      avis: "Grazie per la vostra fiducia. La vostra recensione Google aiuta altri venditori e acquirenti — il link diretto è qui.",
+      apres: "la firma è terminata",
+      avisRelance: "Buongiorno, piccolo promemoria: la vostra recensione Google aiuta altri venditori e acquirenti a fidarsi di noi. Il link diretto è qui — grazie!",
+      avisRecu: "★★★★★ — Accompagnamento chiaro dal primo appuntamento alla firma.",
+      avisReponse: "Grazie per la vostra fiducia durante tutto il progetto. Vi auguriamo il meglio nella vostra nuova casa.",
+      devisMsg: "Buongiorno, torno da voi riguardo alla proposta inviata 3 giorni fa. Desiderate parlarne questa settimana?",
+      devisDetail: "Proposta / stima — sollecito dopo 3 giorni, poi dopo 7 in caso di silenzio",
+      reactMsg: "Buongiorno, l'anno scorso avevamo parlato del vostro progetto. Il mercato del vostro quartiere è cambiato: desiderate un aggiornamento rapido, senza impegno?",
+      reactDetail: "Vecchio contatto — progetto da riattivare"
+    }
+  };
+  var DEMO_OFFERS_IT = {
+    1: {
+      name: "Offerta 1 · Recensioni Google",
+      price: "190 CHF",
+      summary: "<b>Offerta 1 — Recensioni Google (190 CHF/mese).</b> Solo la reputazione: richiesta di recensione, un unico sollecito gentile, risposte alle recensioni e un rapporto semplice. Nessuna risposta automatica alle richieste e nessuna prenotazione — è l'offerta 2."
+    },
+    2: {
+      name: "Offerta 2 · Clienti senza perdite",
+      price: "490 CHF",
+      summary: "<b>Offerta 2 — Clienti senza perdite (490 CHF/mese).</b> Tutta l'offerta 1, più le risposte automatiche immediate 24 ore su 24 e 7 giorni su 7 sul vostro sito, su WhatsApp e via e-mail, la prenotazione online collegata alla vostra agenda, i promemoria degli appuntamenti e 300 messaggi inclusi al mese (oltre: 0,10 CHF per messaggio aggiuntivo, fatturati mensilmente)."
+    },
+    3: {
+      name: "Offerta 3 · Sistema completo",
+      price: "690 CHF",
+      summary: "<b>Offerta 3 — Sistema completo (690 CHF/mese).</b> Tutta l'offerta 2, più il sollecito dei preventivi, la riattivazione dei vecchi clienti, il rapporto dettagliato, l'assistenza con presa in carico entro 4 ore lavorative e 800 messaggi inclusi al mese (oltre: 0,10 CHF per messaggio aggiuntivo, fatturati mensilmente)."
+    }
+  };
+  function stripeStepIT(offer){
+    var o = DEMO_OFFERS_IT[offer];
+    return {
+      min: "Ogni mese · Pagamento",
+      title: "Addebitato ogni mese su carta tramite Stripe, senza pensarci",
+      text: "Il vostro abbonamento " + o.name + " viene addebitato automaticamente ogni mese su carta tramite Stripe, con ricevuta via e-mail. I costi di installazione si pagano una sola volta, tramite un link di pagamento Stripe.",
+      visual: '<div class="wise-card"><span class="wise-pill">Stripe</span>' +
+        '<p class="wise-amount">' + o.price + ' <span>/ mese · ' + o.name + '</span></p>' +
+        '<p>Abbonamento addebitato automaticamente ogni mese su carta tramite Stripe.</p>' +
+        '<p class="wise-alt">Niente da inserire qui — l\'addebito avviene tramite Stripe, con ricevuta via e-mail.</p></div>'
+    };
+  }
+  function demoStepsIT(t, offer){
+    var demande = {
+      min: "Domenica, 21:00 · Richiesta del cliente",
+      title: "Arriva una richiesta di un cliente",
+      text: t.biz + " è chiuso — è esattamente lì che i clienti si perdono. Ecco cosa fa il sistema, senza che dobbiate toccare nulla.",
+      visual: '<div class="msg in">' + t.demande + '<span class="time">Domenica · 21:00</span></div>'
+    };
+    var reponse = {
+      min: "21:01 · Risposta automatica",
+      title: "Risposta automatica immediata",
+      text: "Il sistema risponde subito, nel vostro tono, e propone orari reali secondo i vostri orari di apertura. Non un messaggio di attesa: una risposta utile.",
+      visual: '<div class="msg in">' + t.demande + '<span class="time">21:00</span></div>' +
+              '<div class="msg out">' + t.reponse + '<span class="time">Risposta automatica · 21:01</span></div>'
+    };
+    var canaux = {
+      min: "In continuo · Sito, WhatsApp ed e-mail",
+      title: "Tutti i vostri canali scritti rispondono subito",
+      text: "Chatbot sul vostro sito, WhatsApp o e-mail: ovunque il cliente scriva, il sistema risponde immediatamente, 24 ore su 24 e 7 giorni su 7, nel vostro tono — 300 messaggi inclusi al mese con l'offerta 2, oltre 0,10 CHF per messaggio aggiuntivo.",
+      visual: '<div class="msg in">Buongiorno, siete aperti sabato?<span class="time">WhatsApp · domanda frequente</span></div>' +
+              '<div class="msg out">Buongiorno, sì, sabato dalle 9:00 alle 17:00. Desiderate prenotare un appuntamento?<span class="time">Risposta automatica · immediata</span></div>' +
+              '<div class="rdv-card"><div class="tick" aria-hidden="true">✓</div><div><b>Sito, WhatsApp ed e-mail coperti</b><span>300 messaggi inclusi al mese · risposte 24 ore su 24, 7 giorni su 7</span></div></div>'
+    };
+    var rdv = {
+      min: "21:03 · Appuntamento confermato",
+      title: "L'appuntamento si prenota da solo",
+      text: "Il cliente sceglie, l'appuntamento entra nel vostro calendario e la conferma parte immediatamente. Non avete dovuto fare nulla.",
+      visual: '<div class="msg in">' + t.choix + '<span class="time">21:03</span></div>' +
+              '<div class="rdv-card"><div class="tick" aria-hidden="true">✓</div><div><b>' + t.rdv + '</b><span>Aggiunto al calendario · conferma inviata</span></div></div>'
+    };
+    var rappel = {
+      min: "Il giorno prima · Promemoria automatico",
+      title: "Promemoria automatico",
+      text: "Il giorno prima dell'appuntamento, il cliente riceve un promemoria. Meno dimenticanze, meno orari persi.",
+      visual: '<div class="msg out">' + t.rappel + '<span class="time">Promemoria automatico · il giorno prima</span></div>'
+    };
+    var avis = {
+      min: "Dopo l'appuntamento · Recensione Google",
+      title: "Richiesta di recensione Google",
+      text: "L'appuntamento è passato, il cliente è contento: la richiesta di recensione parte al momento giusto, con il vostro link Google diretto. Un unico sollecito gentile se non arriva nulla.",
+      visual: '<div class="msg out">' + t.avis + '<span class="time">Dopo l\'appuntamento</span></div>'
+    };
+    var rapport = {
+      min: "Fine mese · Rapporto",
+      title: "Un rapporto mensile, leggibile in 1 minuto",
+      text: "Nessuna dashboard da controllare: un riepilogo chiaro di ciò che il sistema ha fatto. Le cifre sono un esempio di presentazione, non una promessa.",
+      visual: reportVisual([
+        ["Richieste ricevute", "42", 100],
+        ["Risposte immediate", "40", 95],
+        ["Messaggi trattati questo mese", "186 / 300", 62],
+        ["Appuntamenti prenotati", "27", 64],
+        ["Recensioni Google richieste", "25", 60]
+      ])
+    };
+
+    if (offer === 1) {
+      return [
+        {
+          min: "Giorno 1 · Dopo la prestazione",
+          title: "Richiesta di recensione Google",
+          text: "Non appena " + t.apres + ", la richiesta di recensione parte automaticamente, con il vostro link Google diretto — nel momento in cui il cliente è più contento.",
+          visual: '<div class="msg out">' + t.avis + '<span class="time">Dopo la prestazione</span></div>'
+        },
+        {
+          min: "Giorno 3 · Se nessuna recensione",
+          title: "Un sollecito gentile, una sola volta",
+          text: "Nessuna recensione dopo 3 giorni? Un unico promemoria, cortese, senza insistere. Poi il cliente viene lasciato tranquillo.",
+          visual: '<div class="msg out">' + t.avisRelance + '<span class="time">Sollecito automatico · giorno 3</span></div>'
+        },
+        {
+          min: "Recensione ricevuta · Esempio illustrativo",
+          title: "Risposta alla recensione, nel vostro tono",
+          text: "Ogni recensione ricevuta ha la sua risposta preparata nel tono definito con voi. Per un caso delicato, venite avvisati prima di qualsiasi invio.",
+          visual: '<div class="msg in">' + t.avisRecu + '<span class="time">Recensione Google · esempio</span></div>' +
+                  '<div class="msg out">' + t.avisReponse + '<span class="time">Risposta pubblicata</span></div>'
+        },
+        {
+          min: "Fine mese · Rapporto semplice",
+          title: "Rapporto semplice: le vostre recensioni, il vostro punteggio",
+          text: "Un breve riepilogo della vostra reputazione: richieste inviate, nuove recensioni, punteggio medio. Le cifre sono un esempio di presentazione, non una promessa.",
+          visual: reportVisual([
+            ["Richieste di recensione inviate", "32", 100],
+            ["Solleciti gentili", "9", 28],
+            ["Nuove recensioni Google", "18", 56],
+            ["Punteggio medio", "4,8 / 5", 96]
+          ])
+        },
+        stripeStepIT(1)
+      ];
+    }
+
+    if (offer === 3) {
+      return [demande, reponse, canaux, rdv, rappel, avis,
+        {
+          min: "Giorno 3, poi giorno 7 · Preventivo senza risposta",
+          title: "Sollecito automatico dei preventivi",
+          text: "Un preventivo rimasto senza notizie viene sollecitato dopo 3 giorni, poi un'ultima volta dopo 7. Le pratiche già aperte hanno una vera seconda possibilità.",
+          visual: '<div class="msg out">' + t.devisMsg + '<span class="time">Sollecito automatico · giorno 3</span></div>' +
+                  '<div class="rdv-card"><div class="tick" aria-hidden="true">↻</div><div><b>' + t.devisDetail + '</b><span>Senza risposta, ci si ferma lì</span></div></div>'
+        },
+        {
+          min: "Al momento giusto · Vecchio cliente",
+          title: "Riattivazione dei vecchi clienti",
+          text: "I vostri vecchi clienti vengono ricontattati quando è pertinente per loro — scadenza, stagione, ritorno logico — non in una campagna di massa.",
+          visual: '<div class="msg out">' + t.reactMsg + '<span class="time">Riattivazione automatica</span></div>' +
+                  '<div class="rdv-card"><div class="tick" aria-hidden="true">✓</div><div><b>' + t.reactDetail + '</b><span>Messaggio adattato alla vostra attività</span></div></div>'
+        },
+        {
+          min: "Fine mese · Rapporto dettagliato",
+          title: "Rapporto dettagliato, l'intero percorso",
+          text: "Richieste, appuntamenti, preventivi sollecitati, vecchi clienti riattivati e recensioni: vedete in una pagina cosa ha mosso il sistema. Cifre di esempio, non una promessa.",
+          visual: reportVisual([
+            ["Richieste ricevute", "42", 100],
+            ["Messaggi trattati questo mese", "512 / 800", 64],
+            ["Appuntamenti prenotati", "27", 64],
+            ["Preventivi sollecitati", "11", 26],
+            ["Vecchi clienti ricontattati", "36", 86],
+            ["Recensioni Google richieste", "25", 60],
+            ["Nuove recensioni Google", "18", 43]
+          ])
+        },
+        stripeStepIT(3)
+      ];
+    }
+
+    return [demande, reponse, canaux, rdv, rappel, avis, rapport, stripeStepIT(2)];
+  }
+  var OFFER_WHEN_IT = [
+    "Offerta 1 · Recensioni Google — 190 CHF/mese",
+    "Offerta 2 · Clienti senza perdite — 490 CHF/mese",
+    "Offerta 3 · Sistema completo — 690 CHF/mese"
+  ];
+
+  /* ---------- Examples by trade, Italian ---------- */
+  var EXAMPLES_IT = {
+    garage: { label: "Garage / officina", offers: [
+      {
+        title: "Dopo la manutenzione, la recensione si chiede da sola.",
+        body: "Il cliente ritira la sua auto e riceve subito un messaggio di ringraziamento con il link diretto alla vostra scheda Google.",
+        body2: "Silenzio dopo 3 giorni? Un unico sollecito, senza insistere. Ogni recensione ricevuta ha la sua risposta preparata nel vostro tono, e il rapporto di fine mese mostra il vostro punteggio e le nuove recensioni.",
+        result: "<b>Cosa cambia:</b> la vostra scheda Google si riempie mentre l'officina lavora. Un messaggio della domenica sera, invece, aspetterà ancora fino a lunedì."
+      },
+      {
+        title: "Domenica alle 21:00, una richiesta per i freni viene gestita.",
+        body: "«Freni da cambiare, un posto questa settimana?» arriva su WhatsApp. Risposta immediata, due orari proposti — martedì alle 9:00 o mercoledì alle 14:00 — e l'appuntamento entra nel vostro calendario.",
+        body2: "Promemoria automatico il giorno prima, sollecito se il cliente non risponde, poi richiesta di recensione dopo la riparazione.",
+        result: "<b>Cosa cambia:</b> il cliente è prenotato prima ancora che apriate, invece di scrivere all'officina successiva."
+      },
+      {
+        title: "Preventivi frizione e manutenzioni dimenticate vengono sollecitati.",
+        body: "Un preventivo senza risposta viene sollecitato dopo 3, poi 7 giorni. Un cliente che non si vede da 8 mesi riceve un invito per la sua manutenzione, al momento giusto.",
+        body2: "Il rapporto mensile dettaglia richieste, appuntamenti, preventivi sollecitati e recensioni, per vedere cosa ha mosso il sistema.",
+        result: "<b>Cosa cambia:</b> i lavori già preventivati hanno una vera seconda possibilità, senza campagna pubblicitaria."
+      }
+    ]},
+    dentiste: { label: "Dentista / clinica", offers: [
+      {
+        title: "Dopo una pulizia dei denti, il paziente riceve il link per la recensione.",
+        body: "Uscendo dallo studio, il paziente riceve un breve messaggio con il link alla vostra scheda Google — mentre l'esperienza è ancora fresca.",
+        body2: "Un unico promemoria se non arriva nulla. Una recensione negativa? Viene preparata una risposta calma e venite avvisati prima dell'invio se il caso è delicato.",
+        result: "<b>Cosa cambia:</b> i nuovi pazienti che confrontano gli studi vedono una scheda viva, con recensioni recenti."
+      },
+      {
+        title: "Un dolore segnalato la sera trova un appuntamento.",
+        body: "Alle 20:30, una paziente scrive tramite il sito. Risposta immediata, alcune domande semplici per preparare la visita, poi gli orari di urgenza del giorno dopo secondo le vostre regole — senza alcun consiglio medico.",
+        body2: "Conferma, promemoria il giorno prima per limitare le dimenticanze e un sollecito gentile se non conferma.",
+        result: "<b>Cosa cambia:</b> la segreteria arriva al mattino con un appuntamento già fissato, non una casella di messaggi da smistare."
+      },
+      {
+        title: "I controlli annuali non cadono più nel dimenticatoio.",
+        body: "I pazienti che non si vedono da 12 mesi ricevono un invito per il loro controllo. Un piano di trattamento rimasto senza risposta viene sollecitato cortesemente, con la possibilità di fare domande.",
+        body2: "Rapporto dettagliato ogni mese: richieste, appuntamenti, solleciti e recensioni.",
+        result: "<b>Cosa cambia:</b> l'agenda si riempie anche con pazienti che conoscete già."
+      }
+    ]},
+    artisan: { label: "Artigiano", offers: [
+      {
+        title: "Lavoro terminato, recensione chiesta la sera stessa.",
+        body: "La perdita è riparata e la sera stessa il cliente riceve un ringraziamento e il link per la recensione Google — nel momento in cui è più contento.",
+        body2: "Un promemoria dopo 3 giorni, risposte alle recensioni preparate, rapporto semplice a fine mese.",
+        result: "<b>Cosa cambia:</b> quando un vicino cerca un artigiano su Google, le vostre recensioni recenti parlano per voi."
+      },
+      {
+        title: "Una perdita di sabato, risposta prima del concorrente.",
+        body: "«Acqua sotto il lavello, potete passare?» Il sistema risponde subito, chiede l'indirizzo e il grado di urgenza, poi propone un passaggio secondo le vostre disponibilità.",
+        body2: "Conferma e promemoria prima dell'intervento, sollecito se il cliente tace, richiesta di recensione una volta fatto il lavoro.",
+        result: "<b>Cosa cambia:</b> voi siete in cantiere e la richiesta viene presa in carico, invece di scivolare da un altro."
+      },
+      {
+        title: "Preventivi di ristrutturazione sollecitati, manutenzioni ricordate.",
+        body: "Un preventivo per un bagno senza notizie viene sollecitato dopo 3, poi 7 giorni. I vostri clienti con caldaia ricevono il promemoria della manutenzione annuale prima della stagione fredda.",
+        body2: "Il rapporto mensile segue richieste, appuntamenti, preventivi sollecitati e recensioni ottenute.",
+        result: "<b>Cosa cambia:</b> i lavori già preventivati hanno una possibilità di essere firmati, senza che dobbiate pensarci la sera."
+      }
+    ]},
+    immo: { label: "Agenzia immobiliare", offers: [
+      {
+        title: "Dopo una vendita, la recensione segue senza pensarci.",
+        body: "Venditore o acquirente riceve una richiesta di recensione dopo la firma — il momento in cui la soddisfazione è al massimo.",
+        body2: "Un unico sollecito gentile, risposte preparate nel tono dell'agenzia, rapporto mensile del vostro punteggio.",
+        result: "<b>Cosa cambia:</b> la vostra reputazione locale si costruisce pratica dopo pratica, visibile ai prossimi venditori."
+      },
+      {
+        title: "Una richiesta di visita alle 22:00 riceve degli orari.",
+        body: "Un potenziale cliente scrive la sera per un annuncio. Risposta immediata, alcune domande semplici, poi orari di visita inseriti direttamente nell'agenda dell'agente.",
+        body2: "Promemoria prima della visita, sollecito se il potenziale cliente non risponde più, richiesta di recensione dopo la transazione.",
+        result: "<b>Cosa cambia:</b> il potenziale cliente visita da voi, invece di passare all'annuncio successivo."
+      },
+      {
+        title: "Venditori esitanti e vecchi contatti vengono seguiti.",
+        body: "Una stima inviata senza seguito viene sollecitata al ritmo giusto. I vostri vecchi clienti ricevono un aggiornamento sul loro quartiere o una novità che può interessarli.",
+        body2: "Rapporto dettagliato: richieste, visite, solleciti e recensioni, mese dopo mese.",
+        result: "<b>Cosa cambia:</b> la vostra lista di contatti lavora per voi, invece di dormire in un foglio di calcolo."
+      }
+    ]},
+    coiffeur: { label: "Parrucchiere / barbiere", offers: [
+      {
+        title: "La cliente esce acconciata, la recensione parte la sera stessa.",
+        body: "Dopo la prestazione, un messaggio di ringraziamento con il link Google arriva mentre il taglio fa ancora il suo effetto — e riceve complimenti.",
+        body2: "Un unico promemoria se non arriva nulla, risposte alle recensioni nel tono del salone e il riepilogo del mese.",
+        result: "<b>L'effetto cercato:</b> una scheda che dimostra, recensione dopo recensione, che la poltrona vale il viaggio."
+      },
+      {
+        title: "Martedì alle 20:00, una richiesta di balayage viene inquadrata.",
+        body: "«Fate il balayage sui capelli lunghi?» Risposta immediata, due domande su lunghezza e storia del colore, poi gli orari abbastanza lunghi per la prestazione — non un buco di 30 minuti.",
+        body2: "Conferma, promemoria il giorno prima con le indicazioni utili, sollecito se esita, richiesta di recensione dopo l'appuntamento.",
+        result: "<b>Lato agenda:</b> la prestazione giusta, nell'orario giusto, prenotata senza interrompere il vostro lavoro in salone."
+      },
+      {
+        title: "Le radici di 10 settimane non si dimenticano più.",
+        body: "Una cliente del colore che non si vede da due mesi e mezzo riceve un invito al momento giusto. Prima delle feste, le vostre clienti fedeli ricevono l'offerta trattamento in anteprima.",
+        body2: "Il rapporto segue richieste, appuntamenti, solleciti e recensioni, per vedere quali messaggi fanno tornare.",
+        result: "<b>Per il salone:</b> ritorni regolari, invece di clienti che vanno dal concorrente per mancanza di un promemoria."
+      }
+    ]},
+    restaurant: { label: "Ristorante", offers: [
+      {
+        title: "Dopo il conto, la recensione si chiede al tavolo… o subito dopo.",
+        body: "I clienti che hanno prenotato ricevono un ringraziamento e il link per la recensione Google la sera stessa, quando il pasto è ancora in memoria. La richiesta parte per tutti, senza selezione.",
+        body2: "Un unico promemoria, risposte preparate alle recensioni — anche a quelle miste, con convalida se il caso è delicato.",
+        result: "<b>Su Google:</b> un punteggio alimentato da servizi reali e recenti, non da tre recensioni di un anno fa."
+      },
+      {
+        title: "Venerdì alle 17:00, un tavolo per sei per sabato viene gestito.",
+        body: "«Un tavolo per sei sabato sera?» Il sistema risponde subito, verifica le vostre regole di prenotazione, propone gli orari ancora liberi e annota le allergie segnalate.",
+        body2: "Conferma immediata, promemoria il giorno stesso per limitare i no-show, sollecito se il cliente non conferma.",
+        result: "<b>In sala:</b> meno tavoli bloccati per clienti fantasma, meno richieste da gestire durante il servizio."
+      },
+      {
+        title: "Menu di stagione e banchetti fanno tornare i clienti abituali.",
+        body: "I vostri vecchi clienti ricevono il nuovo menu o il menu delle feste prima di tutti. Una richiesta di banchetto rimasta senza risposta viene sollecitata cortesemente, con le date ancora libere.",
+        body2: "Il rapporto mensile distingue prenotazioni, solleciti e recensioni, per sapere cosa riempie davvero la sala.",
+        result: "<b>La leva:</b> i clienti che vi conoscono già tornano più facilmente degli sconosciuti da convincere."
+      }
+    ]},
+    physio: { label: "Fisioterapista / osteopata", offers: [
+      {
+        title: "Alla fine del trattamento, il paziente riceve il link per la recensione.",
+        body: "La richiesta parte alla fine della presa in carico, mai nel mezzo — e senza alcuna menzione del motivo della consultazione.",
+        body2: "Un unico promemoria, risposte sobrie preparate in anticipo, e voi mantenete il controllo su ogni recensione delicata.",
+        result: "<b>Per lo studio:</b> la fiducia si legge sulla vostra scheda, senza mai esporre la salute dei vostri pazienti."
+      },
+      {
+        title: "La sera, una richiesta per il mal di schiena trova il suo appuntamento.",
+        body: "Risposta immediata, domande semplici per preparare la seduta — prescrizione o no, prima consultazione o seguito — senza alcuna diagnosi a distanza.",
+        body2: "Appuntamento inserito in agenda, promemoria con i documenti da portare, sollecito gentile se il paziente non conferma.",
+        result: "<b>Al mattino:</b> aprite l'agenda e la prima seduta è già organizzata."
+      },
+      {
+        title: "I percorsi interrotti riprendono il filo.",
+        body: "Un paziente che ha interrotto a metà piano riceve un invito a fare il punto. I vostri vecchi pazienti sportivi vengono ricordati prima della ripresa della stagione.",
+        body2: "Rapporto dettagliato: richieste, appuntamenti, solleciti e recensioni, mese dopo mese.",
+        result: "<b>Concretamente:</b> meno trattamenti abbandonati in silenzio, un'agenda più regolare."
+      }
+    ]},
+    avocat: { label: "Avvocato / notaio", offers: [
+      {
+        title: "Pratica chiusa, richiesta di recensione discreta.",
+        body: "Dopo una firma o la chiusura di una pratica, il cliente riceve una richiesta di recensione sobria. Le risposte preparate restano generiche: nessun dettaglio della pratica, mai.",
+        body2: "Un unico promemoria, e ogni recensione delicata vi viene segnalata prima di qualsiasi risposta.",
+        result: "<b>Reputazione:</b> la vostra serietà si vede pubblicamente, la vostra riservatezza resta intatta."
+      },
+      {
+        title: "Una prima richiesta la sera viene qualificata, non consigliata.",
+        body: "Il sistema risponde subito, raccoglie il tipo di bisogno e l'urgenza, poi propone un primo incontro — senza mai dare consigli legali automatici.",
+        body2: "Conferma con l'elenco dei documenti da preparare, promemoria prima dell'incontro, sollecito se la persona non risponde più.",
+        result: "<b>Per lo studio:</b> primi appuntamenti preparati, invece di messaggi vaghi da smistare al mattino."
+      },
+      {
+        title: "Documenti mancanti e scadenze vengono seguiti.",
+        body: "Una pratica in attesa di documenti viene sollecitata al ritmo definito insieme. I vostri vecchi clienti ricevono un promemoria utile quando una scadenza si avvicina, secondo le vostre regole.",
+        body2: "Il rapporto segue richieste, appuntamenti e solleciti, senza esporre il contenuto delle pratiche.",
+        result: "<b>Il guadagno:</b> meno pratiche che dormono per mancanza di un documento o di un promemoria."
+      }
+    ]},
+    fiduciaire: { label: "Fiduciaria / contabile", offers: [
+      {
+        title: "Dopo la dichiarazione dei redditi, la recensione segue.",
+        body: "Il cliente, sollevato di aver concluso la sua dichiarazione, riceve il link per la recensione al momento giusto — quello in cui il vostro lavoro gli ha appena tolto un peso.",
+        body2: "Un unico promemoria, risposte in tono professionale, riepilogo mensile del vostro punteggio.",
+        result: "<b>Visibile:</b> le PMI che cercano una fiduciaria vedono clienti recenti e soddisfatti."
+      },
+      {
+        title: "Una PMI chiede un preventivo di contabilità alle 21:00.",
+        body: "Risposta immediata e domande di inquadramento: dimensioni dell'azienda, IVA, numero di salari, software attuale. Poi un incontro di scoperta nella vostra agenda.",
+        body2: "Promemoria con i documenti da preparare, sollecito se il potenziale cliente tace, richiesta di recensione dopo la prima chiusura.",
+        result: "<b>Il giorno dopo:</b> ricevete un potenziale cliente già inquadrato, non un semplice «le vostre tariffe?»."
+      },
+      {
+        title: "Documenti mancanti sollecitati prima delle scadenze.",
+        body: "IVA, chiusura, salari: i clienti in ritardo con i documenti ricevono promemoria programmati prima della scadenza, senza che il vostro team debba inseguire ciascuno.",
+        body2: "In stagione fiscale, i vostri vecchi clienti sono invitati a depositare presto. Rapporto dettagliato a supporto.",
+        result: "<b>In periodo intenso:</b> meno solleciti manuali, meno pratiche bloccate all'ultimo momento."
+      }
+    ]},
+    nettoyage: { label: "Impresa di pulizie", offers: [
+      {
+        title: "Riconsegna superata, recensione chiesta a ruota.",
+        body: "Il cliente che ha appena recuperato la sua cauzione grazie a una pulizia impeccabile riceve il link per la recensione il giorno stesso.",
+        body2: "Un unico promemoria, risposte preparate e il monitoraggio del vostro punteggio ogni mese.",
+        result: "<b>Su Google:</b> la prova che le vostre riconsegne di appartamenti vanno bene, scritta dai vostri clienti."
+      },
+      {
+        title: "Una pulizia di fine locazione urgente viene inquadrata in un minuto.",
+        body: "«Pulizia 3 locali prima del 30, possibile?» Il sistema chiede superficie, data di riconsegna e accesso, poi propone un appuntamento di sopralluogo o di intervento secondo le vostre regole.",
+        body2: "Conferma, promemoria prima del passaggio, sollecito se il cliente non risponde più.",
+        result: "<b>Per le vostre squadre:</b> richieste complete e datate, invece di richieste vaghe tra un cantiere e l'altro."
+      },
+      {
+        title: "L'occasionale diventa regolare.",
+        body: "Un preventivo senza risposta viene sollecitato dopo 3, poi 7 giorni. I vostri clienti di una sola pulizia ricevono una proposta di manutenzione regolare e il promemoria vetri prima della primavera.",
+        body2: "Il rapporto distingue richieste, interventi, solleciti e recensioni.",
+        result: "<b>La leva:</b> contratti ricorrenti costruiti su clienti già convinti una prima volta."
+      }
+    ]},
+    demenageur: { label: "Impresa di traslochi", offers: [
+      {
+        title: "Scatoloni posati, recensione chiesta nel momento del sollievo.",
+        body: "La sera del trasloco, quando tutto è andato bene, il cliente riceve un ringraziamento e il link per la recensione Google.",
+        body2: "Un promemoria qualche giorno dopo se necessario, risposte preparate nel vostro tono.",
+        result: "<b>Fiducia:</b> i prossimi clienti affidano i loro mobili all'impresa che altri raccomandano."
+      },
+      {
+        title: "Una richiesta del sabato viene qualificata subito.",
+        body: "Volume approssimativo, piani, ascensore, distanza: le domande giuste partono immediatamente, poi viene proposto un appuntamento per il sopralluogo di stima.",
+        body2: "Conferma, promemoria prima del sopralluogo, sollecito se il potenziale cliente sta ancora confrontando.",
+        result: "<b>Il lunedì:</b> stime già pianificate e documentate, non un mucchio di richieste incomplete."
+      },
+      {
+        title: "I preventivi senza risposta vengono sollecitati prima che le date si riempiano.",
+        body: "Un preventivo rimasto in silenzio riceve un sollecito dopo 3, poi 7 giorni, con un promemoria onesto: i fine mese partono in fretta. I vostri vecchi clienti ricevono i vostri servizi di imballaggio e deposito.",
+        body2: "Rapporto mensile: richieste, sopralluoghi, preventivi sollecitati e recensioni.",
+        result: "<b>Pianificazione:</b> meno camion mezzi vuoti per mancanza di un sollecito al momento giusto."
+      }
+    ]},
+    paysagiste: { label: "Paesaggista / giardiniere", offers: [
+      {
+        title: "Siepe tagliata, giardino pulito: la recensione parte la sera stessa.",
+        body: "Il cliente che ammira il suo giardino rimesso in ordine riceve il link per la recensione Google mentre il risultato è ancora visibile.",
+        body2: "Un unico promemoria, risposte preparate, il riepilogo del vostro punteggio a fine mese.",
+        result: "<b>Nel quartiere:</b> i vicini che cercano un giardiniere trovano le vostre recensioni recenti."
+      },
+      {
+        title: "Una richiesta di potatura riceve le domande giuste.",
+        body: "Risposta immediata, richiesta di foto e superficie, poi un appuntamento di sopralluogo secondo i vostri giri — senza promettere un prezzo prima di aver visto.",
+        body2: "Conferma, promemoria prima del sopralluogo, sollecito se il cliente non risponde più, recensione dopo il lavoro.",
+        result: "<b>Sul campo:</b> visitate giardini già documentati, invece di inseguire le informazioni."
+      },
+      {
+        title: "Primavera e autunno, i vostri clienti vengono ricordati in tempo.",
+        body: "Potatura, scarificazione, preparazione invernale: gli inviti partono al momento giusto della stagione. Un preventivo di sistemazione senza seguito viene sollecitato cortesemente.",
+        body2: "Il rapporto segue richieste, sopralluoghi, solleciti e recensioni, stagione dopo stagione.",
+        result: "<b>Il ritmo:</b> un'agenda di lavori che si riempie prima della corsa, non durante."
+      }
+    ]},
+    technique: { label: "Elettricista / idraulico / tecnico del riscaldamento", offers: [
+      {
+        title: "Guasto riparato, recensione chiesta il giorno stesso.",
+        body: "L'acqua calda è tornata, anche la luce: il cliente riceve il link per la recensione Google mentre il sollievo è fresco.",
+        body2: "Un unico promemoria, risposte preparate, monitoraggio mensile del vostro punteggio.",
+        result: "<b>In caso di urgenza:</b> è l'azienda meglio valutata della zona a essere contattata per prima."
+      },
+      {
+        title: "Guasto al riscaldamento una sera d'inverno, gestito senza attesa.",
+        body: "Il sistema risponde immediatamente, raccoglie il tipo di impianto e il grado di urgenza secondo le vostre regole, poi propone un orario di intervento.",
+        body2: "Conferma, promemoria prima del passaggio, sollecito se il cliente non conferma, richiesta di recensione dopo la riparazione.",
+        result: "<b>Per il servizio di reperibilità:</b> urgenze qualificate e pianificate, invece di richieste perse durante la notte."
+      },
+      {
+        title: "Manutenzioni annuali e preventivi si sollecitano da soli.",
+        body: "I vostri clienti con caldaia ricevono il promemoria di manutenzione prima della stagione fredda. Un preventivo di ristrutturazione elettrica o idraulica senza risposta viene sollecitato dopo 3, poi 7 giorni.",
+        body2: "Rapporto dettagliato: richieste, interventi, solleciti e recensioni.",
+        result: "<b>Il fondo di commercio:</b> manutenzioni ricorrenti che tornano ogni anno senza ricerca di nuovi clienti."
+      }
+    ]},
+    veterinaire: { label: "Veterinario", offers: [
+      {
+        title: "Dopo una consultazione, la recensione — con tatto.",
+        body: "La richiesta parte dopo le visite di routine, mai dopo un'urgenza o un lutto: le situazioni delicate che definite sono escluse.",
+        body2: "Un unico promemoria, risposte calorose preparate in anticipo, convalida prima di ogni invio delicato.",
+        result: "<b>Per lo studio:</b> la dolcezza del vostro team si legge nelle vostre recensioni, senza mai ferire un proprietario."
+      },
+      {
+        title: "La sera, un proprietario preoccupato viene orientato, non diagnosticato.",
+        body: "Risposta immediata, domande semplici per preparare la consultazione, poi un appuntamento il giorno dopo — o l'orientamento verso il servizio di urgenza secondo le regole che avete fissato.",
+        body2: "Conferma, promemoria con il libretto di vaccinazione da portare, sollecito se l'appuntamento non viene confermato.",
+        result: "<b>Al mattino:</b> una consultazione già prenotata e preparata, invece di un messaggio angosciato scoperto tardi."
+      },
+      {
+        title: "Vaccini e controlli non passano più inosservati.",
+        body: "Promemoria di vaccinazione, antiparassitari, bilancio senior: ogni animale viene ricordato alla sua scadenza, a nome del suo proprietario.",
+        body2: "Il rapporto segue richieste, appuntamenti, promemoria inviati e recensioni ricevute.",
+        result: "<b>Prevenzione:</b> animali seguiti regolarmente e un'agenda che si riempie dolcemente."
+      }
+    ]},
+    opticien: { label: "Ottico", offers: [
+      {
+        title: "Occhiali consegnati e adattati, recensione chiesta dopo.",
+        body: "Qualche giorno dopo la consegna, quando il cliente vede nitido e la montatura gli sta bene, arriva il link per la recensione Google.",
+        body2: "Un unico promemoria, risposte preparate, il monitoraggio del vostro punteggio ogni mese.",
+        result: "<b>Nella vetrina Google:</b> il servizio e la consulenza, raccontati da chi porta i vostri occhiali."
+      },
+      {
+        title: "Un esame della vista prenotato dal divano, alle 21:00.",
+        body: "Risposta immediata, domande semplici — primo paio, rinnovo, lenti — poi gli orari di esame o di prova nella vostra agenda.",
+        body2: "Conferma, promemoria il giorno prima, sollecito se il cliente esita, richiesta di recensione dopo la consegna.",
+        result: "<b>In negozio:</b> appuntamenti prenotati fuori orario, senza interrompere una prova in corso."
+      },
+      {
+        title: "Rinnovi e lenti ricordati al momento giusto.",
+        body: "Due anni dopo l'acquisto, il cliente riceve un invito al controllo e al rinnovo. I portatori di lenti vengono ricordati prima che la loro scorta finisca.",
+        body2: "Un preventivo per lenti rimasto senza seguito viene sollecitato, e il rapporto segue tutto.",
+        result: "<b>Fedeltà:</b> i vostri clienti tornano da voi, invece di ordinare a caso online."
+      }
+    ]},
+    sport: { label: "Palestra / coach", offers: [
+      {
+        title: "Dopo il primo mese, la recensione dei membri che resistono.",
+        body: "La richiesta parte quando i risultati iniziano a vedersi — non il giorno dell'iscrizione. Il link Google arriva nel momento dell'orgoglio.",
+        body2: "Un unico promemoria, risposte motivanti preparate nel vostro tono, il riepilogo mensile.",
+        result: "<b>Prova sociale:</b> recensioni di membri reali, che fanno venire voglia di varcare la porta."
+      },
+      {
+        title: "Una seduta di prova prenotata alle 21:00, per il giorno dopo.",
+        body: "«Posso provare domani?» Risposta immediata, due domande su obiettivo e livello, poi un orario di prova inserito nel piano del coach.",
+        body2: "Promemoria con cosa portare, sollecito se il potenziale cliente non conferma, richiesta di recensione dopo la prova.",
+        result: "<b>Conversione:</b> la motivazione della sera diventa un appuntamento, prima che svanisca."
+      },
+      {
+        title: "Membri inattivi e abbonamenti in scadenza vengono sollecitati.",
+        body: "Un membro assente da tre settimane riceve un messaggio di incoraggiamento, non di colpevolizzazione. Prima della fine dell'abbonamento, una proposta di rinnovo parte in tempo.",
+        body2: "I vecchi potenziali clienti di prova vengono ricontattati, e il rapporto segue richieste, prove e solleciti.",
+        result: "<b>Fidelizzazione:</b> mantenere un membro costa meno che reclutarne uno nuovo."
+      }
+    ]}
+  };
+
   /* ---------- Language switching ---------- */
   var FR_HTML = {}, FR_PH = {}, FR_ARIA = {}, FR_SEL = { offre: [], site: [] };
   var META_FR = "";
@@ -2676,34 +4310,41 @@
     }
     sel.selectedIndex = idx;
   }
+  var TITLES = {
+    fr: "ClientFlowLS — Ne perdez plus de clients",
+    en: "ClientFlowLS — Stop losing customers",
+    de: "ClientFlowLS — Verlieren Sie keine Kunden mehr",
+    it: "ClientFlowLS — Non perdete più clienti"
+  };
+  var METAS = { en: META_EN, de: META_DE, it: META_IT };
+  var I18N_ALL = { en: I18N_EN, de: I18N_DE, it: I18N_IT };
+  var I18N_PH_ALL = { en: I18N_PH_EN, de: I18N_PH_DE, it: I18N_PH_IT };
+  var I18N_ARIA_ALL = { en: I18N_ARIA_EN, de: I18N_ARIA_DE, it: I18N_ARIA_IT };
+  var SELECT_ALL = { en: SELECT_EN, de: SELECT_DE, it: SELECT_IT };
   function setLang(l){
+    if (!TITLES[l]) { l = "fr"; }
     LANG = l;
     document.documentElement.setAttribute("lang", l);
-    document.title = l === "en"
-      ? "ClientFlowLS — Stop losing customers"
-      : "ClientFlowLS — Ne perdez plus de clients";
+    document.title = TITLES[l];
     var meta = document.querySelector('meta[name="description"]');
-    if (meta) { meta.setAttribute("content", l === "en" ? META_EN : META_FR); }
+    if (meta) { meta.setAttribute("content", l === "fr" ? META_FR : METAS[l]); }
+    var dict = I18N_ALL[l] || null;
     document.querySelectorAll("[data-i18n]").forEach(function(el){
       var k = el.getAttribute("data-i18n");
-      el.innerHTML = l === "en"
-        ? (I18N_EN[k] !== undefined ? I18N_EN[k] : FR_HTML[k])
-        : FR_HTML[k];
+      el.innerHTML = dict && dict[k] !== undefined ? dict[k] : FR_HTML[k];
     });
+    var dictPh = I18N_PH_ALL[l] || null;
     document.querySelectorAll("[data-i18n-ph]").forEach(function(el){
       var k = el.getAttribute("data-i18n-ph");
-      el.setAttribute("placeholder", l === "en"
-        ? (I18N_PH_EN[k] !== undefined ? I18N_PH_EN[k] : FR_PH[k])
-        : FR_PH[k]);
+      el.setAttribute("placeholder", dictPh && dictPh[k] !== undefined ? dictPh[k] : FR_PH[k]);
     });
+    var dictAria = I18N_ARIA_ALL[l] || null;
     document.querySelectorAll("[data-i18n-aria]").forEach(function(el){
       var k = el.getAttribute("data-i18n-aria");
-      el.setAttribute("aria-label", l === "en"
-        ? (I18N_ARIA_EN[k] !== undefined ? I18N_ARIA_EN[k] : FR_ARIA[k])
-        : FR_ARIA[k]);
+      el.setAttribute("aria-label", dictAria && dictAria[k] !== undefined ? dictAria[k] : FR_ARIA[k]);
     });
-    setSelectOptions(offerSelect, l === "en" ? SELECT_EN.offre : FR_SEL.offre);
-    setSelectOptions(document.getElementById("f-site"), l === "en" ? SELECT_EN.site : FR_SEL.site);
+    setSelectOptions(offerSelect, l === "fr" ? FR_SEL.offre : SELECT_ALL[l].offre);
+    setSelectOptions(document.getElementById("f-site"), l === "fr" ? FR_SEL.site : SELECT_ALL[l].site);
     document.querySelectorAll("[data-lang-btn]").forEach(function(b){
       b.setAttribute("aria-pressed", b.getAttribute("data-lang-btn") === l ? "true" : "false");
     });
