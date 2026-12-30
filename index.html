@@ -72,6 +72,11 @@
   .btn-ghost{background:transparent;border-color:#d8d2c4;color:var(--ink)}
   .btn-ghost:hover{border-color:var(--ink)}
   .btn-nav{padding:11px 22px;min-height:44px;font-size:.92rem;white-space:nowrap}
+  .lang-switch{display:inline-flex;align-items:center;gap:2px;border:1px solid #d8d2c4;border-radius:999px;padding:3px;background:#fff;flex:none}
+  .lang-btn{border:none;background:transparent;border-radius:999px;padding:7px 14px;min-height:36px;font-weight:800;font-size:.85rem;letter-spacing:.05em;color:var(--muted);cursor:pointer;transition:background .18s ease,color .18s ease}
+  .lang-btn:hover{color:var(--ink)}
+  .lang-btn[aria-pressed="true"]{background:var(--dark);color:#fff}
+  .foot .lang-switch{background:transparent}
   .btn-dark{background:var(--dark);color:#fff}
   .btn-light{background:#fff;color:var(--ink)}
 
@@ -439,6 +444,10 @@
   }
   @media (max-width:640px){
     .wrap{padding:0 20px}
+    .nav{gap:10px}
+    .brand{font-size:.92rem}
+    .lang-btn{padding:7px 9px;font-size:.8rem}
+    .nav .btn-nav{padding:11px 13px;font-size:.88rem}
     .hero-stats{grid-template-columns:1fr 1fr;gap:22px;margin-top:48px}
     .hero-ctas .btn{width:100%}
     .step-grid{grid-template-columns:1fr;gap:30px}
@@ -482,14 +491,18 @@
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#top">CLIENTFLOW&nbsp;LS <span>· Système clients pour PME</span></a>
-    <nav class="nav-links" aria-label="Navigation principale">
-      <a href="#offres">Offres</a>
-      <a href="#exemples">Exemples</a>
-      <a href="#demo-live">Démo par offre</a>
-      <a href="#faq">FAQ</a>
+    <a class="brand" href="#top">CLIENTFLOW&nbsp;LS <span data-i18n="brandTag">· Système clients pour PME</span></a>
+    <nav class="nav-links" aria-label="Navigation principale" data-i18n-aria="ariaNav">
+      <a href="#offres" data-i18n="navOffers">Offres</a>
+      <a href="#exemples" data-i18n="navExamples">Exemples</a>
+      <a href="#demo-live" data-i18n="navDemo">Démo par offre</a>
+      <a href="#faq" data-i18n="navFaq">FAQ</a>
     </nav>
-    <a class="btn btn-bronze btn-nav" href="#demo-live">Voir la démo</a>
+    <div class="lang-switch" role="group" aria-label="Langue / Language">
+      <button type="button" class="lang-btn" data-lang-btn="fr" aria-pressed="true">FR</button>
+      <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+    </div>
+    <a class="btn btn-bronze btn-nav" href="#demo-live" data-i18n="navCta">Voir la démo</a>
   </div>
 </header>
 
@@ -500,47 +513,47 @@
     <div class="wrap">
       <div class="hero-grid">
         <div>
-          <h1>Ne perdez plus de <span class="serif">clients.</span></h1>
-          <p class="hero-sub">Avis Google, réponses automatiques immédiates sur votre site, WhatsApp et par e-mail, réservation en ligne et rappels de rendez-vous&nbsp;: un système simple, installé pour vous, qui travaille même quand vous êtes occupé — ou fermé.</p>
+          <h1 data-i18n="heroH1">Ne perdez plus de <span class="serif">clients.</span></h1>
+          <p class="hero-sub" data-i18n="heroSub">Avis Google, réponses automatiques immédiates sur votre site, WhatsApp et par e-mail, réservation en ligne et rappels de rendez-vous&nbsp;: un système simple, installé pour vous, qui travaille même quand vous êtes occupé — ou fermé.</p>
           <div class="hero-ctas">
-            <a class="btn btn-bronze" href="#demo-live">Voir le service en action</a>
-            <a class="btn btn-ghost" href="#offres">Voir les offres</a>
+            <a class="btn btn-bronze" href="#demo-live" data-i18n="heroCta1">Voir le service en action</a>
+            <a class="btn btn-ghost" href="#offres" data-i18n="heroCta2">Voir les offres</a>
           </div>
-          <p class="hero-note">Démo cliquable ci-dessous, par offre — le service en action, pas l’installation. Sans engagement, abonnement prélevé automatiquement chaque mois par carte via Stripe.</p>
+          <p class="hero-note" data-i18n="heroNote">Démo cliquable ci-dessous, par offre — le service en action, pas l’installation. Sans engagement, abonnement prélevé automatiquement chaque mois par carte via Stripe.</p>
         </div>
 
         <div class="phone-zone">
-          <div class="phone" id="phone" aria-label="Exemple illustratif d’échange automatique avec une cliente de salon de coiffure">
+          <div class="phone" id="phone" aria-label="Exemple illustratif d’échange automatique avec une cliente de salon de coiffure" data-i18n-aria="ariaPhone">
             <div class="phone-screen">
               <div class="phone-top">
                 <div class="avatar" aria-hidden="true">S</div>
                 <div>
-                  <b>Votre salon</b>
-                  <span>Samedi · 18&nbsp;h&nbsp;12</span>
+                  <b data-i18n="phoneBiz">Votre salon</b>
+                  <span data-i18n="phoneWhen">Samedi · 18&nbsp;h&nbsp;12</span>
                 </div>
               </div>
-              <div class="msg in">Bonjour, vous auriez une place pour une coupe samedi prochain&nbsp;?<span class="time">18&nbsp;h&nbsp;12</span></div>
-              <div class="msg out">Bonjour, avec plaisir. Samedi, il reste 10&nbsp;h ou 14&nbsp;h&nbsp;30. Lequel vous convient&nbsp;?<span class="time">Réponse automatique · 18&nbsp;h&nbsp;12</span></div>
-              <div class="msg in">10&nbsp;h, parfait.<span class="time">18&nbsp;h&nbsp;14</span></div>
-              <div class="msg out">C’est noté&nbsp;: samedi 10&nbsp;h. Vous recevrez un rappel la veille. À samedi&nbsp;!<span class="time">18&nbsp;h&nbsp;14</span></div>
+              <div class="msg in" data-i18n="phoneMsg1">Bonjour, vous auriez une place pour une coupe samedi prochain&nbsp;?<span class="time">18&nbsp;h&nbsp;12</span></div>
+              <div class="msg out" data-i18n="phoneMsg2">Bonjour, avec plaisir. Samedi, il reste 10&nbsp;h ou 14&nbsp;h&nbsp;30. Lequel vous convient&nbsp;?<span class="time">Réponse automatique · 18&nbsp;h&nbsp;12</span></div>
+              <div class="msg in" data-i18n="phoneMsg3">10&nbsp;h, parfait.<span class="time">18&nbsp;h&nbsp;14</span></div>
+              <div class="msg out" data-i18n="phoneMsg4">C’est noté&nbsp;: samedi 10&nbsp;h. Vous recevrez un rappel la veille. À samedi&nbsp;!<span class="time">18&nbsp;h&nbsp;14</span></div>
               <div class="rdv-card">
                 <div class="tick" aria-hidden="true">✓</div>
                 <div>
-                  <b>Rendez-vous ajouté au calendrier</b>
-                  <span>Rappel automatique la veille</span>
+                  <b data-i18n="phoneRdvB">Rendez-vous ajouté au calendrier</b>
+                  <span data-i18n="phoneRdvSpan">Rappel automatique la veille</span>
                 </div>
               </div>
             </div>
           </div>
-          <p class="phone-caption"><b>Exemple illustratif.</b> Le salon est fermé, la cliente est quand même réservée.</p>
+          <p class="phone-caption" data-i18n="phoneCaption"><b>Exemple illustratif.</b> Le salon est fermé, la cliente est quand même réservée.</p>
         </div>
       </div>
 
       <div class="hero-stats">
-        <div><b>Immédiate</b><span>réponse automatique aux demandes écrites</span></div>
-        <div><b>24&nbsp;h/24, 7&nbsp;j/7</b><span>soirs, week-ends et jours fériés</span></div>
-        <div><b>Moins de 2&nbsp;h</b><span>d’installation, accès prêts</span></div>
-        <div><b>Stripe</b><span>abonnement mensuel prélevé automatiquement par carte</span></div>
+        <div><b data-i18n="stat1b">Immédiate</b><span data-i18n="stat1s">réponse automatique aux demandes écrites</span></div>
+        <div><b data-i18n="stat2b">24&nbsp;h/24, 7&nbsp;j/7</b><span data-i18n="stat2s">soirs, week-ends et jours fériés</span></div>
+        <div><b data-i18n="stat3b">Moins de 2&nbsp;h</b><span data-i18n="stat3s">d’installation, accès prêts</span></div>
+        <div><b data-i18n="stat4b">Stripe</b><span data-i18n="stat4s">abonnement mensuel prélevé automatiquement par carte</span></div>
       </div>
     </div>
   </div>
@@ -548,21 +561,21 @@
   <!-- Trade categories -->
   <div class="cat-band">
     <div class="wrap cat-band-inner">
-      <p class="cat-band-label"><b>Votre métier&nbsp;?</b> 16 exemples, classés en 4 catégories — cliquez sur la vôtre.</p>
-      <nav class="cat-links" aria-label="Catégories de métiers">
-        <a class="cat-link" href="#exemples" data-cat="auto" data-biz="garage">
+      <p class="cat-band-label" data-i18n="catLabel"><b>Votre métier&nbsp;?</b> 16 exemples, classés en 4 catégories — cliquez sur la vôtre.</p>
+      <nav class="cat-links" aria-label="Catégories de métiers" data-i18n-aria="ariaCats">
+        <a class="cat-link" href="#exemples" data-cat="auto" data-biz="garage" data-i18n="cat1">
           <b>Auto &amp; travaux</b>
           <span>6 métiers <span class="arrow" aria-hidden="true">→</span></span>
         </a>
-        <a class="cat-link" href="#exemples" data-cat="sante" data-biz="dentiste">
+        <a class="cat-link" href="#exemples" data-cat="sante" data-biz="dentiste" data-i18n="cat2">
           <b>Santé &amp; forme</b>
           <span>5 métiers <span class="arrow" aria-hidden="true">→</span></span>
         </a>
-        <a class="cat-link" href="#exemples" data-cat="commerce" data-biz="coiffeur">
+        <a class="cat-link" href="#exemples" data-cat="commerce" data-biz="coiffeur" data-i18n="cat3">
           <b>Commerce &amp; quotidien</b>
           <span>2 métiers <span class="arrow" aria-hidden="true">→</span></span>
         </a>
-        <a class="cat-link" href="#exemples" data-cat="conseil" data-biz="immo">
+        <a class="cat-link" href="#exemples" data-cat="conseil" data-biz="immo" data-i18n="cat4">
           <b>Conseil &amp; immobilier</b>
           <span>3 métiers <span class="arrow" aria-hidden="true">→</span></span>
         </a>
@@ -574,25 +587,25 @@
   <section aria-labelledby="probleme">
     <div class="wrap">
       <div class="section-head reveal">
-        <p class="eyebrow">Le problème</p>
-        <h2 id="probleme">Une demande sans réponse ne <span class="serif">revient pas.</span></h2>
-        <p>Vos clients écrivent quand ils y pensent — souvent le soir, sur votre site, WhatsApp ou par e-mail — pendant que vous travaillez ou que vous êtes fermé. S’ils attendent jusqu’au lendemain, ils ont déjà écrit à un concurrent.</p>
+        <p class="eyebrow" data-i18n="probEyebrow">Le problème</p>
+        <h2 id="probleme" data-i18n="probH2">Une demande sans réponse ne <span class="serif">revient pas.</span></h2>
+        <p data-i18n="probP">Vos clients écrivent quand ils y pensent — souvent le soir, sur votre site, WhatsApp ou par e-mail — pendant que vous travaillez ou que vous êtes fermé. S’ils attendent jusqu’au lendemain, ils ont déjà écrit à un concurrent.</p>
       </div>
       <div class="losses">
         <article class="loss reveal">
-          <p class="when">Dimanche, 21&nbsp;h</p>
-          <h3>La demande du soir</h3>
-          <p>Un prospect écrit sur votre site ou WhatsApp. Personne ne répond avant lundi matin. Le concurrent, lui, a répondu en une minute.</p>
+          <p class="when" data-i18n="loss1When">Dimanche, 21&nbsp;h</p>
+          <h3 data-i18n="loss1H">La demande du soir</h3>
+          <p data-i18n="loss1P">Un prospect écrit sur votre site ou WhatsApp. Personne ne répond avant lundi matin. Le concurrent, lui, a répondu en une minute.</p>
         </article>
         <article class="loss reveal">
-          <p class="when">Après chaque prestation</p>
-          <h3>L’avis jamais demandé</h3>
-          <p>Le client repart content, mais personne ne lui demande un avis Google. Votre note stagne, et les prochains clients choisissent le mieux noté.</p>
+          <p class="when" data-i18n="loss2When">Après chaque prestation</p>
+          <h3 data-i18n="loss2H">L’avis jamais demandé</h3>
+          <p data-i18n="loss2P">Le client repart content, mais personne ne lui demande un avis Google. Votre note stagne, et les prochains clients choisissent le mieux noté.</p>
         </article>
         <article class="loss reveal">
-          <p class="when">5 jours plus tard</p>
-          <h3>Le devis sans relance</h3>
-          <p>Devis envoyé, silence radio. Sans relance, ce client déjà convaincu part signer ailleurs — alors qu’il était à portée de main.</p>
+          <p class="when" data-i18n="loss3When">5 jours plus tard</p>
+          <h3 data-i18n="loss3H">Le devis sans relance</h3>
+          <p data-i18n="loss3P">Devis envoyé, silence radio. Sans relance, ce client déjà convaincu part signer ailleurs — alors qu’il était à portée de main.</p>
         </article>
       </div>
     </div>
@@ -602,80 +615,80 @@
   <section class="offers" id="offres" aria-labelledby="offres-titre">
     <div class="wrap">
       <div class="section-head reveal">
-        <p class="eyebrow">Les offres</p>
-        <h2 id="offres-titre">Trois niveaux. Un seul <span class="serif">objectif.</span></h2>
-        <p>Commencez par la réputation, ou couvrez tout le parcours client. Installation unique, puis abonnement mensuel prélevé automatiquement par carte via Stripe.</p>
+        <p class="eyebrow" data-i18n="offEyebrow">Les offres</p>
+        <h2 id="offres-titre" data-i18n="offH2">Trois niveaux. Un seul <span class="serif">objectif.</span></h2>
+        <p data-i18n="offHeadP">Commencez par la réputation, ou couvrez tout le parcours client. Installation unique, puis abonnement mensuel prélevé automatiquement par carte via Stripe.</p>
       </div>
 
       <div class="offer-grid">
         <!-- Offer 1 -->
         <article class="offer reveal">
-          <p class="offer-kicker">Offre 1</p>
-          <h3>Avis Google</h3>
-          <p class="for">Pour démarrer simplement : votre réputation Google, et rien d’autre.</p>
-          <p class="price"><b>190&nbsp;CHF</b><span>/ mois</span></p>
-          <p class="install">Installation unique&nbsp;: <b>790&nbsp;CHF</b></p>
+          <p class="offer-kicker" data-i18n="o1kicker">Offre 1</p>
+          <h3 data-i18n="o1h">Avis Google</h3>
+          <p class="for" data-i18n="o1for">Pour démarrer simplement : votre réputation Google, et rien d’autre.</p>
+          <p class="price"><b>190&nbsp;CHF</b><span data-i18n="o1per">/ mois</span></p>
+          <p class="install" data-i18n="o1install">Installation unique&nbsp;: <b>790&nbsp;CHF</b></p>
           <ul>
-            <li><b>Demandes d’avis Google automatiques</b> après chaque rendez-vous</li>
-            <li><b>Lien direct et QR code</b> à montrer à vos clients</li>
-            <li><b>Réponses aux avis</b>, dans votre ton</li>
+            <li data-i18n="o1li1"><b>Demandes d’avis Google automatiques</b> après chaque rendez-vous</li>
+            <li data-i18n="o1li2"><b>Lien direct et QR code</b> à montrer à vos clients</li>
+            <li data-i18n="o1li3"><b>Réponses aux avis</b>, dans votre ton</li>
           </ul>
-          <div class="offer-note">
+          <div class="offer-note" data-i18n="o1note">
             <b>Idéal si</b>
             Vous débutez et voulez d’abord une fiche Google qui inspire confiance.
           </div>
-          <button class="btn btn-ghost" type="button" data-offer="Offre 1 — Avis Google (790 CHF + 190 CHF/mois)">Choisir l’offre 1</button>
+          <button class="btn btn-ghost" type="button" data-offer-pick="1" data-i18n="o1btn">Choisir l’offre 1</button>
         </article>
 
         <!-- Offer 2 -->
         <article class="offer featured reveal">
-          <p class="badge">Recommandé</p>
-          <p class="offer-kicker">Offre 2</p>
-          <h3>Clients sans perte</h3>
-          <p class="for">Tout ce qu’il faut pour ne plus perdre une demande écrite — et remplir votre agenda.</p>
-          <p class="price"><b>490&nbsp;CHF</b><span>/ mois</span></p>
-          <p class="install">Installation unique&nbsp;: <b>1&nbsp;690&nbsp;CHF</b></p>
+          <p class="badge" data-i18n="o2badge">Recommandé</p>
+          <p class="offer-kicker" data-i18n="o2kicker">Offre 2</p>
+          <h3 data-i18n="o2h">Clients sans perte</h3>
+          <p class="for" data-i18n="o2for">Tout ce qu’il faut pour ne plus perdre une demande écrite — et remplir votre agenda.</p>
+          <p class="price"><b>490&nbsp;CHF</b><span data-i18n="o2per">/ mois</span></p>
+          <p class="install" data-i18n="o2install">Installation unique&nbsp;: <b>1&nbsp;690&nbsp;CHF</b></p>
           <ul>
-            <li><b>Tout l’offre 1 incluse</b> — demandes d’avis Google automatiques après chaque rendez-vous, lien et QR code, réponses aux avis</li>
-            <li><b>Réponses automatiques immédiates, 24&nbsp;h/24 et 7&nbsp;j/7</b>, aux demandes écrites de vos clients</li>
-            <li><b>Chatbot intelligent sur votre site</b> qui répond aux questions fréquentes</li>
-            <li><b>WhatsApp</b> — vos clients écrivent, le système répond tout de suite</li>
-            <li><b>E-mail</b> — réponses automatiques aux demandes reçues</li>
-            <li><b>Réservation en ligne</b> connectée à votre agenda</li>
-            <li><b>Rappels automatiques de rendez-vous</b> — moins d’oublis et d’annulations de dernière minute</li>
-            <li><b>300 messages inclus</b> par mois — au-delà, 0,10&nbsp;CHF par message supplémentaire, facturés mensuellement</li>
+            <li data-i18n="o2li1"><b>Tout l’offre 1 incluse</b> — demandes d’avis Google automatiques après chaque rendez-vous, lien et QR code, réponses aux avis</li>
+            <li data-i18n="o2li2"><b>Réponses automatiques immédiates, 24&nbsp;h/24 et 7&nbsp;j/7</b>, aux demandes écrites de vos clients</li>
+            <li data-i18n="o2li3"><b>Chatbot intelligent sur votre site</b> qui répond aux questions fréquentes</li>
+            <li data-i18n="o2li4"><b>WhatsApp</b> — vos clients écrivent, le système répond tout de suite</li>
+            <li data-i18n="o2li5"><b>E-mail</b> — réponses automatiques aux demandes reçues</li>
+            <li data-i18n="o2li6"><b>Réservation en ligne</b> connectée à votre agenda</li>
+            <li data-i18n="o2li7"><b>Rappels automatiques de rendez-vous</b> — moins d’oublis et d’annulations de dernière minute</li>
+            <li data-i18n="o2li8"><b>300 messages inclus</b> par mois — au-delà, 0,10&nbsp;CHF par message supplémentaire, facturés mensuellement</li>
           </ul>
-          <div class="offer-note">
+          <div class="offer-note" data-i18n="o2note">
             <b>Idéal si</b>
             Vos clients vous écrivent le soir, le week-end ou pendant que vous travaillez — et chaque demande compte.
           </div>
-          <button class="btn btn-bronze" type="button" data-offer="Offre 2 — Clients sans perte (1 690 CHF + 490 CHF/mois)">Choisir l’offre 2</button>
+          <button class="btn btn-bronze" type="button" data-offer-pick="2" data-i18n="o2btn">Choisir l’offre 2</button>
         </article>
 
         <!-- Offer 3 -->
         <article class="offer reveal">
-          <p class="offer-kicker">Offre 3</p>
-          <h3>Système complet</h3>
-          <p class="for">Pour les entreprises débordées qui veulent aussi récupérer l’argent déjà sur la table.</p>
-          <p class="price"><b>690&nbsp;CHF</b><span>/ mois</span></p>
-          <p class="install">Installation unique&nbsp;: <b>2&nbsp;690&nbsp;CHF</b></p>
+          <p class="offer-kicker" data-i18n="o3kicker">Offre 3</p>
+          <h3 data-i18n="o3h">Système complet</h3>
+          <p class="for" data-i18n="o3for">Pour les entreprises débordées qui veulent aussi récupérer l’argent déjà sur la table.</p>
+          <p class="price"><b>690&nbsp;CHF</b><span data-i18n="o3per">/ mois</span></p>
+          <p class="install" data-i18n="o3install">Installation unique&nbsp;: <b>2&nbsp;690&nbsp;CHF</b></p>
           <ul>
-            <li><b>Tout l’offre 2</b> — avis, réponses automatiques, chatbot, WhatsApp, e-mail, réservation et rappels</li>
-            <li><b>Relances devis automatiques</b> après 3 et 7 jours</li>
-            <li><b>Réactivation des anciens clients</b>&nbsp;: retours, offres saisonnières</li>
-            <li><b>Rapport mensuel détaillé</b>&nbsp;: demandes, rendez-vous, devis relancés, avis</li>
-            <li><b>800 messages inclus</b> par mois — au-delà, 0,10&nbsp;CHF par message supplémentaire, facturés mensuellement</li>
-            <li><b>Support</b> — prise en charge sous 4 heures ouvrées</li>
+            <li data-i18n="o3li1"><b>Tout l’offre 2</b> — avis, réponses automatiques, chatbot, WhatsApp, e-mail, réservation et rappels</li>
+            <li data-i18n="o3li2"><b>Relances devis automatiques</b> après 3 et 7 jours</li>
+            <li data-i18n="o3li3"><b>Réactivation des anciens clients</b>&nbsp;: retours, offres saisonnières</li>
+            <li data-i18n="o3li4"><b>Rapport mensuel détaillé</b>&nbsp;: demandes, rendez-vous, devis relancés, avis</li>
+            <li data-i18n="o3li5"><b>800 messages inclus</b> par mois — au-delà, 0,10&nbsp;CHF par message supplémentaire, facturés mensuellement</li>
+            <li data-i18n="o3li6"><b>Support</b> — prise en charge sous 4 heures ouvrées</li>
           </ul>
-          <div class="offer-note">
+          <div class="offer-note" data-i18n="o3note">
             <b>Idéal si</b>
             Vous envoyez beaucoup de devis, ou avez une clientèle à faire revenir.
           </div>
-          <button class="btn btn-ghost" type="button" data-offer="Offre 3 — Système complet (2 690 CHF + 690 CHF/mois)">Choisir l’offre 3</button>
+          <button class="btn btn-ghost" type="button" data-offer-pick="3" data-i18n="o3btn">Choisir l’offre 3</button>
         </article>
       </div>
 
-      <p class="offers-note">Prix en CHF, installation payée avant la mise en place par lien de paiement Stripe, abonnement prélevé automatiquement chaque mois par carte via Stripe. Au-delà du quota de messages inclus de votre offre, les messages supplémentaires sont facturés 0,10&nbsp;CHF par message, une fois par mois — le service continue sans interruption. Aucun résultat n’est garanti&nbsp;: le système répond, relance et organise — vos clients décident. <a href="#exemples"><b>Voir ce que ça donne dans votre métier ↓</b></a></p>
+      <p class="offers-note" data-i18n="offersNote">Prix en CHF, installation payée avant la mise en place par lien de paiement Stripe, abonnement prélevé automatiquement chaque mois par carte via Stripe. Au-delà du quota de messages inclus de votre offre, les messages supplémentaires sont facturés 0,10&nbsp;CHF par message, une fois par mois — le service continue sans interruption. Aucun résultat n’est garanti&nbsp;: le système répond, relance et organise — vos clients décident. <a href="#exemples"><b>Voir ce que ça donne dans votre métier ↓</b></a></p>
     </div>
   </section>
 
@@ -683,19 +696,19 @@
   <section class="site-band" id="site-vitrine" aria-labelledby="site-vitrine-titre" style="padding:0">
     <div class="wrap site-band-inner">
       <div class="reveal">
-        <p class="eyebrow">Option · Sans site aujourd’hui</p>
-        <h2 id="site-vitrine-titre">Pas de site&nbsp;? <span class="serif">On vous en fait un.</span></h2>
-        <p>Pas encore de site, ou un site daté&nbsp;? On crée votre site vitrine professionnel&nbsp;: une page claire avec vos services, vos horaires, vos coordonnées et la prise de rendez-vous intégrée. Il s’ajoute à l’offre que vous choisissez — le système ClientFlowLS se branche directement dessus.</p>
-        <p class="site-price"><b>500&nbsp;CHF</b><span>paiement unique — pas d’abonnement en plus</span></p>
-        <a class="btn btn-ghost" href="#demo" data-site-option="1">Ajouter le site vitrine à ma demande</a>
+        <p class="eyebrow" data-i18n="siteEyebrow">Option · Sans site aujourd’hui</p>
+        <h2 id="site-vitrine-titre" data-i18n="siteH2">Pas de site&nbsp;? <span class="serif">On vous en fait un.</span></h2>
+        <p data-i18n="siteP">Pas encore de site, ou un site daté&nbsp;? On crée votre site vitrine professionnel&nbsp;: une page claire avec vos services, vos horaires, vos coordonnées et la prise de rendez-vous intégrée. Il s’ajoute à l’offre que vous choisissez — le système ClientFlowLS se branche directement dessus.</p>
+        <p class="site-price"><b>500&nbsp;CHF</b><span data-i18n="sitePriceSpan">paiement unique — pas d’abonnement en plus</span></p>
+        <a class="btn btn-ghost" href="#demo" data-site-option="1" data-i18n="siteBtn">Ajouter le site vitrine à ma demande</a>
       </div>
       <ul class="site-list reveal">
-        <li><b>Présentation</b> de votre entreprise, en une page claire et soignée</li>
-        <li><b>Services et horaires</b> affichés simplement, faciles à mettre à jour</li>
-        <li><b>Contact direct</b> et bouton WhatsApp bien visible</li>
-        <li><b>Prise de rendez-vous</b> intégrée à la page</li>
-        <li><b>Avis Google</b> intégrés, pour rassurer dès la première visite</li>
-        <li><b>Chatbot branché dessus</b> — il répond aux questions et prend les rendez-vous</li>
+        <li data-i18n="siteLi1"><b>Présentation</b> de votre entreprise, en une page claire et soignée</li>
+        <li data-i18n="siteLi2"><b>Services et horaires</b> affichés simplement, faciles à mettre à jour</li>
+        <li data-i18n="siteLi3"><b>Contact direct</b> et bouton WhatsApp bien visible</li>
+        <li data-i18n="siteLi4"><b>Prise de rendez-vous</b> intégrée à la page</li>
+        <li data-i18n="siteLi5"><b>Avis Google</b> intégrés, pour rassurer dès la première visite</li>
+        <li data-i18n="siteLi6"><b>Chatbot branché dessus</b> — il répond aux questions et prend les rendez-vous</li>
       </ul>
     </div>
   </section>
@@ -704,42 +717,42 @@
   <section class="steps" id="fonctionnement" aria-labelledby="fonctionnement-titre">
     <div class="wrap">
       <div class="section-head reveal">
-        <p class="eyebrow">Comment ça marche</p>
-        <h2 id="fonctionnement-titre">Installé en moins de 2 heures. <span class="serif">Ensuite, ça tourne.</span></h2>
-        <p>Pas de logiciel à apprendre, pas de tableau de bord à surveiller. Vous gardez vos outils, on branche le système dessus.</p>
+        <p class="eyebrow" data-i18n="stepsEyebrow">Comment ça marche</p>
+        <h2 id="fonctionnement-titre" data-i18n="stepsH2">Installé en moins de 2 heures. <span class="serif">Ensuite, ça tourne.</span></h2>
+        <p data-i18n="stepsHeadP">Pas de logiciel à apprendre, pas de tableau de bord à surveiller. Vous gardez vos outils, on branche le système dessus.</p>
       </div>
 
       <div class="step-grid">
         <article class="step reveal">
           <span class="num">1</span>
-          <h3>Démo de 15 minutes</h3>
-          <p>On vous montre le service en action dans votre métier, offre par offre, et où vous perdez des clients aujourd’hui. Vous choisissez l’offre adaptée, sans pression — l’installation vient après.</p>
+          <h3 data-i18n="step1h">Démo de 15 minutes</h3>
+          <p data-i18n="step1p">On vous montre le service en action dans votre métier, offre par offre, et où vous perdez des clients aujourd’hui. Vous choisissez l’offre adaptée, sans pression — l’installation vient après.</p>
         </article>
         <article class="step reveal">
           <span class="num">2</span>
-          <h3>Installation en moins de 2&nbsp;h</h3>
-          <p>Connexion de votre calendrier, de votre lien d’avis Google, de votre site, de WhatsApp et de votre e-mail. Les messages sont écrits dans votre ton et validés avec vous.</p>
+          <h3 data-i18n="step2h">Installation en moins de 2&nbsp;h</h3>
+          <p data-i18n="step2p">Connexion de votre calendrier, de votre lien d’avis Google, de votre site, de WhatsApp et de votre e-mail. Les messages sont écrits dans votre ton et validés avec vous.</p>
         </article>
         <article class="step reveal">
           <span class="num">3</span>
-          <h3>Test complet, ensemble</h3>
-          <p>On simule une vraie demande de bout en bout&nbsp;: réponse, rendez-vous, rappel, demande d’avis. Tout est vérifié avant le lancement.</p>
+          <h3 data-i18n="step3h">Test complet, ensemble</h3>
+          <p data-i18n="step3p">On simule une vraie demande de bout en bout&nbsp;: réponse, rendez-vous, rappel, demande d’avis. Tout est vérifié avant le lancement.</p>
         </article>
         <article class="step reveal">
           <span class="num">4</span>
-          <h3>Ça tourne, tout seul</h3>
-          <p>Le système répond et relance 24&nbsp;h/24. Vous recevez un rapport mensuel clair, et vous n’intervenez que si un cas le demande.</p>
+          <h3 data-i18n="step4h">Ça tourne, tout seul</h3>
+          <p data-i18n="step4p">Le système répond et relance 24&nbsp;h/24. Vous recevez un rapport mensuel clair, et vous n’intervenez que si un cas le demande.</p>
         </article>
       </div>
 
       <div class="stripe-band reveal">
         <div>
-          <h3>Paiement automatisé par Stripe, zéro paperasse</h3>
-          <p>Chaque mois, votre abonnement est prélevé automatiquement par carte via Stripe, au montant de votre offre, avec un reçu par email — rien à chercher, personne à relancer. Les frais d’installation sont payés une fois, par lien de paiement Stripe.</p>
+          <h3 data-i18n="stripeH">Paiement automatisé par Stripe, zéro paperasse</h3>
+          <p data-i18n="stripeP">Chaque mois, votre abonnement est prélevé automatiquement par carte via Stripe, au montant de votre offre, avec un reçu par email — rien à chercher, personne à relancer. Les frais d’installation sont payés une fois, par lien de paiement Stripe.</p>
         </div>
         <div class="amount">
-          <b>190 à 690&nbsp;CHF</b>
-          <span>par mois, selon l’offre</span>
+          <b data-i18n="stripeAmtB">190 à 690&nbsp;CHF</b>
+          <span data-i18n="stripeAmtS">par mois, selon l’offre</span>
         </div>
       </div>
     </div>
@@ -749,24 +762,24 @@
   <section class="demo-live" id="demo-live" aria-labelledby="demo-live-titre">
     <div class="wrap">
       <div class="section-head reveal">
-        <p class="eyebrow">Démo du service en action · par offre</p>
-        <h2 id="demo-live-titre">Voyez ce que vos clients reçoivent, <span class="serif">offre par offre.</span></h2>
-        <p>Choisissez un métier, puis l’offre 1, 2 ou 3&nbsp;: vous suivez les messages envoyés à vos clients, du premier contact au paiement par Stripe. Ce n’est pas une démo d’installation — l’installation, moins de 2 heures, se fait ensuite avec vous. Temps simulé, exemples illustratifs, aucun client réel.</p>
+        <p class="eyebrow" data-i18n="dlEyebrow">Démo du service en action · par offre</p>
+        <h2 id="demo-live-titre" data-i18n="dlH2">Voyez ce que vos clients reçoivent, <span class="serif">offre par offre.</span></h2>
+        <p data-i18n="dlHeadP">Choisissez un métier, puis l’offre 1, 2 ou 3&nbsp;: vous suivez les messages envoyés à vos clients, du premier contact au paiement par Stripe. Ce n’est pas une démo d’installation — l’installation, moins de 2 heures, se fait ensuite avec vous. Temps simulé, exemples illustratifs, aucun client réel.</p>
       </div>
 
-      <p class="tabs-label">1 · Votre métier</p>
-      <div class="demo-trades" role="group" aria-label="Métier de la démo">
-        <button class="tab demo-trade" type="button" aria-pressed="true" data-trade="garage">Garage</button>
-        <button class="tab demo-trade" type="button" aria-pressed="false" data-trade="dentiste">Dentiste / clinique</button>
-        <button class="tab demo-trade" type="button" aria-pressed="false" data-trade="coiffeur">Coiffeur / barbier</button>
-        <button class="tab demo-trade" type="button" aria-pressed="false" data-trade="immo">Agence immobilière</button>
+      <p class="tabs-label" data-i18n="dlLabel1">1 · Votre métier</p>
+      <div class="demo-trades" role="group" aria-label="Métier de la démo" data-i18n-aria="ariaDemoTrades">
+        <button class="tab demo-trade" type="button" aria-pressed="true" data-trade="garage" data-i18n="dlTrade1">Garage</button>
+        <button class="tab demo-trade" type="button" aria-pressed="false" data-trade="dentiste" data-i18n="dlTrade2">Dentiste / clinique</button>
+        <button class="tab demo-trade" type="button" aria-pressed="false" data-trade="coiffeur" data-i18n="dlTrade3">Coiffeur / barbier</button>
+        <button class="tab demo-trade" type="button" aria-pressed="false" data-trade="immo" data-i18n="dlTrade4">Agence immobilière</button>
       </div>
 
-      <p class="tabs-label">2 · L’offre à voir en action</p>
-      <div class="demo-offers" role="group" aria-label="Offre de la démo">
-        <button class="demo-offer" type="button" aria-pressed="false" data-demo-offer="1"><b>Offre 1</b><span>Avis Google · 190&nbsp;CHF/mois</span></button>
-        <button class="demo-offer" type="button" aria-pressed="true" data-demo-offer="2"><b>Offre 2</b><span>Clients sans perte · 490&nbsp;CHF/mois</span></button>
-        <button class="demo-offer" type="button" aria-pressed="false" data-demo-offer="3"><b>Offre 3</b><span>Système complet · 690&nbsp;CHF/mois</span></button>
+      <p class="tabs-label" data-i18n="dlLabel2">2 · L’offre à voir en action</p>
+      <div class="demo-offers" role="group" aria-label="Offre de la démo" data-i18n-aria="ariaDemoOffers">
+        <button class="demo-offer" type="button" aria-pressed="false" data-demo-offer="1" data-i18n="dlOffer1"><b>Offre 1</b><span>Avis Google · 190&nbsp;CHF/mois</span></button>
+        <button class="demo-offer" type="button" aria-pressed="true" data-demo-offer="2" data-i18n="dlOffer2"><b>Offre 2</b><span>Clients sans perte · 490&nbsp;CHF/mois</span></button>
+        <button class="demo-offer" type="button" aria-pressed="false" data-demo-offer="3" data-i18n="dlOffer3"><b>Offre 3</b><span>Système complet · 690&nbsp;CHF/mois</span></button>
       </div>
 
       <p class="demo-summary" id="demo-summary" aria-live="polite"></p>
@@ -775,7 +788,7 @@
         <ol class="demo-steps" id="demo-steps"></ol>
 
         <article class="demo-panel" aria-live="polite">
-          <div class="demo-progress" role="progressbar" aria-label="Avancement de la démo" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1" id="demo-progress"><i id="demo-progress-bar" style="width:14%"></i></div>
+          <div class="demo-progress" role="progressbar" aria-label="Avancement de la démo" data-i18n-aria="ariaProgress" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1" id="demo-progress"><i id="demo-progress-bar" style="width:14%"></i></div>
           <div class="demo-visual" id="demo-visual"></div>
           <p class="demo-when" id="demo-when"></p>
           <h3 id="demo-title"></h3>
@@ -791,7 +804,7 @@
         </article>
       </div>
 
-      <p class="demo-note">Exemple illustratif&nbsp;: messages et chiffres fictifs, aucun client réel, aucune promesse de résultat. Lors de l’installation, tout est adapté à votre métier, vos horaires et votre lien d’avis Google. Abonnement prélevé automatiquement chaque mois par carte via Stripe.</p>
+      <p class="demo-note" data-i18n="dlNote">Exemple illustratif&nbsp;: messages et chiffres fictifs, aucun client réel, aucune promesse de résultat. Lors de l’installation, tout est adapté à votre métier, vos horaires et votre lien d’avis Google. Abonnement prélevé automatiquement chaque mois par carte via Stripe.</p>
     </div>
   </section>
 
@@ -799,41 +812,41 @@
   <section class="faq" id="faq" aria-labelledby="faq-titre">
     <div class="wrap">
       <div class="section-head reveal">
-        <p class="eyebrow">Questions fréquentes</p>
-        <h2 id="faq-titre">Simple, <span class="serif">sans surprise.</span></h2>
+        <p class="eyebrow" data-i18n="faqEyebrow">Questions fréquentes</p>
+        <h2 id="faq-titre" data-i18n="faqH2">Simple, <span class="serif">sans surprise.</span></h2>
       </div>
       <div class="faq-list reveal">
         <details>
-          <summary>Dois-je changer mes outils actuels&nbsp;?</summary>
-          <p>Non. Le système se branche sur ce que vous avez déjà&nbsp;: votre calendrier, votre fiche Google, votre site, votre email ou WhatsApp. Vous continuez à travailler comme avant.</p>
+          <summary data-i18n="faqQ1">Dois-je changer mes outils actuels&nbsp;?</summary>
+          <p data-i18n="faqA1">Non. Le système se branche sur ce que vous avez déjà&nbsp;: votre calendrier, votre fiche Google, votre site, votre email ou WhatsApp. Vous continuez à travailler comme avant.</p>
         </details>
         <details>
-          <summary>Que se passe-t-il si un client laisse un avis négatif&nbsp;?</summary>
-          <p>Une réponse calme et professionnelle est préparée dans le ton défini ensemble. Pour un cas sensible, vous êtes prévenu avant tout envoi, afin de garder la main.</p>
+          <summary data-i18n="faqQ2">Que se passe-t-il si un client laisse un avis négatif&nbsp;?</summary>
+          <p data-i18n="faqA2">Une réponse calme et professionnelle est préparée dans le ton défini ensemble. Pour un cas sensible, vous êtes prévenu avant tout envoi, afin de garder la main.</p>
         </details>
         <details>
-          <summary>Puis-je commencer par l’offre 1, puis passer à l’offre 2&nbsp;?</summary>
-          <p>Oui. Beaucoup commencent par les avis Google, puis ajoutent la réponse automatique et les rendez-vous quand ils voient le système tourner. On adapte l’installation à ce que vous avez déjà.</p>
+          <summary data-i18n="faqQ3">Puis-je commencer par l’offre 1, puis passer à l’offre 2&nbsp;?</summary>
+          <p data-i18n="faqA3">Oui. Beaucoup commencent par les avis Google, puis ajoutent la réponse automatique et les rendez-vous quand ils voient le système tourner. On adapte l’installation à ce que vous avez déjà.</p>
         </details>
         <details>
-          <summary>Comment je paie&nbsp;?</summary>
-          <p>Votre abonnement est prélevé automatiquement chaque mois par carte via Stripe, au montant de votre offre, avec reçu par email. Les frais d’installation sont payés une fois, par lien de paiement Stripe, avant la mise en place.</p>
+          <summary data-i18n="faqQ4">Comment je paie&nbsp;?</summary>
+          <p data-i18n="faqA4">Votre abonnement est prélevé automatiquement chaque mois par carte via Stripe, au montant de votre offre, avec reçu par email. Les frais d’installation sont payés une fois, par lien de paiement Stripe, avant la mise en place.</p>
         </details>
         <details>
-          <summary>Que se passe-t-il si je dépasse les messages inclus&nbsp;?</summary>
-          <p>Le service continue sans interruption&nbsp;; les messages supplémentaires sont facturés 0,10&nbsp;CHF par message, une fois par mois.</p>
+          <summary data-i18n="faqQ5">Que se passe-t-il si je dépasse les messages inclus&nbsp;?</summary>
+          <p data-i18n="faqA5">Le service continue sans interruption&nbsp;; les messages supplémentaires sont facturés 0,10&nbsp;CHF par message, une fois par mois.</p>
         </details>
         <details>
-          <summary>Par quels canaux le système répond-il à mes clients&nbsp;?</summary>
-          <p>Uniquement par écrit&nbsp;: le chatbot sur votre site, WhatsApp et l’e-mail. Avec les offres 2 et 3, chaque demande écrite reçoit une réponse automatique immédiate, 24&nbsp;h/24 et 7&nbsp;j/7 — et vous pouvez reprendre la conversation à tout moment.</p>
+          <summary data-i18n="faqQ6">Par quels canaux le système répond-il à mes clients&nbsp;?</summary>
+          <p data-i18n="faqA6">Uniquement par écrit&nbsp;: le chatbot sur votre site, WhatsApp et l’e-mail. Avec les offres 2 et 3, chaque demande écrite reçoit une réponse automatique immédiate, 24&nbsp;h/24 et 7&nbsp;j/7 — et vous pouvez reprendre la conversation à tout moment.</p>
         </details>
         <details>
-          <summary>Je n’ai pas de site internet, ça marche quand même&nbsp;?</summary>
-          <p>Oui. Le système fonctionne avec votre fiche Google, WhatsApp ou votre email, et un lien de rendez-vous. Pas encore de site, ou un site daté&nbsp;? On crée votre site vitrine professionnel&nbsp;: une page claire avec vos services, vos horaires, vos coordonnées et la prise de rendez-vous intégrée — 500 CHF, paiement unique, avec le chatbot branché dessus.</p>
+          <summary data-i18n="faqQ7">Je n’ai pas de site internet, ça marche quand même&nbsp;?</summary>
+          <p data-i18n="faqA7">Oui. Le système fonctionne avec votre fiche Google, WhatsApp ou votre email, et un lien de rendez-vous. Pas encore de site, ou un site daté&nbsp;? On crée votre site vitrine professionnel&nbsp;: une page claire avec vos services, vos horaires, vos coordonnées et la prise de rendez-vous intégrée — 500 CHF, paiement unique, avec le chatbot branché dessus.</p>
         </details>
         <details>
-          <summary>Les résultats sont-ils garantis&nbsp;?</summary>
-          <p>Non, et méfiez-vous de qui vous le promet. ClientFlowLS garantit le système&nbsp;: réponse automatique immédiate, relances, rappels et rapports. Le nombre de clients gagnés dépend de votre marché et de votre offre.</p>
+          <summary data-i18n="faqQ8">Les résultats sont-ils garantis&nbsp;?</summary>
+          <p data-i18n="faqA8">Non, et méfiez-vous de qui vous le promet. ClientFlowLS garantit le système&nbsp;: réponse automatique immédiate, relances, rappels et rapports. Le nombre de clients gagnés dépend de votre marché et de votre offre.</p>
         </details>
       </div>
     </div>
@@ -843,59 +856,59 @@
   <section id="exemples" aria-labelledby="exemples-titre">
     <div class="wrap">
       <div class="section-head reveal">
-        <p class="eyebrow">Exemples par métier</p>
-        <h2 id="exemples-titre">Cliquez sur votre métier, <span class="serif">comparez les offres.</span></h2>
-        <p>16 métiers couverts, situations illustratives, aucun client réel&nbsp;: choisissez le vôtre, puis comparez les trois offres.</p>
+        <p class="eyebrow" data-i18n="exEyebrow">Exemples par métier</p>
+        <h2 id="exemples-titre" data-i18n="exH2">Cliquez sur votre métier, <span class="serif">comparez les offres.</span></h2>
+        <p data-i18n="exHeadP">16 métiers couverts, situations illustratives, aucun client réel&nbsp;: choisissez le vôtre, puis comparez les trois offres.</p>
       </div>
 
-      <p class="tabs-label">1 · Votre métier</p>
+      <p class="tabs-label" data-i18n="exLabel1">1 · Votre métier</p>
       <div class="biz-groups">
         <div class="biz-group" data-cat="auto">
-          <h3>Auto &amp; travaux</h3>
+          <h3 data-i18n="grp1">Auto &amp; travaux</h3>
           <div class="chips">
-            <button class="tab biz-tab" id="biz-garage" aria-pressed="true" aria-controls="panel-scenario" type="button" data-biz="garage">Garage</button>
-            <button class="tab biz-tab" id="biz-artisan" aria-pressed="false" aria-controls="panel-scenario" type="button" data-biz="artisan">Artisan</button>
-            <button class="tab biz-tab" id="biz-technique" aria-pressed="false" aria-controls="panel-scenario" type="button" data-biz="technique">Électricien / plombier / chauffagiste</button>
-            <button class="tab biz-tab" id="biz-paysagiste" aria-pressed="false" aria-controls="panel-scenario" type="button" data-biz="paysagiste">Paysagiste / jardinier</button>
-            <button class="tab biz-tab" id="biz-demenageur" aria-pressed="false" aria-controls="panel-scenario" type="button" data-biz="demenageur">Déménageur</button>
-            <button class="tab biz-tab" id="biz-nettoyage" aria-pressed="false" aria-controls="panel-scenario" type="button" data-biz="nettoyage">Entreprise de nettoyage</button>
+            <button class="tab biz-tab" id="biz-garage" aria-pressed="true" aria-controls="panel-scenario" type="button" data-biz="garage" data-i18n="bizGarage">Garage</button>
+            <button class="tab biz-tab" id="biz-artisan" aria-pressed="false" aria-controls="panel-scenario" type="button" data-biz="artisan" data-i18n="bizArtisan">Artisan</button>
+            <button class="tab biz-tab" id="biz-technique" aria-pressed="false" aria-controls="panel-scenario" type="button" data-biz="technique" data-i18n="bizTechnique">Électricien / plombier / chauffagiste</button>
+            <button class="tab biz-tab" id="biz-paysagiste" aria-pressed="false" aria-controls="panel-scenario" type="button" data-biz="paysagiste" data-i18n="bizPaysagiste">Paysagiste / jardinier</button>
+            <button class="tab biz-tab" id="biz-demenageur" aria-pressed="false" aria-controls="panel-scenario" type="button" data-biz="demenageur" data-i18n="bizDemenageur">Déménageur</button>
+            <button class="tab biz-tab" id="biz-nettoyage" aria-pressed="false" aria-controls="panel-scenario" type="button" data-biz="nettoyage" data-i18n="bizNettoyage">Entreprise de nettoyage</button>
           </div>
         </div>
         <div class="biz-group" data-cat="sante">
-          <h3>Santé &amp; forme</h3>
+          <h3 data-i18n="grp2">Santé &amp; forme</h3>
           <div class="chips">
-            <button class="tab biz-tab" id="biz-dentiste" aria-pressed="false" aria-controls="panel-scenario" type="button" data-biz="dentiste">Dentiste / clinique</button>
-            <button class="tab biz-tab" id="biz-physio" aria-pressed="false" aria-controls="panel-scenario" type="button" data-biz="physio">Physio / ostéo</button>
-            <button class="tab biz-tab" id="biz-veterinaire" aria-pressed="false" aria-controls="panel-scenario" type="button" data-biz="veterinaire">Vétérinaire</button>
-            <button class="tab biz-tab" id="biz-opticien" aria-pressed="false" aria-controls="panel-scenario" type="button" data-biz="opticien">Opticien</button>
-            <button class="tab biz-tab" id="biz-sport" aria-pressed="false" aria-controls="panel-scenario" type="button" data-biz="sport">Salle de sport / coach</button>
+            <button class="tab biz-tab" id="biz-dentiste" aria-pressed="false" aria-controls="panel-scenario" type="button" data-biz="dentiste" data-i18n="bizDentiste">Dentiste / clinique</button>
+            <button class="tab biz-tab" id="biz-physio" aria-pressed="false" aria-controls="panel-scenario" type="button" data-biz="physio" data-i18n="bizPhysio">Physio / ostéo</button>
+            <button class="tab biz-tab" id="biz-veterinaire" aria-pressed="false" aria-controls="panel-scenario" type="button" data-biz="veterinaire" data-i18n="bizVeterinaire">Vétérinaire</button>
+            <button class="tab biz-tab" id="biz-opticien" aria-pressed="false" aria-controls="panel-scenario" type="button" data-biz="opticien" data-i18n="bizOpticien">Opticien</button>
+            <button class="tab biz-tab" id="biz-sport" aria-pressed="false" aria-controls="panel-scenario" type="button" data-biz="sport" data-i18n="bizSport">Salle de sport / coach</button>
           </div>
         </div>
         <div class="biz-group" data-cat="commerce">
-          <h3>Commerce &amp; quotidien</h3>
+          <h3 data-i18n="grp3">Commerce &amp; quotidien</h3>
           <div class="chips">
-            <button class="tab biz-tab" id="biz-coiffeur" aria-pressed="false" aria-controls="panel-scenario" type="button" data-biz="coiffeur">Coiffeur / barbier</button>
-            <button class="tab biz-tab" id="biz-restaurant" aria-pressed="false" aria-controls="panel-scenario" type="button" data-biz="restaurant">Restaurant</button>
+            <button class="tab biz-tab" id="biz-coiffeur" aria-pressed="false" aria-controls="panel-scenario" type="button" data-biz="coiffeur" data-i18n="bizCoiffeur">Coiffeur / barbier</button>
+            <button class="tab biz-tab" id="biz-restaurant" aria-pressed="false" aria-controls="panel-scenario" type="button" data-biz="restaurant" data-i18n="bizRestaurant">Restaurant</button>
           </div>
         </div>
         <div class="biz-group" data-cat="conseil">
-          <h3>Conseil &amp; immobilier</h3>
+          <h3 data-i18n="grp4">Conseil &amp; immobilier</h3>
           <div class="chips">
-            <button class="tab biz-tab" id="biz-immo" aria-pressed="false" aria-controls="panel-scenario" type="button" data-biz="immo">Agence immobilière</button>
-            <button class="tab biz-tab" id="biz-avocat" aria-pressed="false" aria-controls="panel-scenario" type="button" data-biz="avocat">Avocat / notaire</button>
-            <button class="tab biz-tab" id="biz-fiduciaire" aria-pressed="false" aria-controls="panel-scenario" type="button" data-biz="fiduciaire">Fiduciaire / comptable</button>
+            <button class="tab biz-tab" id="biz-immo" aria-pressed="false" aria-controls="panel-scenario" type="button" data-biz="immo" data-i18n="bizImmo">Agence immobilière</button>
+            <button class="tab biz-tab" id="biz-avocat" aria-pressed="false" aria-controls="panel-scenario" type="button" data-biz="avocat" data-i18n="bizAvocat">Avocat / notaire</button>
+            <button class="tab biz-tab" id="biz-fiduciaire" aria-pressed="false" aria-controls="panel-scenario" type="button" data-biz="fiduciaire" data-i18n="bizFiduciaire">Fiduciaire / comptable</button>
           </div>
         </div>
       </div>
 
-      <p class="tabs-label" id="tabs-offer-label">2 · L’offre à comparer</p>
+      <p class="tabs-label" id="tabs-offer-label" data-i18n="exLabel2">2 · L’offre à comparer</p>
       <div class="tabs tabs-offer" role="tablist" aria-labelledby="tabs-offer-label">
-        <button class="tab offer-tab" role="tab" id="off-1" aria-selected="false" aria-controls="panel-scenario" type="button" data-offer-idx="0">Offre 1 · 190&nbsp;CHF/mois</button>
-        <button class="tab offer-tab" role="tab" id="off-2" aria-selected="true" aria-controls="panel-scenario" type="button" data-offer-idx="1">Offre 2 · 490&nbsp;CHF/mois</button>
-        <button class="tab offer-tab" role="tab" id="off-3" aria-selected="false" aria-controls="panel-scenario" type="button" data-offer-idx="2">Offre 3 · 690&nbsp;CHF/mois</button>
+        <button class="tab offer-tab" role="tab" id="off-1" aria-selected="false" aria-controls="panel-scenario" type="button" data-offer-idx="0" data-i18n="offTab1">Offre 1 · 190&nbsp;CHF/mois</button>
+        <button class="tab offer-tab" role="tab" id="off-2" aria-selected="true" aria-controls="panel-scenario" type="button" data-offer-idx="1" data-i18n="offTab2">Offre 2 · 490&nbsp;CHF/mois</button>
+        <button class="tab offer-tab" role="tab" id="off-3" aria-selected="false" aria-controls="panel-scenario" type="button" data-offer-idx="2" data-i18n="offTab3">Offre 3 · 690&nbsp;CHF/mois</button>
       </div>
 
-      <article class="scenario" id="panel-scenario" role="region" aria-label="Exemple sélectionné" aria-live="polite">
+      <article class="scenario" id="panel-scenario" role="region" aria-label="Exemple sélectionné" data-i18n-aria="ariaScenario" aria-live="polite">
         <p class="when" id="sc-when"></p>
         <h3 id="sc-title"></h3>
         <p id="sc-body"></p>
@@ -909,35 +922,35 @@
   <section id="demo" aria-labelledby="demo-titre">
     <div class="wrap demo-grid">
       <div class="demo-copy reveal">
-        <p class="eyebrow">Démo gratuite · 15 minutes</p>
-        <h2 id="demo-titre">Voyez ce que vous perdez <span class="serif">aujourd’hui.</span></h2>
-        <p>Remplissez le formulaire&nbsp;: il prépare un email prêt à envoyer. Rien n’est envoyé automatiquement — vous relisez, puis vous envoyez depuis votre messagerie.</p>
+        <p class="eyebrow" data-i18n="demoEyebrow">Démo gratuite · 15 minutes</p>
+        <h2 id="demo-titre" data-i18n="demoH2">Voyez ce que vous perdez <span class="serif">aujourd’hui.</span></h2>
+        <p data-i18n="demoP">Remplissez le formulaire&nbsp;: il prépare un email prêt à envoyer. Rien n’est envoyé automatiquement — vous relisez, puis vous envoyez depuis votre messagerie.</p>
         <ul class="demo-points">
-          <li><b>15 minutes, en visio</b> — à l’heure qui vous convient.</li>
-          <li><b>On regarde vos demandes actuelles</b> et où elles se perdent.</li>
-          <li><b>Vous repartez avec un avis clair</b>, même si vous ne prenez rien — paiement par Stripe expliqué en une minute.</li>
+          <li data-i18n="demoPt1"><b>15 minutes, en visio</b> — à l’heure qui vous convient.</li>
+          <li data-i18n="demoPt2"><b>On regarde vos demandes actuelles</b> et où elles se perdent.</li>
+          <li data-i18n="demoPt3"><b>Vous repartez avec un avis clair</b>, même si vous ne prenez rien — paiement par Stripe expliqué en une minute.</li>
         </ul>
       </div>
 
       <form id="demo-form" novalidate>
         <div class="field">
-          <label for="f-entreprise">Nom de l’entreprise</label>
-          <input id="f-entreprise" name="entreprise" type="text" autocomplete="organization" placeholder="Ex. Salon Belle Vue" required>
+          <label for="f-entreprise" data-i18n="lblEntreprise">Nom de l’entreprise</label>
+          <input id="f-entreprise" name="entreprise" type="text" autocomplete="organization" placeholder="Ex. Salon Belle Vue" data-i18n-ph="phEntreprise" required>
         </div>
         <div class="field">
-          <label for="f-nom">Votre nom</label>
-          <input id="f-nom" name="nom" type="text" autocomplete="name" placeholder="Ex. Marie Dupont" required>
+          <label for="f-nom" data-i18n="lblNom">Votre nom</label>
+          <input id="f-nom" name="nom" type="text" autocomplete="name" placeholder="Ex. Marie Dupont" data-i18n-ph="phNom" required>
         </div>
         <div class="field">
-          <label for="f-email">Votre email</label>
-          <input id="f-email" name="email" type="email" autocomplete="email" placeholder="vous@entreprise.ch" required>
+          <label for="f-email" data-i18n="lblEmail">Votre email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" placeholder="vous@entreprise.ch" data-i18n-ph="phEmail" required>
         </div>
         <div class="field">
-          <label for="f-tel">Téléphone <span class="opt">(optionnel)</span></label>
-          <input id="f-tel" name="telephone" type="tel" autocomplete="tel" placeholder="+41 …">
+          <label for="f-tel" data-i18n="lblTel">Téléphone <span class="opt">(optionnel)</span></label>
+          <input id="f-tel" name="telephone" type="tel" autocomplete="tel" placeholder="+41 …" data-i18n-ph="phTel">
         </div>
         <div class="field">
-          <label for="f-offre">Offre qui vous intéresse</label>
+          <label for="f-offre" data-i18n="lblOffre">Offre qui vous intéresse</label>
           <select id="f-offre" name="offre">
             <option>Je ne sais pas encore — conseillez-moi</option>
             <option>Offre 1 — Avis Google (790 CHF + 190 CHF/mois)</option>
@@ -946,7 +959,7 @@
           </select>
         </div>
         <div class="field">
-          <label for="f-site">Votre site internet</label>
+          <label for="f-site" data-i18n="lblSite">Votre site internet</label>
           <select id="f-site" name="site">
             <option selected>J’ai déjà un site</option>
             <option>Pas de site — je veux le site vitrine (500 CHF, paiement unique)</option>
@@ -954,20 +967,20 @@
           </select>
         </div>
         <div class="field">
-          <label for="f-message">Votre situation <span class="opt">(optionnel)</span></label>
-          <textarea id="f-message" name="message" placeholder="Ex. On reçoit des demandes le soir et on répond le lendemain…"></textarea>
+          <label for="f-message" data-i18n="lblMessage">Votre situation <span class="opt">(optionnel)</span></label>
+          <textarea id="f-message" name="message" placeholder="Ex. On reçoit des demandes le soir et on répond le lendemain…" data-i18n-ph="phMessage"></textarea>
         </div>
         <p class="form-error" id="form-error" role="alert"></p>
-        <button class="btn btn-bronze" type="submit">Préparer mon email de démo</button>
-        <p class="form-note">Aucun envoi automatique. L’email s’ouvre dans votre messagerie, prêt à relire.</p>
+        <button class="btn btn-bronze" type="submit" data-i18n="formSubmit">Préparer mon email de démo</button>
+        <p class="form-note" data-i18n="formNote">Aucun envoi automatique. L’email s’ouvre dans votre messagerie, prêt à relire.</p>
 
         <div class="email-preview" id="email-preview" aria-live="polite">
-          <h3>Votre email est prêt</h3>
-          <p>Relisez-le, puis ouvrez-le dans votre messagerie ou copiez-le.</p>
+          <h3 data-i18n="previewH">Votre email est prêt</h3>
+          <p data-i18n="previewP">Relisez-le, puis ouvrez-le dans votre messagerie ou copiez-le.</p>
           <pre id="email-text"></pre>
           <div class="email-actions">
-            <a class="btn btn-dark" id="email-open" href="#">Ouvrir dans ma messagerie</a>
-            <button class="btn btn-ghost" id="email-copy" type="button">Copier le message</button>
+            <a class="btn btn-dark" id="email-open" href="#" data-i18n="emailOpen">Ouvrir dans ma messagerie</a>
+            <button class="btn btn-ghost" id="email-copy" type="button" data-i18n="emailCopy">Copier le message</button>
           </div>
         </div>
       </form>
@@ -979,14 +992,60 @@
 <footer>
   <div class="wrap foot">
     <a class="brand" href="#top">CLIENTFLOW&nbsp;LS</a>
-    <p>Système clients pour PME locales · Suisse · Paiement par Stripe</p>
-    <p><a href="#offres">Offres</a> &nbsp;·&nbsp; <a href="#exemples">Exemples</a> &nbsp;·&nbsp; <a href="#faq">FAQ</a> &nbsp;·&nbsp; <a href="#demo-live">Démo par offre</a> &nbsp;·&nbsp; <a href="#demo">Réserver</a></p>
+    <p data-i18n="footP">Système clients pour PME locales · Suisse · Paiement par Stripe</p>
+    <p><a href="#offres" data-i18n="footOffers">Offres</a> &nbsp;·&nbsp; <a href="#exemples" data-i18n="footExamples">Exemples</a> &nbsp;·&nbsp; <a href="#faq" data-i18n="footFaq">FAQ</a> &nbsp;·&nbsp; <a href="#demo-live" data-i18n="footDemo">Démo par offre</a> &nbsp;·&nbsp; <a href="#demo" data-i18n="footBook">Réserver</a></p>
+    <div class="lang-switch" role="group" aria-label="Langue / Language">
+      <button type="button" class="lang-btn" data-lang-btn="fr" aria-pressed="true">FR</button>
+      <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+    </div>
   </div>
 </footer>
 
 <script>
 (function(){
   "use strict";
+
+  /* ---------- Language state (FR default; EN data lives at the end) ---------- */
+  var LANG = "fr";
+  var UI = {
+    fr: { step: "Étape", of: "sur", next: "Étape suivante →", done: "Démo terminée ✓", prev: "← Précédent", cta: "Réserver ma démo de 15 min — offre " },
+    en: { step: "Step", of: "of", next: "Next step →", done: "Demo complete ✓", prev: "← Previous", cta: "Book my 15-min demo — plan " }
+  };
+  var COPY_STR = { fr: ["Copié ✓", "Copier le message"], en: ["Copied ✓", "Copy the message"] };
+  var FS = {
+    fr: {
+      error: "Merci de remplir le nom de l’entreprise, votre nom et un email valide.",
+      subject: "ClientFlowLS — demande de démo 15 min (",
+      subjectLabel: "Objet : ",
+      hello: "Bonjour,",
+      intro: "Je souhaite une démo ClientFlowLS de 15 minutes.",
+      entreprise: "Entreprise : ",
+      nom: "Nom : ",
+      email: "Email : ",
+      tel: "Téléphone : ",
+      offre: "Offre qui m’intéresse : ",
+      site: "Site internet : ",
+      situation: "Ma situation :",
+      closing: "Merci de me proposer quelques créneaux.",
+      regards: "Cordialement,"
+    },
+    en: {
+      error: "Please fill in your business name, your name and a valid email address.",
+      subject: "ClientFlowLS — 15-min demo request (",
+      subjectLabel: "Subject: ",
+      hello: "Hello,",
+      intro: "I would like a 15-minute ClientFlowLS demo.",
+      entreprise: "Business: ",
+      nom: "Name: ",
+      email: "Email: ",
+      tel: "Phone: ",
+      offre: "Plan I'm interested in: ",
+      site: "Website: ",
+      situation: "My situation:",
+      closing: "Please suggest a few time slots.",
+      regards: "Kind regards,"
+    }
+  };
 
   /* Phone animation when visible */
   var phone = document.getElementById("phone");
@@ -1253,7 +1312,9 @@
   var demoTradeBtns = Array.prototype.slice.call(document.querySelectorAll(".demo-trade"));
   var demoOfferBtns = Array.prototype.slice.call(document.querySelectorAll(".demo-offer"));
   function renderDemo(){
-    var steps = demoSteps(DEMO_TRADES[demoTrade], demoOffer);
+    var steps = LANG === "en"
+      ? demoStepsEN(DEMO_TRADES_EN[demoTrade], demoOffer)
+      : demoSteps(DEMO_TRADES[demoTrade], demoOffer);
     if (demoIdx > steps.length - 1) { demoIdx = steps.length - 1; }
     var step = steps[demoIdx];
     demoStepsEl.innerHTML = steps.map(function(st, i){
@@ -1276,19 +1337,22 @@
     document.getElementById("demo-when").textContent = step.min;
     document.getElementById("demo-title").textContent = step.title;
     document.getElementById("demo-text").textContent = step.text;
-    document.getElementById("demo-count").textContent = "Étape " + (demoIdx + 1) + " sur " + steps.length;
+    document.getElementById("demo-count").textContent = UI[LANG].step + " " + (demoIdx + 1) + " " + UI[LANG].of + " " + steps.length;
     var pct = Math.round(((demoIdx + 1) / steps.length) * 100);
     document.getElementById("demo-progress-bar").style.width = pct + "%";
     document.getElementById("demo-progress").setAttribute("aria-valuemax", String(steps.length));
     document.getElementById("demo-progress").setAttribute("aria-valuenow", String(demoIdx + 1));
-    document.getElementById("demo-prev").disabled = demoIdx === 0;
+    var prevBtn = document.getElementById("demo-prev");
+    prevBtn.disabled = demoIdx === 0;
+    prevBtn.textContent = UI[LANG].prev;
     var nextBtn = document.getElementById("demo-next");
     nextBtn.disabled = demoIdx === steps.length - 1;
-    nextBtn.textContent = demoIdx === steps.length - 1 ? "Démo terminée ✓" : "Étape suivante →";
+    nextBtn.textContent = demoIdx === steps.length - 1 ? UI[LANG].done : UI[LANG].next;
     document.getElementById("demo-cta").hidden = demoIdx !== steps.length - 1;
     document.getElementById("demo-cta-link").textContent =
-      "Réserver ma démo de 15 min — offre " + demoOffer;
-    document.getElementById("demo-summary").innerHTML = DEMO_OFFERS[demoOffer].summary;
+      UI[LANG].cta + demoOffer;
+    document.getElementById("demo-summary").innerHTML =
+      (LANG === "en" ? DEMO_OFFERS_EN : DEMO_OFFERS)[demoOffer].summary;
     demoTradeBtns.forEach(function(b){
       b.setAttribute("aria-pressed", b.getAttribute("data-trade") === demoTrade ? "true" : "false");
     });
@@ -1319,7 +1383,9 @@
     if (demoIdx > 0) { demoIdx--; renderDemo(); }
   });
   document.getElementById("demo-next").addEventListener("click", function(){
-    var total = demoSteps(DEMO_TRADES[demoTrade], demoOffer).length;
+    var total = (LANG === "en"
+      ? demoStepsEN(DEMO_TRADES_EN[demoTrade], demoOffer)
+      : demoSteps(DEMO_TRADES[demoTrade], demoOffer)).length;
     if (demoIdx < total - 1) { demoIdx++; renderDemo(); }
   });
   renderDemo();
@@ -1660,9 +1726,9 @@
   var currentBiz = "garage";
   var currentOffer = 1;
   function showExample(){
-    var biz = EXAMPLES[currentBiz];
+    var biz = (LANG === "en" ? EXAMPLES_EN : EXAMPLES)[currentBiz];
     var s = biz.offers[currentOffer];
-    document.getElementById("sc-when").textContent = biz.label + " · " + OFFER_WHEN[currentOffer];
+    document.getElementById("sc-when").textContent = biz.label + " · " + (LANG === "en" ? OFFER_WHEN_EN : OFFER_WHEN)[currentOffer];
     document.getElementById("sc-title").textContent = s.title;
     document.getElementById("sc-body").textContent = s.body;
     document.getElementById("sc-body2").textContent = s.body2;
@@ -1703,14 +1769,11 @@
     });
   });
 
-  /* Offer buttons preselect the form */
+  /* Offer buttons preselect the form (by plan index, language-independent) */
   var offerSelect = document.getElementById("f-offre");
-  document.querySelectorAll("[data-offer]").forEach(function(btn){
+  document.querySelectorAll("[data-offer-pick]").forEach(function(btn){
     btn.addEventListener("click", function(){
-      var value = btn.getAttribute("data-offer");
-      for (var i = 0; i < offerSelect.options.length; i++) {
-        if (offerSelect.options[i].text === value) { offerSelect.selectedIndex = i; break; }
-      }
+      offerSelect.selectedIndex = parseInt(btn.getAttribute("data-offer-pick"), 10);
       document.getElementById("demo").scrollIntoView({behavior:"smooth"});
     });
   });
@@ -1742,35 +1805,36 @@
     var site = siteSelect.options[siteSelect.selectedIndex].text;
     var message = document.getElementById("f-message").value.trim();
 
+    var F = FS[LANG];
     var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     if (!entreprise || !nom || !emailOk) {
-      errorBox.textContent = "Merci de remplir le nom de l’entreprise, votre nom et un email valide.";
+      errorBox.textContent = F.error;
       errorBox.classList.add("show");
       preview.classList.remove("show");
       return;
     }
     errorBox.classList.remove("show");
 
-    var subject = "ClientFlowLS — demande de démo 15 min (" + entreprise + ")";
+    var subject = F.subject + entreprise + ")";
     var lines = [
-      "Bonjour,",
+      F.hello,
       "",
-      "Je souhaite une démo ClientFlowLS de 15 minutes.",
+      F.intro,
       "",
-      "Entreprise : " + entreprise,
-      "Nom : " + nom,
-      "Email : " + email
+      F.entreprise + entreprise,
+      F.nom + nom,
+      F.email + email
     ];
-    if (tel) lines.push("Téléphone : " + tel);
-    lines.push("Offre qui m’intéresse : " + offre);
-    lines.push("Site internet : " + site);
+    if (tel) lines.push(F.tel + tel);
+    lines.push(F.offre + offre);
+    lines.push(F.site + site);
     if (message) {
-      lines.push("", "Ma situation :", message);
+      lines.push("", F.situation, message);
     }
-    lines.push("", "Merci de me proposer quelques créneaux.", "", "Cordialement,", nom);
+    lines.push("", F.closing, "", F.regards, nom);
     var body = lines.join("\n");
 
-    emailText.textContent = "Objet : " + subject + "\n\n" + body;
+    emailText.textContent = F.subjectLabel + subject + "\n\n" + body;
     emailOpen.href = "mailto:" + CONTACT_EMAIL +
       "?subject=" + encodeURIComponent(subject) +
       "&body=" + encodeURIComponent(body);
@@ -1781,8 +1845,8 @@
   emailCopy.addEventListener("click", function(){
     var text = emailText.textContent;
     function done(){
-      emailCopy.textContent = "Copié ✓";
-      setTimeout(function(){ emailCopy.textContent = "Copier le message"; }, 2200);
+      emailCopy.textContent = COPY_STR[LANG][0];
+      setTimeout(function(){ emailCopy.textContent = COPY_STR[LANG][1]; }, 2200);
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(); });
@@ -1799,6 +1863,856 @@
       try { document.execCommand("copy"); done(); } catch(e) {}
       document.body.removeChild(ta);
     }
+  });
+
+  /* ================= English content ================= */
+  var META_EN = "ClientFlowLS — Google reviews, instant automatic replies on your website, WhatsApp and email, online booking, reminders and a monthly subscription charged automatically by card via Stripe, for local SMBs. Watch the service in action, plan by plan.";
+  var I18N_EN = {
+    brandTag: "· Client system for SMBs",
+    navOffers: "Plans",
+    navExamples: "Examples",
+    navDemo: "Demo by plan",
+    navFaq: "FAQ",
+    navCta: "See the demo",
+    heroH1: "Stop losing <span class=\"serif\">customers.</span>",
+    heroSub: "Google reviews, instant automatic replies on your website, WhatsApp and email, online booking and appointment reminders: one simple system, installed for you, that keeps working while you're busy — or closed.",
+    heroCta1: "See the service in action",
+    heroCta2: "See the plans",
+    heroNote: "Clickable demo below, plan by plan — the service in action, not the setup. No commitment; your subscription is charged automatically each month by card via Stripe.",
+    phoneBiz: "Your salon",
+    phoneWhen: "Saturday · 6:12 PM",
+    phoneMsg1: "Hi, do you have a slot for a haircut next Saturday?<span class=\"time\">6:12 PM</span>",
+    phoneMsg2: "Hi, with pleasure. On Saturday, 10:00 AM or 2:30 PM are still available. Which suits you?<span class=\"time\">Automatic reply · 6:12 PM</span>",
+    phoneMsg3: "10:00 AM, perfect.<span class=\"time\">6:14 PM</span>",
+    phoneMsg4: "Booked: Saturday 10:00 AM. You'll receive a reminder the day before. See you Saturday!<span class=\"time\">6:14 PM</span>",
+    phoneRdvB: "Appointment added to the calendar",
+    phoneRdvSpan: "Automatic reminder the day before",
+    phoneCaption: "<b>Illustrative example.</b> The salon is closed, yet the client is booked.",
+    stat1b: "Instant",
+    stat1s: "automatic reply to written enquiries",
+    stat2b: "24/7",
+    stat2s: "evenings, weekends and public holidays",
+    stat3b: "Under 2 hrs",
+    stat3s: "to install, once access is ready",
+    stat4b: "Stripe",
+    stat4s: "monthly subscription charged automatically by card",
+    catLabel: "<b>Your trade?</b> 16 examples in 4 categories — click yours.",
+    cat1: "<b>Auto &amp; trades</b> <span>6 trades <span class=\"arrow\" aria-hidden=\"true\">→</span></span>",
+    cat2: "<b>Health &amp; fitness</b> <span>5 trades <span class=\"arrow\" aria-hidden=\"true\">→</span></span>",
+    cat3: "<b>Retail &amp; everyday</b> <span>2 trades <span class=\"arrow\" aria-hidden=\"true\">→</span></span>",
+    cat4: "<b>Advice &amp; real estate</b> <span>3 trades <span class=\"arrow\" aria-hidden=\"true\">→</span></span>",
+    probEyebrow: "The problem",
+    probH2: "An unanswered enquiry doesn't <span class=\"serif\">come back.</span>",
+    probP: "Your customers write when it suits them — often in the evening, on your website, WhatsApp or by email — while you're working or closed. If they have to wait until the next day, they've already written to a competitor.",
+    loss1When: "Sunday, 9:00 PM",
+    loss1H: "The evening enquiry",
+    loss1P: "A prospect writes on your website or WhatsApp. Nobody replies before Monday morning. Your competitor replied within a minute.",
+    loss2When: "After every job",
+    loss2H: "The review nobody asked for",
+    loss2P: "The customer leaves happy, but nobody asks them for a Google review. Your rating stalls, and the next customers choose the better-rated business.",
+    loss3When: "5 days later",
+    loss3H: "The quote with no follow-up",
+    loss3P: "Quote sent, then silence. With no follow-up, that nearly-won customer signs elsewhere — even though they were within reach.",
+    offEyebrow: "The plans",
+    offH2: "Three levels. One <span class=\"serif\">goal.</span>",
+    offHeadP: "Start with your reputation, or cover the whole customer journey. One-off setup, then a monthly subscription charged automatically by card via Stripe.",
+    o1kicker: "Plan 1",
+    o1h: "Google Reviews",
+    o1for: "A simple start: your Google reputation, and nothing else.",
+    o1per: "/ month",
+    o1install: "One-off setup: <b>790 CHF</b>",
+    o1li1: "<b>Automatic Google review requests</b> after every appointment",
+    o1li2: "<b>Direct link and QR code</b> to show your customers",
+    o1li3: "<b>Replies to reviews</b>, in your tone of voice",
+    o1note: "<b>Best if</b> You're starting out and first want a Google listing that builds trust.",
+    o1btn: "Choose plan 1",
+    o2badge: "Recommended",
+    o2kicker: "Plan 2",
+    o2h: "No Lost Customers",
+    o2for: "Everything you need to never lose a written enquiry again — and keep your diary full.",
+    o2per: "/ month",
+    o2install: "One-off setup: <b>1,690 CHF</b>",
+    o2li1: "<b>Everything in plan 1 included</b> — automatic Google review requests after every appointment, link and QR code, replies to reviews",
+    o2li2: "<b>Instant automatic replies, 24/7</b>, to your customers' written enquiries",
+    o2li3: "<b>Smart chatbot on your website</b> that answers common questions",
+    o2li4: "<b>WhatsApp</b> — your customers write, the system replies right away",
+    o2li5: "<b>Email</b> — automatic replies to incoming enquiries",
+    o2li6: "<b>Online booking</b> connected to your diary",
+    o2li7: "<b>Automatic appointment reminders</b> — fewer no-shows and last-minute cancellations",
+    o2li8: "<b>300 messages included</b> per month — beyond that, 0.10 CHF per extra message, billed monthly",
+    o2note: "<b>Best if</b> Your customers write in the evening, at weekends or while you work — and every enquiry counts.",
+    o2btn: "Choose plan 2",
+    o3kicker: "Plan 3",
+    o3h: "Complete System",
+    o3for: "For busy businesses that also want to recover the money already on the table.",
+    o3per: "/ month",
+    o3install: "One-off setup: <b>2,690 CHF</b>",
+    o3li1: "<b>Everything in plan 2</b> — reviews, automatic replies, chatbot, WhatsApp, email, booking and reminders",
+    o3li2: "<b>Automatic quote follow-ups</b> after 3 and 7 days",
+    o3li3: "<b>Reactivation of past customers</b>: return visits, seasonal offers",
+    o3li4: "<b>Detailed monthly report</b>: enquiries, appointments, quotes followed up, reviews",
+    o3li5: "<b>800 messages included</b> per month — beyond that, 0.10 CHF per extra message, billed monthly",
+    o3li6: "<b>Support</b> — handled within 4 business hours",
+    o3note: "<b>Best if</b> You send a lot of quotes, or have a customer base to bring back.",
+    o3btn: "Choose plan 3",
+    offersNote: "Prices in CHF. Setup is paid before installation via a Stripe payment link; the subscription is charged automatically each month by card via Stripe. Beyond your plan's included message quota, extra messages are billed at 0.10 CHF per message, once a month — the service keeps running without interruption. No results are guaranteed: the system replies, follows up and organises — your customers decide. <a href=\"#exemples\"><b>See what it looks like in your trade ↓</b></a>",
+    siteEyebrow: "Add-on · No website yet",
+    siteH2: "No website? <span class=\"serif\">We'll build you one.</span>",
+    siteP: "No website yet, or one that's dated? We create your professional showcase website: one clear page with your services, your opening hours, your contact details and built-in online booking. It adds to whichever plan you choose — the ClientFlowLS system plugs straight into it.",
+    sitePriceSpan: "one-off payment — no extra subscription",
+    siteBtn: "Add the showcase website to my request",
+    siteLi1: "<b>Presentation</b> of your business, on one clear, polished page",
+    siteLi2: "<b>Services and opening hours</b> shown simply, easy to update",
+    siteLi3: "<b>Direct contact</b> and a clearly visible WhatsApp button",
+    siteLi4: "<b>Online booking</b> built into the page",
+    siteLi5: "<b>Google reviews</b> embedded, to reassure visitors from the first visit",
+    siteLi6: "<b>Chatbot plugged in</b> — it answers questions and books appointments",
+    stepsEyebrow: "How it works",
+    stepsH2: "Set up in under 2 hours. <span class=\"serif\">Then it runs itself.</span>",
+    stepsHeadP: "No software to learn, no dashboard to watch. You keep your tools; we plug the system into them.",
+    step1h: "15-minute demo",
+    step1p: "We show you the service in action in your trade, plan by plan, and where you're losing customers today. You pick the right plan, with no pressure — setup comes after.",
+    step2h: "Setup in under 2 hrs",
+    step2p: "We connect your calendar, your Google review link, your website, WhatsApp and your email. Messages are written in your tone and approved with you.",
+    step3h: "Full test, together",
+    step3p: "We simulate a real enquiry end to end: reply, appointment, reminder, review request. Everything is checked before launch.",
+    step4h: "It runs, on its own",
+    step4p: "The system replies and follows up 24/7. You receive a clear monthly report, and you only step in when a case needs you.",
+    stripeH: "Automated payment via Stripe, zero paperwork",
+    stripeP: "Every month, your subscription is charged automatically by card via Stripe, at your plan's amount, with an email receipt — nothing to chase, nobody to remind. Setup fees are paid once, via a Stripe payment link.",
+    stripeAmtB: "190 to 690 CHF",
+    stripeAmtS: "per month, depending on the plan",
+    dlEyebrow: "Demo of the service in action · by plan",
+    dlH2: "See what your customers receive, <span class=\"serif\">plan by plan.</span>",
+    dlHeadP: "Pick a trade, then plan 1, 2 or 3: follow the messages sent to your customers, from first contact to payment via Stripe. This isn't a setup demo — setup, under 2 hours, happens afterwards with you. Simulated time, illustrative examples, no real customers.",
+    dlLabel1: "1 · Your trade",
+    dlTrade1: "Garage",
+    dlTrade2: "Dentist / clinic",
+    dlTrade3: "Hair salon / barber",
+    dlTrade4: "Real estate agency",
+    dlLabel2: "2 · The plan to see in action",
+    dlOffer1: "<b>Plan 1</b><span>Google Reviews · 190 CHF/month</span>",
+    dlOffer2: "<b>Plan 2</b><span>No Lost Customers · 490 CHF/month</span>",
+    dlOffer3: "<b>Plan 3</b><span>Complete System · 690 CHF/month</span>",
+    dlNote: "Illustrative example: fictitious messages and figures, no real customers, no promise of results. During setup, everything is adapted to your trade, your hours and your Google review link. Subscription charged automatically each month by card via Stripe.",
+    faqEyebrow: "Frequently asked questions",
+    faqH2: "Simple, <span class=\"serif\">no surprises.</span>",
+    faqQ1: "Do I need to change my current tools?",
+    faqA1: "No. The system plugs into what you already have: your calendar, your Google listing, your website, your email or WhatsApp. You keep working exactly as before.",
+    faqQ2: "What happens if a customer leaves a negative review?",
+    faqA2: "A calm, professional reply is prepared in the tone agreed with you. For a sensitive case, you're notified before anything is sent, so you stay in control.",
+    faqQ3: "Can I start with plan 1, then move to plan 2?",
+    faqA3: "Yes. Many start with Google reviews, then add automatic replies and bookings once they see the system running. We adapt the setup to what you already have.",
+    faqQ4: "How do I pay?",
+    faqA4: "Your subscription is charged automatically each month by card via Stripe, at your plan's amount, with an email receipt. Setup fees are paid once, via a Stripe payment link, before installation.",
+    faqQ5: "What happens if I go over my included messages?",
+    faqA5: "The service keeps running without interruption; extra messages are billed at 0.10 CHF per message, once a month.",
+    faqQ6: "Which channels does the system reply on?",
+    faqA6: "Written channels only: the chatbot on your website, WhatsApp and email. With plans 2 and 3, every written enquiry gets an instant automatic reply, 24/7 — and you can take over the conversation at any time.",
+    faqQ7: "I don't have a website — does it still work?",
+    faqA7: "Yes. The system works with your Google listing, WhatsApp or your email, plus a booking link. No website yet, or a dated one? We create your professional showcase website: one clear page with your services, your opening hours, your contact details and built-in online booking — 500 CHF, one-off payment, with the chatbot plugged in.",
+    faqQ8: "Are results guaranteed?",
+    faqA8: "No — and be wary of anyone who promises that. ClientFlowLS guarantees the system: instant automatic replies, follow-ups, reminders and reports. How many customers you gain depends on your market and your offer.",
+    exEyebrow: "Examples by trade",
+    exH2: "Click your trade, <span class=\"serif\">compare the plans.</span>",
+    exHeadP: "16 trades covered, illustrative situations, no real customers: pick yours, then compare the three plans.",
+    exLabel1: "1 · Your trade",
+    grp1: "Auto &amp; trades",
+    grp2: "Health &amp; fitness",
+    grp3: "Retail &amp; everyday",
+    grp4: "Advice &amp; real estate",
+    bizGarage: "Garage",
+    bizArtisan: "Tradesperson",
+    bizTechnique: "Electrician / plumber / heating engineer",
+    bizPaysagiste: "Landscaper / gardener",
+    bizDemenageur: "Removal company",
+    bizNettoyage: "Cleaning company",
+    bizDentiste: "Dentist / clinic",
+    bizPhysio: "Physio / osteopath",
+    bizVeterinaire: "Vet",
+    bizOpticien: "Optician",
+    bizSport: "Gym / coach",
+    bizCoiffeur: "Hair salon / barber",
+    bizRestaurant: "Restaurant",
+    bizImmo: "Real estate agency",
+    bizAvocat: "Lawyer / notary",
+    bizFiduciaire: "Fiduciary / accountant",
+    exLabel2: "2 · The plan to compare",
+    offTab1: "Plan 1 · 190 CHF/month",
+    offTab2: "Plan 2 · 490 CHF/month",
+    offTab3: "Plan 3 · 690 CHF/month",
+    demoEyebrow: "Free demo · 15 minutes",
+    demoH2: "See what you're losing <span class=\"serif\">today.</span>",
+    demoP: "Fill in the form: it prepares an email ready to send. Nothing is sent automatically — you review it, then send it from your own mailbox.",
+    demoPt1: "<b>15 minutes, by video call</b> — at a time that suits you.",
+    demoPt2: "<b>We look at your current enquiries</b> and where they're getting lost.",
+    demoPt3: "<b>You leave with a clear opinion</b>, even if you take nothing — Stripe payment explained in one minute.",
+    lblEntreprise: "Business name",
+    lblNom: "Your name",
+    lblEmail: "Your email",
+    lblTel: "Phone <span class=\"opt\">(optional)</span>",
+    lblOffre: "Plan you're interested in",
+    lblSite: "Your website",
+    lblMessage: "Your situation <span class=\"opt\">(optional)</span>",
+    formSubmit: "Prepare my demo email",
+    formNote: "No automatic sending. The email opens in your mailbox, ready to review.",
+    previewH: "Your email is ready",
+    previewP: "Review it, then open it in your mailbox or copy it.",
+    emailOpen: "Open in my mailbox",
+    emailCopy: "Copy the message",
+    footP: "Client system for local SMBs · Switzerland · Payment by Stripe",
+    footOffers: "Plans",
+    footExamples: "Examples",
+    footFaq: "FAQ",
+    footDemo: "Demo by plan",
+    footBook: "Book"
+  };
+  var I18N_PH_EN = {
+    phEntreprise: "E.g. Belle Vue Salon",
+    phNom: "E.g. Mary Smith",
+    phEmail: "you@business.com",
+    phTel: "+41 …",
+    phMessage: "E.g. We get enquiries in the evening and reply the next day…"
+  };
+  var I18N_ARIA_EN = {
+    ariaNav: "Main navigation",
+    ariaPhone: "Illustrative example of an automatic conversation with a hair salon client",
+    ariaCats: "Trade categories",
+    ariaDemoTrades: "Demo trade",
+    ariaDemoOffers: "Demo plan",
+    ariaProgress: "Demo progress",
+    ariaScenario: "Selected example"
+  };
+  var SELECT_EN = {
+    offre: [
+      "Not sure yet — advise me",
+      "Plan 1 — Google Reviews (790 CHF + 190 CHF/month)",
+      "Plan 2 — No Lost Customers (1,690 CHF + 490 CHF/month)",
+      "Plan 3 — Complete System (2,690 CHF + 690 CHF/month)"
+    ],
+    site: [
+      "I already have a website",
+      "No website — I want the showcase website (500 CHF, one-off payment)",
+      "No website — not for now"
+    ]
+  };
+  /* ---------- Interactive demo, English ---------- */
+  var DEMO_TRADES_EN = {
+    garage: {
+      biz: "Your garage",
+      demande: "Hi, my brakes have been squeaking since yesterday. Do you have a slot this week?",
+      reponse: "Hi, yes. Tuesday 9:00 AM or Wednesday 2:00 PM for a brake check. Which suits you?",
+      choix: "Tuesday 9:00 AM, perfect.",
+      rdv: "Brake check — Tuesday 9:00 AM",
+      rappel: "Reminder: your brake check is tomorrow at 9:00 AM. See you tomorrow!",
+      avis: "Thanks for your visit. A Google review would help us a lot — the direct link is here, it takes 30 seconds.",
+      apres: "the car has been collected after the repair",
+      avisRelance: "Hi, a quick reminder: if you were happy with our work, a Google review would help us a lot. The direct link is here — thank you!",
+      avisRecu: "★★★★★ — Fast service, quoted price honoured. Highly recommended.",
+      avisReponse: "Thank you so much for your trust! We look forward to seeing you for your next service.",
+      devisMsg: "Hi, I'm following up on the clutch quote sent 3 days ago. Would you like to book a slot, or do you have a question about the quote?",
+      devisDetail: "Clutch quote — follow-up at day 3, then day 7 if no reply",
+      reactMsg: "Hi, your last service with us was 8 months ago. Would you like me to suggest a slot this week or next?",
+      reactDetail: "Past customer — service due"
+    },
+    dentiste: {
+      biz: "Your dental practice",
+      demande: "Hi, I've had a sensitive tooth since the weekend. Can you see me soon?",
+      reponse: "Hi, yes. Tomorrow 8:30 AM or 11:00 AM for a first check-up. Which suits you?",
+      choix: "Tomorrow 8:30 AM, thanks.",
+      rdv: "First check-up — tomorrow 8:30 AM",
+      rappel: "Reminder: your appointment is tomorrow at 8:30 AM. Please bring your insurance card.",
+      avis: "Thanks for your visit. Your Google review helps other patients find us — the direct link is here.",
+      apres: "the patient has left the practice after their check-up",
+      avisRelance: "Hi, a quick reminder: if your visit went well, a Google review helps other patients find us. The direct link is here — thank you!",
+      avisRecu: "★★★★★ — Gentle welcome, clear explanations, zero pain.",
+      avisReponse: "Thank you for your trust and your kind words. We look forward to your next check-up.",
+      devisMsg: "Hi, I'm following up on the treatment plan (quote) given 3 days ago. Would you like to discuss it or book the first session?",
+      devisDetail: "Treatment plan — follow-up at day 3, then day 7 if no reply",
+      reactMsg: "Hi, your last annual check-up was 12 months ago. Would you like to book your next one?",
+      reactDetail: "Past patient — annual check-up due"
+    },
+    coiffeur: {
+      biz: "Your salon",
+      demande: "Hi, do you have a slot for a haircut next Saturday?",
+      reponse: "Hi, with pleasure. On Saturday, 10:00 AM or 2:30 PM are still available. Which suits you?",
+      choix: "10:00 AM, perfect.",
+      rdv: "Haircut — Saturday 10:00 AM",
+      rappel: "Reminder: your haircut is tomorrow at 10:00 AM. See you tomorrow!",
+      avis: "Thanks for your visit. A Google review would mean a lot to us — the direct link is here, it takes 30 seconds.",
+      apres: "the client has left the salon with a fresh cut",
+      avisRelance: "Hi, a quick reminder: if you love your haircut, a Google review would mean a lot to us. The direct link is here — thank you!",
+      avisRecu: "★★★★★ — Flawless cut, welcoming salon, I'll be back.",
+      avisReponse: "Thank you so much! It's a pleasure styling you — see you very soon at the salon.",
+      devisMsg: "Hi, I'm following up on the balayage quote sent 3 days ago. Would you like to book the slot needed, or adjust the proposal?",
+      devisDetail: "Balayage quote — follow-up at day 3, then day 7 if no reply",
+      reactMsg: "Hi, it's been about 10 weeks since your last colour. Would you like me to suggest a slot for your roots?",
+      reactDetail: "Past client — colour refresh due"
+    },
+    immo: {
+      biz: "Your agency",
+      demande: "Hi, I'd like to view the 3.5-room apartment I saw on your website. Is that possible this week?",
+      reponse: "Hi, yes. Thursday 5:00 PM or Friday 12:15 PM for the viewing. Which suits you?",
+      choix: "Thursday 5:00 PM, thanks.",
+      rdv: "Viewing, 3.5-room flat — Thursday 5:00 PM",
+      rappel: "Reminder: your viewing is tomorrow at 5:00 PM. The exact address was sent to you by email.",
+      avis: "Thanks for your trust. Your Google review helps other sellers and buyers — the direct link is here.",
+      apres: "the signing is complete",
+      avisRelance: "Hi, a quick reminder: your Google review helps other sellers and buyers trust us. The direct link is here — thank you!",
+      avisRecu: "★★★★★ — Clear support from the first meeting to the signing.",
+      avisReponse: "Thank you for your trust throughout the project. We wish you all the best in your new home.",
+      devisMsg: "Hi, I'm following up on the proposal sent 3 days ago. Would you like to discuss it this week?",
+      devisDetail: "Proposal / valuation — follow-up at day 3, then day 7 if no reply",
+      reactMsg: "Hi, we spoke last year about your project. The market in your area has moved: would you like a quick update, with no obligation?",
+      reactDetail: "Past contact — project to reactivate"
+    }
+  };
+  var DEMO_OFFERS_EN = {
+    1: {
+      name: "Plan 1 · Google Reviews",
+      price: "190 CHF",
+      summary: "<b>Plan 1 — Google Reviews (190 CHF/month).</b> Reputation only: review requests, one gentle nudge, replies to reviews and a simple report. No automatic replies to enquiries and no bookings — that's plan 2."
+    },
+    2: {
+      name: "Plan 2 · No Lost Customers",
+      price: "490 CHF",
+      summary: "<b>Plan 2 — No Lost Customers (490 CHF/month).</b> Everything in plan 1, plus instant automatic replies 24/7 on your website, WhatsApp and email, online booking connected to your diary, appointment reminders and 300 messages included per month (beyond that: 0.10 CHF per extra message, billed monthly)."
+    },
+    3: {
+      name: "Plan 3 · Complete System",
+      price: "690 CHF",
+      summary: "<b>Plan 3 — Complete System (690 CHF/month).</b> Everything in plan 2, plus quote follow-ups, reactivation of past customers, a detailed report, support handled within 4 business hours and 800 messages included per month (beyond that: 0.10 CHF per extra message, billed monthly)."
+    }
+  };
+  function stripeStepEN(offer){
+    var o = DEMO_OFFERS_EN[offer];
+    return {
+      min: "Every month · Payment",
+      title: "Charged every month by card via Stripe, without thinking about it",
+      text: "Your " + o.name + " subscription is charged automatically each month by card via Stripe, with an email receipt. Setup fees are paid once, via a Stripe payment link.",
+      visual: '<div class="wise-card"><span class="wise-pill">Stripe</span>' +
+        '<p class="wise-amount">' + o.price + ' <span>/ month · ' + o.name + '</span></p>' +
+        '<p>Subscription charged automatically each month by card via Stripe.</p>' +
+        '<p class="wise-alt">Nothing to enter here — charging happens via Stripe, with an email receipt.</p></div>'
+    };
+  }
+  function demoStepsEN(t, offer){
+    var demande = {
+      min: "Sunday, 9:00 PM · Customer enquiry",
+      title: "A customer enquiry comes in",
+      text: t.biz + " is closed — that's exactly where customers get lost. Here's what the system does, without you touching anything.",
+      visual: '<div class="msg in">' + t.demande + '<span class="time">Sunday · 9:00 PM</span></div>'
+    };
+    var reponse = {
+      min: "9:01 PM · Automatic reply",
+      title: "Instant automatic reply",
+      text: "The system replies right away, in your tone, and offers real slots based on your opening hours. Not a holding message: a useful answer.",
+      visual: '<div class="msg in">' + t.demande + '<span class="time">9:00 PM</span></div>' +
+              '<div class="msg out">' + t.reponse + '<span class="time">Automatic reply · 9:01 PM</span></div>'
+    };
+    var canaux = {
+      min: "Around the clock · Website, WhatsApp and email",
+      title: "All your written channels reply right away",
+      text: "Chatbot on your website, WhatsApp or email: wherever the customer writes, the system replies immediately, 24/7, in your tone — 300 messages included per month with plan 2, beyond that 0.10 CHF per extra message.",
+      visual: '<div class="msg in">Hi, are you open on Saturday?<span class="time">WhatsApp · common question</span></div>' +
+              '<div class="msg out">Hi, yes, Saturday from 9:00 AM to 5:00 PM. Would you like to book a slot?<span class="time">Automatic reply · instant</span></div>' +
+              '<div class="rdv-card"><div class="tick" aria-hidden="true">✓</div><div><b>Website, WhatsApp and email covered</b><span>300 messages included per month · replies 24/7</span></div></div>'
+    };
+    var rdv = {
+      min: "9:03 PM · Appointment confirmed",
+      title: "The appointment books itself",
+      text: "The customer chooses, the appointment lands in your calendar and the confirmation goes out immediately. You had nothing to do.",
+      visual: '<div class="msg in">' + t.choix + '<span class="time">9:03 PM</span></div>' +
+              '<div class="rdv-card"><div class="tick" aria-hidden="true">✓</div><div><b>' + t.rdv + '</b><span>Added to the calendar · confirmation sent</span></div></div>'
+    };
+    var rappel = {
+      min: "The day before · Automatic reminder",
+      title: "Automatic reminder",
+      text: "The day before the appointment, the customer receives a reminder. Fewer no-shows, fewer lost slots.",
+      visual: '<div class="msg out">' + t.rappel + '<span class="time">Automatic reminder · the day before</span></div>'
+    };
+    var avis = {
+      min: "After the appointment · Google review",
+      title: "Google review request",
+      text: "The appointment is done, the customer is happy: the review request goes out at the right moment, with your direct Google link. One single gentle nudge if nothing comes.",
+      visual: '<div class="msg out">' + t.avis + '<span class="time">After the appointment</span></div>'
+    };
+    var rapport = {
+      min: "End of month · Report",
+      title: "A monthly report you can read in 1 minute",
+      text: "No dashboard to watch: a clear summary of what the system did. The figures are a presentation example, not a promise.",
+      visual: reportVisual([
+        ["Enquiries received", "42", 100],
+        ["Replied to instantly", "40", 95],
+        ["Messages handled this month", "186 / 300", 62],
+        ["Appointments booked", "27", 64],
+        ["Google reviews requested", "25", 60]
+      ])
+    };
+
+    if (offer === 1) {
+      return [
+        {
+          min: "Day one · After the service",
+          title: "Google review request",
+          text: "Once " + t.apres + ", the review request goes out automatically, with your direct Google link — at the moment the customer is happiest.",
+          visual: '<div class="msg out">' + t.avis + '<span class="time">After the service</span></div>'
+        },
+        {
+          min: "Day 3 · If no review",
+          title: "One gentle nudge, just once",
+          text: "No review after 3 days? One single, polite reminder, with no pressure. After that, the customer is left in peace.",
+          visual: '<div class="msg out">' + t.avisRelance + '<span class="time">Automatic nudge · day 3</span></div>'
+        },
+        {
+          min: "Review received · Illustrative example",
+          title: "Reply to the review, in your tone",
+          text: "Every review received gets a reply prepared in the tone agreed with you. For a sensitive case, you're notified before anything is sent.",
+          visual: '<div class="msg in">' + t.avisRecu + '<span class="time">Google review · example</span></div>' +
+                  '<div class="msg out">' + t.avisReponse + '<span class="time">Reply published</span></div>'
+        },
+        {
+          min: "End of month · Simple report",
+          title: "Simple report: your reviews, your rating",
+          text: "A short summary of your reputation: requests sent, new reviews, average rating. The figures are a presentation example, not a promise.",
+          visual: reportVisual([
+            ["Review requests sent", "32", 100],
+            ["Gentle nudges", "9", 28],
+            ["New Google reviews", "18", 56],
+            ["Average rating", "4.8 / 5", 96]
+          ])
+        },
+        stripeStepEN(1)
+      ];
+    }
+
+    if (offer === 3) {
+      return [demande, reponse, canaux, rdv, rappel, avis,
+        {
+          min: "Day 3, then day 7 · Unanswered quote",
+          title: "Automatic quote follow-ups",
+          text: "A quote left without news is followed up after 3 days, then one last time after 7. Jobs already opened get a real second chance.",
+          visual: '<div class="msg out">' + t.devisMsg + '<span class="time">Automatic follow-up · day 3</span></div>' +
+                  '<div class="rdv-card"><div class="tick" aria-hidden="true">↻</div><div><b>' + t.devisDetail + '</b><span>If still no reply, it stops there</span></div></div>'
+        },
+        {
+          min: "At the right moment · Past customer",
+          title: "Reactivation of past customers",
+          text: "Your past customers are recontacted when it's relevant to them — a due date, a season, a logical return — not in a mass campaign.",
+          visual: '<div class="msg out">' + t.reactMsg + '<span class="time">Automatic reactivation</span></div>' +
+                  '<div class="rdv-card"><div class="tick" aria-hidden="true">✓</div><div><b>' + t.reactDetail + '</b><span>Message tailored to your trade</span></div></div>'
+        },
+        {
+          min: "End of month · Detailed report",
+          title: "Detailed report, the whole journey",
+          text: "Enquiries, appointments, quotes followed up, past customers reactivated and reviews: you see what the system moved, on one page. Example figures, not a promise.",
+          visual: reportVisual([
+            ["Enquiries received", "42", 100],
+            ["Messages handled this month", "512 / 800", 64],
+            ["Appointments booked", "27", 64],
+            ["Quotes followed up", "11", 26],
+            ["Past customers recontacted", "36", 86],
+            ["Google reviews requested", "25", 60],
+            ["New Google reviews", "18", 43]
+          ])
+        },
+        stripeStepEN(3)
+      ];
+    }
+
+    return [demande, reponse, canaux, rdv, rappel, avis, rapport, stripeStepEN(2)];
+  }
+  /* ---------- Examples by trade, English ---------- */
+  var OFFER_WHEN_EN = [
+    "Plan 1 · Google Reviews — 190 CHF/month",
+    "Plan 2 · No Lost Customers — 490 CHF/month",
+    "Plan 3 · Complete System — 690 CHF/month"
+  ];
+  var EXAMPLES_EN = {
+    garage: { label: "Garage", offers: [
+      {
+        title: "After the service, the review asks itself.",
+        body: "The customer collects their car and right away receives a thank-you message with the direct link to your Google listing.",
+        body2: "Silence after 3 days? One single nudge, no pressure. Every review received gets a reply prepared in your tone, and the end-of-month report shows your rating and new reviews.",
+        result: "<b>What changes:</b> your Google listing fills up while the workshop runs. On the other hand, a message on Sunday evening will still wait until Monday."
+      },
+      {
+        title: "Sunday 9 PM: a brake enquiry is handled.",
+        body: "\"Brakes need changing — any slot this week?\" arrives on WhatsApp. Instant reply, two slots offered — Tuesday 9 AM or Wednesday 2 PM — and the appointment lands in your calendar.",
+        body2: "Automatic reminder the day before, a follow-up if the customer doesn't reply, then a review request after the repair.",
+        result: "<b>What changes:</b> the customer is booked before you even open, instead of writing to the next garage."
+      },
+      {
+        title: "Clutch quotes and forgotten services get followed up.",
+        body: "A quote with no reply is chased after 3, then 7 days. A customer who hasn't been back for 8 months receives an invitation for their service, at the right moment.",
+        body2: "The monthly report details enquiries, appointments, quotes followed up and reviews, so you can see what the system moved.",
+        result: "<b>What changes:</b> jobs already quoted get a real second chance, with no ad campaign."
+      }
+    ]},
+    dentiste: { label: "Dentist / clinic", offers: [
+      {
+        title: "After a scale and polish, the patient gets the review link.",
+        body: "Leaving the practice, the patient receives a short message with the link to your Google listing — while the experience is still fresh.",
+        body2: "One single reminder if nothing comes. A negative review? A calm reply is prepared, and you're alerted before sending if the case is sensitive.",
+        result: "<b>What changes:</b> new patients comparing practices see a living listing, with recent reviews."
+      },
+      {
+        title: "Tooth pain reported in the evening finds a slot.",
+        body: "At 8:30 PM, a patient writes via the website. Instant reply, a few simple questions to prepare the visit, then the next day's emergency slots according to your rules — with no medical advice.",
+        body2: "Confirmation, a reminder the day before to cut no-shows, and a gentle follow-up if she doesn't confirm.",
+        result: "<b>What changes:</b> reception arrives in the morning with an appointment already booked, not an inbox to sort."
+      },
+      {
+        title: "Annual check-ups no longer fall through the cracks.",
+        body: "Patients who haven't been back for 12 months receive an invitation for their check-up. A treatment plan left unanswered is followed up politely, with the option to ask questions.",
+        body2: "Detailed report every month: enquiries, appointments, follow-ups and reviews.",
+        result: "<b>What changes:</b> the diary also fills with patients you already know."
+      }
+    ]},
+    artisan: { label: "Tradesperson", offers: [
+      {
+        title: "Job finished, review requested the same evening.",
+        body: "The leak is fixed, and that evening the customer receives a thank-you and the Google review link — at the moment they're happiest.",
+        body2: "One reminder after 3 days, replies to reviews prepared, simple report at month end.",
+        result: "<b>What changes:</b> when a neighbour searches Google for a tradesperson, your recent reviews speak for you."
+      },
+      {
+        title: "A leak on a Saturday, answered before the competitor.",
+        body: "\"Water under the sink — can you come by?\" The system replies right away, asks for the address and how urgent it is, then offers a visit based on your availability.",
+        body2: "Confirmation and reminder before the visit, a follow-up if the customer goes quiet, a review request once the work is done.",
+        result: "<b>What changes:</b> you're on a job site, and the enquiry is handled instead of slipping to someone else."
+      },
+      {
+        title: "Renovation quotes chased, services reminded.",
+        body: "A bathroom quote with no news is followed up after 3, then 7 days. Your boiler customers receive their annual service reminder before the cold season.",
+        body2: "The monthly report tracks enquiries, appointments, quotes followed up and reviews won.",
+        result: "<b>What changes:</b> work already quoted gets a chance to be signed, without you thinking about it in the evening."
+      }
+    ]},
+    immo: { label: "Real estate agency", offers: [
+      {
+        title: "After a sale, the review follows without thinking about it.",
+        body: "Seller or buyer receives a review request after the signing — the moment satisfaction is at its highest.",
+        body2: "One gentle nudge, replies prepared in the agency's tone, a monthly report of your rating.",
+        result: "<b>What changes:</b> your local reputation builds deal after deal, visible to future sellers."
+      },
+      {
+        title: "A viewing request at 10 PM gets time slots.",
+        body: "A prospect writes about a listing in the evening. Instant reply, a few simple questions, then viewing times placed straight into the agent's diary.",
+        body2: "Reminder before the viewing, follow-up if the prospect goes quiet, review request after the transaction.",
+        result: "<b>What changes:</b> the prospect views with you instead of moving to the next listing."
+      },
+      {
+        title: "Hesitant sellers and past contacts are followed up.",
+        body: "A valuation sent with no follow-up is chased at the right pace. Your past clients receive an update on their neighbourhood or something new that may interest them.",
+        body2: "Detailed report: enquiries, viewings, follow-ups and reviews, month after month.",
+        result: "<b>What changes:</b> your contact list works for you, instead of sleeping in a spreadsheet."
+      }
+    ]},
+    coiffeur: { label: "Hair salon / barber", offers: [
+      {
+        title: "The client leaves styled, the review goes out that evening.",
+        body: "After the appointment, a thank-you message with the Google link arrives while the haircut is still turning heads — and drawing compliments.",
+        body2: "One single reminder if nothing comes, replies to reviews in the salon's tone, and the monthly roundup.",
+        result: "<b>The effect:</b> a listing that proves, review after review, that the chair is worth the trip."
+      },
+      {
+        title: "Tuesday 8 PM: a balayage enquiry is scoped properly.",
+        body: "\"Do you do balayage on long hair?\" Instant reply, two questions about length and colour history, then slots long enough for the service — not a 30-minute gap.",
+        body2: "Confirmation, reminder the day before with useful prep notes, follow-up if she hesitates, review request after the appointment.",
+        result: "<b>Diary-wise:</b> the right service, in the right slot, booked without interrupting your work in the salon."
+      },
+      {
+        title: "10-week roots are no longer forgotten.",
+        body: "A colour client not seen for two and a half months receives an invitation at the right moment. Before the holidays, your loyal clients get the treatment offer first.",
+        body2: "The report tracks enquiries, appointments, follow-ups and reviews, to see which messages bring people back.",
+        result: "<b>For the salon:</b> regular returns rather than clients drifting to a competitor for lack of a reminder."
+      }
+    ]},
+    restaurant: { label: "Restaurant", offers: [
+      {
+        title: "After the bill, the review is asked at the table… or just after.",
+        body: "Guests who booked receive a thank-you and the Google review link that same evening, while the meal is still in mind. The request goes to everyone, no cherry-picking.",
+        body2: "One reminder, replies prepared for reviews — including mixed ones, with approval if the case is delicate.",
+        result: "<b>On Google:</b> a rating fed by real, recent services, not three reviews from a year ago."
+      },
+      {
+        title: "Friday 5 PM: a table for six for Saturday is handled.",
+        body: "\"A table for six on Saturday night?\" The system replies right away, checks your booking rules, offers the times still open and notes any allergies mentioned.",
+        body2: "Instant confirmation, a reminder on the day to cut no-shows, follow-up if the guest doesn't confirm.",
+        result: "<b>On the floor:</b> fewer tables held for phantom guests, fewer enquiries to handle mid-service."
+      },
+      {
+        title: "Seasonal menus and banquets bring regulars back.",
+        body: "Your past guests receive the new menu or the festive menu before everyone else. A banquet enquiry left unanswered is followed up politely, with the dates still free.",
+        body2: "The monthly report separates bookings, follow-ups and reviews, so you know what actually fills the room.",
+        result: "<b>The lever:</b> guests who already know you come back more easily than strangers you have to convince."
+      }
+    ]},
+    physio: { label: "Physio / osteopath", offers: [
+      {
+        title: "At the end of treatment, the patient gets the review link.",
+        body: "The request goes out at the end of the course of treatment, never in the middle — and with no mention of the reason for the visit.",
+        body2: "One single reminder, sober replies prepared in advance, and you keep control over any sensitive review.",
+        result: "<b>For the practice:</b> trust is visible on your listing, without ever exposing your patients' health."
+      },
+      {
+        title: "In the evening, a back-pain enquiry finds its slot.",
+        body: "Instant reply, simple questions to prepare the session — prescription or not, first visit or follow-up — with no remote diagnosis.",
+        body2: "Appointment placed in the diary, reminder with the documents to bring, gentle follow-up if the patient doesn't confirm.",
+        result: "<b>In the morning:</b> you open the diary and the first session is already organised."
+      },
+      {
+        title: "Interrupted follow-ups pick up the thread.",
+        body: "A patient who stopped mid-plan receives an invitation to check in. Your sporty past patients are reminded before the season restarts.",
+        body2: "Detailed report: enquiries, appointments, follow-ups and reviews, month after month.",
+        result: "<b>In practice:</b> fewer treatments abandoned in silence, a steadier diary."
+      }
+    ]},
+    avocat: { label: "Lawyer / notary", offers: [
+      {
+        title: "Case closed, discreet review request.",
+        body: "After a signing or the closing of a case, the client receives a sober review request. Prepared replies stay generic: no case details, ever.",
+        body2: "One single reminder, and any delicate review is flagged to you before any reply.",
+        result: "<b>Reputation:</b> your professionalism is visible publicly, your confidentiality stays intact."
+      },
+      {
+        title: "A first enquiry in the evening is qualified, not advised.",
+        body: "The system replies right away, gathers the type of need and the urgency, then offers a first meeting — never giving automatic legal advice.",
+        body2: "Confirmation with the list of documents to prepare, reminder before the meeting, follow-up if the person goes quiet.",
+        result: "<b>For the firm:</b> first appointments prepared, instead of vague messages to sort in the morning."
+      },
+      {
+        title: "Missing documents and deadlines are tracked.",
+        body: "A case waiting on documents is chased at the pace agreed together. Your past clients receive a useful reminder when a deadline approaches, according to your rules.",
+        body2: "The report tracks enquiries, appointments and follow-ups, without exposing case contents.",
+        result: "<b>The gain:</b> fewer cases sleeping for want of a document or a reminder."
+      }
+    ]},
+    fiduciaire: { label: "Fiduciary / accountant", offers: [
+      {
+        title: "After the tax return, the review follows.",
+        body: "The client, relieved to have filed their return, receives the review link at the right moment — when your work has just taken a chore off their plate.",
+        body2: "One reminder, replies in a professional tone, a monthly summary of your rating.",
+        result: "<b>Visible:</b> SMBs looking for an accountant see recent, satisfied clients."
+      },
+      {
+        title: "An SMB asks for an accounting quote at 9 PM.",
+        body: "Instant reply and scoping questions: company size, VAT, number of salaries, current software. Then a discovery meeting in your diary.",
+        body2: "Reminder with the documents to prepare, follow-up if the prospect goes quiet, review request after the first closing.",
+        result: "<b>The next day:</b> you receive a prospect already scoped, not a bare \"your prices?\"."
+      },
+      {
+        title: "Missing documents chased before deadlines.",
+        body: "VAT, closing, salaries: clients late with documents receive scheduled reminders before the deadline, without your team chasing each one.",
+        body2: "In tax season, your past clients are invited to file early. Detailed report included.",
+        result: "<b>In busy season:</b> fewer manual chases, fewer files stuck at the last moment."
+      }
+    ]},
+    nettoyage: { label: "Cleaning company", offers: [
+      {
+        title: "Handover passed, review requested right away.",
+        body: "The client who just got their deposit back thanks to a spotless clean receives the review link the same day.",
+        body2: "One single reminder, replies prepared, and your rating tracked every month.",
+        result: "<b>On Google:</b> proof that your end-of-tenancy cleans go well, written by your clients."
+      },
+      {
+        title: "An urgent end-of-lease clean is scoped in a minute.",
+        body: "\"3-room clean before the 30th — possible?\" The system asks for the size, the handover date and access, then offers a visit or a cleaning slot according to your rules.",
+        body2: "Confirmation, reminder before the visit, follow-up if the client goes quiet.",
+        result: "<b>For your teams:</b> complete, dated enquiries, instead of vague requests between two job sites."
+      },
+      {
+        title: "One-off becomes regular.",
+        body: "A quote with no reply is followed up after 3, then 7 days. Your one-time cleaning clients receive an offer for regular upkeep, and the window reminder before spring.",
+        body2: "The report separates enquiries, jobs, follow-ups and reviews.",
+        result: "<b>The lever:</b> recurring contracts built on clients already won over once."
+      }
+    ]},
+    demenageur: { label: "Removal company", offers: [
+      {
+        title: "Boxes down, review requested at the moment of relief.",
+        body: "On the evening of the move, when everything went well, the client receives a thank-you and the Google review link.",
+        body2: "One reminder a few days later if needed, replies prepared in your tone.",
+        result: "<b>Trust:</b> future clients hand their furniture to the company others recommend."
+      },
+      {
+        title: "A Saturday enquiry is qualified right away.",
+        body: "Rough volume, floors, lift, distance: the right questions go out immediately, then a slot for an estimation visit is offered.",
+        body2: "Confirmation, reminder before the visit, follow-up if the prospect is still comparing.",
+        result: "<b>On Monday:</b> estimations already planned and documented, not a pile of incomplete enquiries."
+      },
+      {
+        title: "Unanswered quotes are chased before dates fill up.",
+        body: "A silent quote receives a follow-up after 3, then 7 days, with an honest reminder: end-of-month slots go fast. Your past clients hear about your packing and storage services.",
+        body2: "Monthly report: enquiries, visits, quotes followed up and reviews.",
+        result: "<b>Scheduling:</b> fewer half-empty trucks for want of a timely follow-up."
+      }
+    ]},
+    paysagiste: { label: "Landscaper / gardener", offers: [
+      {
+        title: "Hedge trimmed, garden tidy: the review goes out that evening.",
+        body: "The client admiring their restored garden receives the Google review link while the result is still visible.",
+        body2: "One single reminder, replies prepared, your rating summary at month end.",
+        result: "<b>In the neighbourhood:</b> neighbours looking for a gardener find your recent reviews."
+      },
+      {
+        title: "A tree-pruning enquiry gets the right questions.",
+        body: "Instant reply, a request for photos and surface area, then a visit slot that fits your rounds — without promising a price before seeing the job.",
+        body2: "Confirmation, reminder before the visit, follow-up if the client goes quiet, review after the work.",
+        result: "<b>On site:</b> you visit gardens already documented, instead of chasing information."
+      },
+      {
+        title: "Spring and autumn, your clients are reminded in time.",
+        body: "Pruning, scarifying, winter prep: invitations go out at the right moment of the season. A landscaping quote with no follow-up is chased politely.",
+        body2: "The report tracks enquiries, visits, follow-ups and reviews, season after season.",
+        result: "<b>The rhythm:</b> an order book that fills before the rush, not during it."
+      }
+    ]},
+    technique: { label: "Electrician / plumber / heating engineer", offers: [
+      {
+        title: "Repair done, review requested the same day.",
+        body: "The hot water is back, so is the light: the client receives the Google review link while the relief is fresh.",
+        body2: "One reminder, replies prepared, monthly tracking of your rating.",
+        result: "<b>In an emergency:</b> the best-rated business in the area gets called first."
+      },
+      {
+        title: "Heating breakdown on a winter evening, sorted without delay.",
+        body: "The system replies immediately, gathers the type of system and how urgent it is according to your rules, then offers a call-out slot.",
+        body2: "Confirmation, reminder before the visit, follow-up if the client doesn't confirm, review request after the repair.",
+        result: "<b>For the on-call rota:</b> emergencies qualified and scheduled, instead of enquiries lost overnight."
+      },
+      {
+        title: "Annual services and quotes follow themselves up.",
+        body: "Your boiler clients receive their service reminder before the cold season. An electrical or plumbing renovation quote with no reply is followed up after 3, then 7 days.",
+        body2: "Detailed report: enquiries, call-outs, follow-ups and reviews.",
+        result: "<b>The core business:</b> recurring services that come back every year without prospecting."
+      }
+    ]},
+    veterinaire: { label: "Vet", offers: [
+      {
+        title: "After a consultation, the review — with tact.",
+        body: "The request goes out after routine visits, never after an emergency or a bereavement: the sensitive situations you define are excluded.",
+        body2: "One single reminder, warm replies prepared in advance, approval before any delicate sending.",
+        result: "<b>For the practice:</b> your team's gentleness shows in your reviews, without ever upsetting an owner."
+      },
+      {
+        title: "In the evening, a worried owner is guided, not diagnosed.",
+        body: "Instant reply, simple questions to prepare the consultation, then a slot the next day — or direction to the emergency service according to the rules you set.",
+        body2: "Confirmation, reminder to bring the vaccination record, follow-up if the appointment isn't confirmed.",
+        result: "<b>In the morning:</b> a consultation already booked and prepared, instead of an anxious message discovered late."
+      },
+      {
+        title: "Vaccines and check-ups no longer slip through.",
+        body: "Vaccination reminders, parasite treatments, senior check-ups: each animal is reminded at its due date, in its owner's name.",
+        body2: "The report tracks enquiries, appointments, reminders sent and reviews received.",
+        result: "<b>Prevention:</b> animals followed regularly, and a diary that fills gently."
+      }
+    ]},
+    opticien: { label: "Optician", offers: [
+      {
+        title: "Glasses delivered and fitted, review requested after.",
+        body: "A few days after delivery, when the client sees clearly and the frame suits them, the Google review link arrives.",
+        body2: "One single reminder, replies prepared, your rating tracked every month.",
+        result: "<b>On your Google shopfront:</b> service and advice, told by the people wearing your glasses."
+      },
+      {
+        title: "An eye test booked from the sofa, at 9 PM.",
+        body: "Instant reply, simple questions — first pair, renewal, lenses — then eye-test or fitting slots in your diary.",
+        body2: "Confirmation, reminder the day before, follow-up if the client hesitates, review request after delivery.",
+        result: "<b>In store:</b> appointments booked out of hours, without interrupting a fitting in progress."
+      },
+      {
+        title: "Renewals and lenses reminded at the right moment.",
+        body: "Two years after purchase, the client receives an invitation for a check-up and renewal. Lens wearers are reminded before their stock runs out.",
+        body2: "A lens quote left unanswered is followed up, and the report tracks it all.",
+        result: "<b>Loyalty:</b> your clients come back to you rather than ordering randomly online."
+      }
+    ]},
+    sport: { label: "Gym / coach", offers: [
+      {
+        title: "After the first month, reviews from members who stick with it.",
+        body: "The request goes out when results start to show — not on sign-up day. The Google link arrives at the moment of pride.",
+        body2: "One single reminder, motivating replies prepared in your tone, the monthly summary.",
+        result: "<b>Social proof:</b> reviews from real members, who make others want to walk through the door."
+      },
+      {
+        title: "A trial session booked at 9 PM, for the next day.",
+        body: "\"Can I try tomorrow?\" Instant reply, two questions about goal and level, then a trial slot placed in the coach's schedule.",
+        body2: "Reminder with what to bring, follow-up if the prospect doesn't confirm, review request after the trial.",
+        result: "<b>Conversion:</b> evening motivation becomes an appointment, before it fades."
+      },
+      {
+        title: "Inactive members and expiring memberships are followed up.",
+        body: "A member absent for three weeks receives an encouraging message, not guilt. Before a membership ends, a renewal offer goes out in time.",
+        body2: "Past trial prospects are recontacted, and the report tracks enquiries, trials and follow-ups.",
+        result: "<b>Retention:</b> keeping a member costs less than recruiting a new one."
+      }
+    ]}
+  };
+
+  /* ---------- Language switching ---------- */
+  var FR_HTML = {}, FR_PH = {}, FR_ARIA = {}, FR_SEL = { offre: [], site: [] };
+  var META_FR = "";
+  function captureFR(){
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+      FR_HTML[el.getAttribute("data-i18n")] = el.innerHTML;
+    });
+    document.querySelectorAll("[data-i18n-ph]").forEach(function(el){
+      FR_PH[el.getAttribute("data-i18n-ph")] = el.getAttribute("placeholder") || "";
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function(el){
+      FR_ARIA[el.getAttribute("data-i18n-aria")] = el.getAttribute("aria-label") || "";
+    });
+    FR_SEL.offre = Array.prototype.map.call(offerSelect.options, function(o){ return o.text; });
+    FR_SEL.site = Array.prototype.map.call(document.getElementById("f-site").options, function(o){ return o.text; });
+    var meta = document.querySelector('meta[name="description"]');
+    if (meta) { META_FR = meta.getAttribute("content") || ""; }
+  }
+  function setSelectOptions(sel, texts){
+    var idx = sel.selectedIndex;
+    for (var i = 0; i < sel.options.length && i < texts.length; i++) {
+      sel.options[i].text = texts[i];
+    }
+    sel.selectedIndex = idx;
+  }
+  function setLang(l){
+    LANG = l;
+    document.documentElement.setAttribute("lang", l);
+    document.title = l === "en"
+      ? "ClientFlowLS — Stop losing customers"
+      : "ClientFlowLS — Ne perdez plus de clients";
+    var meta = document.querySelector('meta[name="description"]');
+    if (meta) { meta.setAttribute("content", l === "en" ? META_EN : META_FR); }
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+      var k = el.getAttribute("data-i18n");
+      el.innerHTML = l === "en"
+        ? (I18N_EN[k] !== undefined ? I18N_EN[k] : FR_HTML[k])
+        : FR_HTML[k];
+    });
+    document.querySelectorAll("[data-i18n-ph]").forEach(function(el){
+      var k = el.getAttribute("data-i18n-ph");
+      el.setAttribute("placeholder", l === "en"
+        ? (I18N_PH_EN[k] !== undefined ? I18N_PH_EN[k] : FR_PH[k])
+        : FR_PH[k]);
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function(el){
+      var k = el.getAttribute("data-i18n-aria");
+      el.setAttribute("aria-label", l === "en"
+        ? (I18N_ARIA_EN[k] !== undefined ? I18N_ARIA_EN[k] : FR_ARIA[k])
+        : FR_ARIA[k]);
+    });
+    setSelectOptions(offerSelect, l === "en" ? SELECT_EN.offre : FR_SEL.offre);
+    setSelectOptions(document.getElementById("f-site"), l === "en" ? SELECT_EN.site : FR_SEL.site);
+    document.querySelectorAll("[data-lang-btn]").forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-lang-btn") === l ? "true" : "false");
+    });
+    renderDemo();
+    showExample();
+  }
+  captureFR();
+  document.querySelectorAll("[data-lang-btn]").forEach(function(b){
+    b.addEventListener("click", function(){ setLang(b.getAttribute("data-lang-btn")); });
   });
 })();
 </script>
