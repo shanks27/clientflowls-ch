@@ -165,7 +165,7 @@
 
   /* Offers */
   .offers{background:var(--bg-soft)}
-  .offer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+  .offer-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;align-items:stretch}
   .offer{
     background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
     padding:36px 32px;display:flex;flex-direction:column;position:relative;
@@ -206,6 +206,10 @@
   .offer-note b{display:block;color:var(--bronze);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
   .offer.featured .offer-note b{color:#e9c987}
   .offer .btn{width:100%}
+  .roi{color:var(--bronze);font-weight:700;font-style:italic;font-size:.95rem;margin:10px 0 0}
+  .offer.featured .roi{color:#e9c987}
+  .offer.premium{border:2px solid var(--bronze);background:linear-gradient(180deg,#fffdf6,var(--card));box-shadow:var(--shadow-lg)}
+  .badge-premium{background:var(--dark);color:#e9c987}
   .offers-note{text-align:center;color:var(--muted);max-width:720px;margin:44px auto 0;font-size:.95rem}
   /* Site vitrine add-on band */
   .site-band{background:#fff;border-bottom:1px solid var(--line)}
@@ -619,7 +623,7 @@
     <div class="wrap">
       <div class="section-head reveal">
         <p class="eyebrow" data-i18n="offEyebrow">Les offres</p>
-        <h2 id="offres-titre" data-i18n="offH2">Trois niveaux. Un seul <span class="serif">objectif.</span></h2>
+        <h2 id="offres-titre" data-i18n="offH2">Quatre offres. Un seul <span class="serif">objectif.</span></h2>
         <p data-i18n="offHeadP">Commencez par la réputation, ou couvrez tout le parcours client. Installation unique, puis abonnement mensuel prélevé automatiquement par carte via Stripe.</p>
       </div>
 
@@ -629,8 +633,9 @@
           <p class="offer-kicker" data-i18n="o1kicker">Offre 1</p>
           <h3 data-i18n="o1h">Avis Google</h3>
           <p class="for" data-i18n="o1for">Pour démarrer simplement : votre réputation Google, et rien d’autre.</p>
-          <p class="price"><b>190&nbsp;CHF</b><span data-i18n="o1per">/ mois</span></p>
-          <p class="install" data-i18n="o1install">Installation unique&nbsp;: <b>790&nbsp;CHF</b></p>
+          <p class="price"><b>290&nbsp;CHF</b><span data-i18n="o1per">/ mois</span></p>
+          <p class="roi" data-i18n="o1roi">L’équivalent d’un rendez-vous récupéré par mois.</p>
+          <p class="install" data-i18n="o1install">Installation unique&nbsp;: <b>690&nbsp;CHF</b></p>
           <ul>
             <li data-i18n="o1li1"><b>Demandes d’avis Google automatiques</b> après chaque rendez-vous</li>
             <li data-i18n="o1li2"><b>Lien direct et QR code</b> à montrer à vos clients</li>
@@ -644,17 +649,44 @@
           </div>
           <button class="btn btn-ghost" type="button" data-offer-pick="1" data-i18n="o1btn">Choisir l’offre 1</button>
         </article>
-
         <!-- Offer 2 -->
+        <article class="offer reveal">
+          <p class="offer-kicker" data-i18n="oWkicker">Offre 2</p>
+          <h3 data-i18n="oWh">WhatsApp seul</h3>
+          <p class="for" data-i18n="oWfor">Pour ne plus jamais laisser une demande sans réponse — et remplir votre agenda.</p>
+          <p class="price"><b>290&nbsp;CHF</b><span data-i18n="oWper">/ mois</span></p>
+          <p class="roi" data-i18n="oWroi">L’équivalent d’un rendez-vous récupéré par mois.</p>
+          <p class="install" data-i18n="oWinstall">Installation unique&nbsp;: <b>690&nbsp;CHF</b></p>
+          <ul>
+            <li data-i18n="oWli1"><b>Réponses automatiques immédiates, 24&nbsp;h/24 et 7&nbsp;j/7</b>, aux demandes écrites de vos clients</li>
+            <li data-i18n="oWli2"><b>WhatsApp avant tout</b> — vos clients écrivent, le système répond tout de suite ; Messenger et Instagram inclus</li>
+            <li data-i18n="oWli3"><b>Chatbot intelligent</b> qui répond aux questions fréquentes et qualifie les demandes</li>
+            <li data-i18n="oWli4"><b>Vous reprenez la main à tout moment</b> — dès que vous répondez vous-même, le système se met en pause</li>
+            <li data-i18n="oWli5"><b>Réservation en ligne</b> connectée à votre agenda</li>
+            <li data-i18n="oWli6"><b>Rappels automatiques de rendez-vous</b> — moins d’oublis et d’annulations de dernière minute</li>
+            <li data-i18n="oWli7"><b>500 messages inclus</b> par mois — au-delà, 0,10&nbsp;CHF par message supplémentaire, facturés mensuellement</li>
+            <li data-i18n="oWli8"><b>Support</b> — prise en charge sous 4 heures ouvrées</li>
+            <li data-i18n="oWli9"><b>Récapitulatif automatique</b> de vos rendez-vous et demandes de rappel (chaque matin ou le lundi, au choix)</li>
+          </ul>
+          <div class="offer-note" data-i18n="oWnote">
+            <b>Idéal si</b>
+            Vos clients vous écrivent sur WhatsApp le soir ou pendant que vous travaillez — et la réponse arrive trop tard.
+          </div>
+          <button class="btn btn-ghost" type="button" data-offer-pick="2" data-i18n="oWbtn">Choisir l’offre 2</button>
+        </article>
+
+
+        <!-- Offer 3 -->
         <article class="offer featured reveal">
           <p class="badge" data-i18n="o2badge">Recommandé</p>
-          <p class="offer-kicker" data-i18n="o2kicker">Offre 2</p>
+          <p class="offer-kicker" data-i18n="o2kicker">Offre 3</p>
           <h3 data-i18n="o2h">Clients sans perte</h3>
           <p class="for" data-i18n="o2for">Tout ce qu’il faut pour ne plus perdre une demande écrite — et remplir votre agenda.</p>
-          <p class="price"><b>590&nbsp;CHF</b><span data-i18n="o2per">/ mois</span></p>
-          <p class="install" data-i18n="o2install">Installation unique&nbsp;: <b>1&nbsp;990&nbsp;CHF</b></p>
+          <p class="price"><b>490&nbsp;CHF</b><span data-i18n="o2per">/ mois</span></p>
+          <p class="roi" data-i18n="o2roi">L’équivalent de deux rendez-vous récupérés par mois.</p>
+          <p class="install" data-i18n="o2install">Installation unique&nbsp;: <b>990&nbsp;CHF</b></p>
           <ul>
-            <li data-i18n="o2li1"><b>Toute l’offre 1 incluse</b> — demandes d’avis Google automatiques après chaque rendez-vous, lien et QR code, réponses aux avis</li>
+            <li data-i18n="o2li1"><b>Les offres 1 et 2 réunies</b> — demandes d’avis Google automatiques, réponses aux avis et assistant WhatsApp complet</li>
             <li data-i18n="o2li2"><b>Réponses automatiques immédiates, 24&nbsp;h/24 et 7&nbsp;j/7</b>, aux demandes écrites de vos clients</li>
             <li data-i18n="o2li3"><b>Chatbot intelligent</b> qui répond aux questions fréquentes et qualifie les demandes</li>
             <li data-i18n="o2li4"><b>WhatsApp avant tout</b> — vos clients écrivent, le système répond tout de suite ; Messenger et Instagram inclus</li>
@@ -669,30 +701,35 @@
             <b>Idéal si</b>
             Vos clients vous écrivent le soir, le week-end ou pendant que vous travaillez — et chaque demande compte.
           </div>
-          <button class="btn btn-bronze" type="button" data-offer-pick="2" data-i18n="o2btn">Choisir l’offre 2</button>
+          <button class="btn btn-bronze" type="button" data-offer-pick="3" data-i18n="o2btn">Choisir l’offre 3</button>
         </article>
 
-        <!-- Offer 3 -->
-        <article class="offer reveal">
-          <p class="offer-kicker" data-i18n="o3kicker">Offre 3</p>
-          <h3 data-i18n="o3h">Système complet</h3>
+        <!-- Offer 4 -->
+        <article class="offer premium reveal">
+          <p class="badge badge-premium" data-i18n="o3badge">Premium</p>
+          <p class="offer-kicker" data-i18n="o3kicker">Offre 4</p>
+          <h3 data-i18n="o3h">Système complet Premium</h3>
           <p class="for" data-i18n="o3for">Pour les entreprises débordées qui veulent aussi récupérer l’argent déjà sur la table.</p>
           <p class="price"><b>790&nbsp;CHF</b><span data-i18n="o3per">/ mois</span></p>
-          <p class="install" data-i18n="o3install">Installation unique&nbsp;: <b>2&nbsp;990&nbsp;CHF</b></p>
+          <p class="roi" data-i18n="o3roi">L’équivalent de trois rendez-vous récupérés par mois.</p>
+          <p class="install" data-i18n="o3install">Installation unique&nbsp;: <b>1&nbsp;990&nbsp;CHF</b></p>
           <ul>
-            <li data-i18n="o3li1"><b>Toute l’offre 2</b> — avis, réponses automatiques, chatbot WhatsApp, réservation et rappels</li>
+            <li data-i18n="o3li1"><b>Toute l’offre 3</b> — avis, assistant WhatsApp, réservation, rappels et récapitulatif</li>
             <li data-i18n="o3li2"><b>Relances devis automatiques</b> après 3 et 7 jours</li>
             <li data-i18n="o3li3"><b>Réactivation des anciens clients</b>&nbsp;: retours, offres saisonnières</li>
             <li data-i18n="o3li4"><b>Rapport mensuel détaillé</b>&nbsp;: demandes, rendez-vous, devis relancés, avis</li>
             <li data-i18n="o3li5"><b>1 500 messages inclus</b> par mois — au-delà, 0,10&nbsp;CHF par message supplémentaire, facturés mensuellement</li>
-            <li data-i18n="o3li6"><b>Support</b> — prise en charge sous 4 heures ouvrées</li>
+            <li data-i18n="o3li6"><b>Support prioritaire</b> — vos demandes passent avant les autres, prise en charge sous 1 heure ouvrée</li>
       <li data-i18n="o3li7"><b>Récapitulatif automatique</b> de vos rendez-vous et demandes de rappel (chaque matin ou le lundi, au choix)</li>
+            <li data-i18n="o3li8"><b>Installation express prioritaire</b> — mise en service sous 24 heures ouvrées</li>
+            <li data-i18n="o3li9"><b>2 établissements inclus</b> — deux numéros, deux sites, un seul abonnement</li>
+            <li data-i18n="o3li10"><b>Bilan trimestriel personnalisé</b> avec votre interlocuteur dédié : vos chiffres, puis les ajustements</li>
           </ul>
           <div class="offer-note" data-i18n="o3note">
             <b>Idéal si</b>
             Vous envoyez beaucoup de devis, ou avez une clientèle à faire revenir.
           </div>
-          <button class="btn btn-ghost" type="button" data-offer-pick="3" data-i18n="o3btn">Choisir l’offre 3</button>
+          <button class="btn btn-ghost" type="button" data-offer-pick="4" data-i18n="o3btn">Choisir l’offre 4</button>
         </article>
       </div>
 
@@ -759,7 +796,7 @@
           <p data-i18n="stripeP">Chaque mois, votre abonnement est prélevé automatiquement par carte via Stripe, au montant de votre offre, avec un reçu par email — rien à chercher, personne à relancer. Les frais d’installation sont payés une fois, par lien de paiement Stripe.</p>
         </div>
         <div class="amount">
-          <b data-i18n="stripeAmtB">190 à 790&nbsp;CHF</b>
+          <b data-i18n="stripeAmtB">290 à 790&nbsp;CHF</b>
           <span data-i18n="stripeAmtS">par mois, selon l’offre</span>
         </div>
       </div>
@@ -785,9 +822,10 @@
 
       <p class="tabs-label" data-i18n="dlLabel2">2 · L’offre à voir en action</p>
       <div class="demo-offers" role="group" aria-label="Offre de la démo" data-i18n-aria="ariaDemoOffers">
-        <button class="demo-offer" type="button" aria-pressed="false" data-demo-offer="1" data-i18n="dlOffer1"><b>Offre 1</b><span>Avis Google · 190&nbsp;CHF/mois</span></button>
-        <button class="demo-offer" type="button" aria-pressed="true" data-demo-offer="2" data-i18n="dlOffer2"><b>Offre 2</b><span>Clients sans perte · 590&nbsp;CHF/mois</span></button>
-        <button class="demo-offer" type="button" aria-pressed="false" data-demo-offer="3" data-i18n="dlOffer3"><b>Offre 3</b><span>Système complet · 790&nbsp;CHF/mois</span></button>
+        <button class="demo-offer" type="button" aria-pressed="false" data-demo-offer="1" data-i18n="dlOffer1"><b>Offre 1</b><span>Avis Google · 290&nbsp;CHF/mois</span></button>
+        <button class="demo-offer" type="button" aria-pressed="true" data-demo-offer="2" data-i18n="dlOffer2"><b>Offre 2</b><span>WhatsApp seul · 290&nbsp;CHF/mois</span></button>
+        <button class="demo-offer" type="button" aria-pressed="false" data-demo-offer="3" data-i18n="dlOffer3"><b>Offre 3</b><span>Clients sans perte · 490&nbsp;CHF/mois</span></button>
+        <button class="demo-offer" type="button" aria-pressed="false" data-demo-offer="4" data-i18n="dlOffer4"><b>Offre 4</b><span>Système complet Premium · 790&nbsp;CHF/mois</span></button>
       </div>
 
       <p class="demo-summary" id="demo-summary" aria-live="polite"></p>
@@ -878,7 +916,7 @@
       <div class="section-head reveal">
         <p class="eyebrow" data-i18n="exEyebrow">Exemples par métier</p>
         <h2 id="exemples-titre" data-i18n="exH2">Cliquez sur votre métier, <span class="serif">comparez les offres.</span></h2>
-        <p data-i18n="exHeadP">16 métiers couverts, situations illustratives, aucun client réel&nbsp;: choisissez le vôtre, puis comparez les trois offres.</p>
+        <p data-i18n="exHeadP">16 métiers couverts, situations illustratives, aucun client réel&nbsp;: choisissez le vôtre, puis comparez les quatre offres.</p>
       </div>
 
       <p class="tabs-label" data-i18n="exLabel1">1 · Votre métier</p>
@@ -923,9 +961,10 @@
 
       <p class="tabs-label" id="tabs-offer-label" data-i18n="exLabel2">2 · L’offre à comparer</p>
       <div class="tabs tabs-offer" role="tablist" aria-labelledby="tabs-offer-label">
-        <button class="tab offer-tab" role="tab" id="off-1" aria-selected="false" aria-controls="panel-scenario" type="button" data-offer-idx="0" data-i18n="offTab1">Offre 1 · 190&nbsp;CHF/mois</button>
-        <button class="tab offer-tab" role="tab" id="off-2" aria-selected="true" aria-controls="panel-scenario" type="button" data-offer-idx="1" data-i18n="offTab2">Offre 2 · 590&nbsp;CHF/mois</button>
-        <button class="tab offer-tab" role="tab" id="off-3" aria-selected="false" aria-controls="panel-scenario" type="button" data-offer-idx="2" data-i18n="offTab3">Offre 3 · 790&nbsp;CHF/mois</button>
+        <button class="tab offer-tab" role="tab" id="off-1" aria-selected="false" aria-controls="panel-scenario" type="button" data-offer-idx="0" data-i18n="offTab1">Offre 1 · 290&nbsp;CHF/mois</button>
+        <button class="tab offer-tab" role="tab" id="off-2" aria-selected="true" aria-controls="panel-scenario" type="button" data-offer-idx="1" data-i18n="offTab2">Offre 2 · 290&nbsp;CHF/mois</button>
+        <button class="tab offer-tab" role="tab" id="off-3" aria-selected="false" aria-controls="panel-scenario" type="button" data-offer-idx="2" data-i18n="offTab3">Offre 3 · 490&nbsp;CHF/mois</button>
+        <button class="tab offer-tab" role="tab" id="off-4" aria-selected="false" aria-controls="panel-scenario" type="button" data-offer-idx="3" data-i18n="offTab4">Offre 4 · 790&nbsp;CHF/mois</button>
       </div>
 
       <article class="scenario" id="panel-scenario" role="region" aria-label="Exemple sélectionné" data-i18n-aria="ariaScenario" aria-live="polite">
@@ -973,9 +1012,10 @@
           <label for="f-offre" data-i18n="lblOffre">Offre qui vous intéresse</label>
           <select id="f-offre" name="offre">
             <option>Je ne sais pas encore — conseillez-moi</option>
-            <option>Offre 1 — Avis Google (790 CHF + 190 CHF/mois)</option>
-            <option selected>Offre 2 — Clients sans perte (1 990 CHF + 590 CHF/mois)</option>
-            <option>Offre 3 — Système complet (2 990 CHF + 790 CHF/mois)</option>
+            <option>Offre 1 — Avis Google (690 CHF + 290 CHF/mois)</option>
+            <option>Offre 2 — WhatsApp seul (690 CHF + 290 CHF/mois)</option>
+            <option selected>Offre 3 — Clients sans perte (990 CHF + 490 CHF/mois)</option>
+            <option>Offre 4 — Système complet Premium (1 990 CHF + 790 CHF/mois)</option>
           </select>
         </div>
         <div class="field">
@@ -1208,18 +1248,23 @@
   var DEMO_OFFERS = {
     1: {
       name: "Offre 1 · Avis Google",
-      price: "190 CHF",
-      summary: "<b>Offre 1 — Avis Google (190 CHF/mois).</b> La réputation seulement : demande d’avis, relance douce, réponse aux avis et rapport simple, le support avec prise en charge sous 4 heures ouvrées et 100 messages inclus par mois (au-delà : 0,10 CHF par message supplémentaire, facturés mensuellement). Pas de réponse automatique aux demandes ni de rendez-vous — c’est l’offre 2."
+      price: "290 CHF",
+      summary: "<b>Offre 1 — Avis Google (290 CHF/mois).</b> La réputation seulement : demande d’avis, relance douce, réponse aux avis et rapport simple, le support avec prise en charge sous 4 heures ouvrées et 100 messages inclus par mois (au-delà : 0,10 CHF par message supplémentaire, facturés mensuellement). Pas de réponse automatique aux demandes ni de rendez-vous — c’est l’offre 2."
     },
     2: {
-      name: "Offre 2 · Clients sans perte",
-      price: "590 CHF",
-      summary: "<b>Offre 2 — Clients sans perte (590 CHF/mois).</b> Toute l’offre 1, plus les réponses automatiques immédiates 24 h/24 et 7 j/7 sur WhatsApp (Messenger et Instagram inclus), la réservation en ligne connectée à votre agenda, les rappels de rendez-vous, le support avec prise en charge sous 4 heures ouvrées et 500 messages inclus par mois (au-delà : 0,10 CHF par message supplémentaire, facturés mensuellement)."
+      name: "Offre 2 · WhatsApp seul",
+      price: "290 CHF",
+      summary: "<b>Offre 2 — WhatsApp seul (290 CHF/mois).</b> L’assistant seulement : réponses automatiques immédiates 24 h/24 et 7 j/7 sur WhatsApp (Messenger et Instagram inclus), réservation en ligne connectée à votre agenda, rappels de rendez-vous, récapitulatif automatique, le support avec prise en charge sous 4 heures ouvrées et 500 messages inclus par mois (au-delà : 0,10 CHF par message supplémentaire, facturés mensuellement). Sans les avis Google — les deux réunis, c’est l’offre 3."
     },
     3: {
-      name: "Offre 3 · Système complet",
+      name: "Offre 3 · Clients sans perte",
+      price: "490 CHF",
+      summary: "<b>Offre 3 — Clients sans perte (490 CHF/mois).</b> Les offres 1 et 2 réunies : avis Google complets et assistant WhatsApp complet — réponses automatiques, réservation en ligne, rappels, récapitulatif — le support avec prise en charge sous 4 heures ouvrées et 500 messages inclus par mois (au-delà : 0,10 CHF par message supplémentaire, facturés mensuellement)."
+    },
+    4: {
+      name: "Offre 4 · Système complet Premium",
       price: "790 CHF",
-      summary: "<b>Offre 3 — Système complet (790 CHF/mois).</b> Toute l’offre 2, plus la relance des devis, la réactivation des anciens clients, le rapport détaillé, le support avec prise en charge sous 4 heures ouvrées et 1 500 messages inclus par mois (au-delà : 0,10 CHF par message supplémentaire, facturés mensuellement)."
+      summary: "<b>Offre 4 — Système complet Premium (790 CHF/mois).</b> Toute l’offre 3, plus la relance des devis, la réactivation des anciens clients, 2 établissements inclus, l’installation express sous 24 heures ouvrées, le support prioritaire avec prise en charge sous 1 heure ouvrée, le bilan trimestriel personnalisé et 1 500 messages inclus par mois (au-delà : 0,10 CHF par message supplémentaire, facturés mensuellement)."
     }
   };
   function reportVisual(rows){
@@ -1469,11 +1514,12 @@
 
   /* Examples by trade x offer (illustrative situations) */
   var OFFER_WHEN = [
-    "Offre 1 · Avis Google — 190 CHF/mois",
-    "Offre 2 · Clients sans perte — 590 CHF/mois",
-    "Offre 3 · Système complet — 790 CHF/mois"
+    "Offre 1 · Avis Google — 290 CHF/mois",
+    "Offre 2 · WhatsApp seul — 290 CHF/mois",
+    "Offre 3 · Clients sans perte — 490 CHF/mois",
+    "Offre 4 · Système complet Premium — 790 CHF/mois"
   ];
-  var EXAMPLES = {
+    var EXAMPLES = {
     garage: { label: "Garage", offers: [
       {
         title: "Après la vidange, l’avis se demande tout seul.",
@@ -1486,6 +1532,12 @@
         body: "« Freins à changer, une place cette semaine ? » arrive sur WhatsApp. Réponse immédiate, deux créneaux proposés — mardi 9 h ou mercredi 14 h — et le rendez-vous se pose dans votre calendrier.",
         body2: "Rappel automatique la veille, relance si le client ne répond pas, puis demande d’avis après la réparation.",
         result: "<b>Ce qui change :</b> le client est réservé avant même l’ouverture, au lieu d’écrire au garage suivant."
+      },
+      {
+        title: "Dimanche 21 h, une demande de freins est traitée.",
+        body: "« Freins à changer, une place cette semaine ? » arrive sur WhatsApp. Réponse immédiate, deux créneaux proposés — mardi 9 h ou mercredi 14 h — et le rendez-vous se pose dans votre calendrier.",
+        body2: "Rappel automatique la veille, relance si le client ne répond pas, puis demande d’avis après la réparation.",
+        result: "<b>Ce qui change :</b> les deux systèmes tournent ensemble — chaque demande est traitée tout de suite, et chaque rendez-vous terminé nourrit votre fiche Google."
       },
       {
         title: "Devis embrayage et révisions oubliées sont relancés.",
@@ -1508,6 +1560,12 @@
         result: "<b>Ce qui change :</b> le secrétariat arrive le matin avec un rendez-vous déjà posé, pas une boîte de messages à trier."
       },
       {
+        title: "Une douleur signalée le soir trouve un créneau.",
+        body: "À 20 h 30, une patiente écrit via le site. Réponse immédiate, quelques questions simples pour préparer la visite, puis les créneaux d’urgence du lendemain selon vos règles — sans aucun avis médical.",
+        body2: "Confirmation, rappel la veille pour limiter les oublis, et relance douce si elle ne confirme pas.",
+        result: "<b>Ce qui change :</b> les deux systèmes tournent ensemble — chaque demande est traitée tout de suite, et chaque rendez-vous terminé nourrit votre fiche Google."
+      },
+      {
         title: "Les contrôles annuels ne tombent plus dans l’oubli.",
         body: "Les patients pas revenus depuis 12 mois reçoivent une invitation à leur contrôle. Un plan de traitement resté sans réponse est relancé poliment, avec la possibilité de poser des questions.",
         body2: "Rapport détaillé chaque mois : demandes, rendez-vous, relances et avis.",
@@ -1526,6 +1584,12 @@
         body: "« Eau sous l’évier, vous pouvez passer ? » Le système répond tout de suite, demande l’adresse et le degré d’urgence, puis propose un passage selon vos disponibilités.",
         body2: "Confirmation et rappel avant l’intervention, relance si le client se tait, demande d’avis une fois le travail fait.",
         result: "<b>Ce qui change :</b> vous êtes sur un chantier, la demande est prise en charge au lieu de filer chez un autre."
+      },
+      {
+        title: "Une fuite un samedi, réponse avant le concurrent.",
+        body: "« Eau sous l’évier, vous pouvez passer ? » Le système répond tout de suite, demande l’adresse et le degré d’urgence, puis propose un passage selon vos disponibilités.",
+        body2: "Confirmation et rappel avant l’intervention, relance si le client se tait, demande d’avis une fois le travail fait.",
+        result: "<b>Ce qui change :</b> les deux systèmes tournent ensemble — chaque demande est traitée tout de suite, et chaque rendez-vous terminé nourrit votre fiche Google."
       },
       {
         title: "Devis de rénovation relancés, entretiens rappelés.",
@@ -1548,6 +1612,12 @@
         result: "<b>Ce qui change :</b> le prospect visite chez vous au lieu de passer à l’annonce suivante."
       },
       {
+        title: "Une demande de visite à 22 h reçoit des créneaux.",
+        body: "Un prospect écrit sur une annonce en soirée. Réponse immédiate, quelques questions simples, puis des horaires de visite posés directement dans l’agenda de l’agent.",
+        body2: "Rappel avant la visite, relance si le prospect ne répond plus, demande d’avis après la transaction.",
+        result: "<b>Ce qui change :</b> les deux systèmes tournent ensemble — chaque demande est traitée tout de suite, et chaque rendez-vous terminé nourrit votre fiche Google."
+      },
+      {
         title: "Vendeurs hésitants et anciens contacts sont suivis.",
         body: "Une estimation envoyée sans suite est relancée au bon rythme. Vos anciens clients reçoivent un bilan de leur quartier ou une nouveauté qui peut les intéresser.",
         body2: "Rapport détaillé : demandes, visites, relances et avis, mois après mois.",
@@ -1566,6 +1636,12 @@
         body: "« Vous faites les balayages sur cheveux longs ? » Réponse immédiate, deux questions sur la longueur et l’historique couleur, puis les créneaux assez longs pour la prestation — pas un trou de 30 minutes.",
         body2: "Confirmation, rappel la veille avec les consignes utiles, relance si elle hésite, demande d’avis après le rendez-vous.",
         result: "<b>Côté agenda :</b> la bonne prestation, dans le bon créneau, réservée sans interrompre votre travail au salon."
+      },
+      {
+        title: "Mardi 20 h, une demande de balayage est cadrée.",
+        body: "« Vous faites les balayages sur cheveux longs ? » Réponse immédiate, deux questions sur la longueur et l’historique couleur, puis les créneaux assez longs pour la prestation — pas un trou de 30 minutes.",
+        body2: "Confirmation, rappel la veille avec les consignes utiles, relance si elle hésite, demande d’avis après le rendez-vous.",
+        result: "<b>Ce qui change :</b> les deux systèmes tournent ensemble — chaque demande est traitée tout de suite, et chaque rendez-vous terminé nourrit votre fiche Google."
       },
       {
         title: "Les racines de 10 semaines ne s’oublient plus.",
@@ -1588,6 +1664,12 @@
         result: "<b>En salle :</b> moins de tables bloquées pour des clients fantômes, moins de demandes à traiter pendant le coup de feu."
       },
       {
+        title: "Vendredi 17 h, une table de six pour samedi est traitée.",
+        body: "« Une table pour six samedi soir ? » Le système répond tout de suite, vérifie vos règles de réservation, propose les horaires encore ouverts et note les allergies signalées.",
+        body2: "Confirmation immédiate, rappel le jour même pour limiter les no-shows, relance si le client ne confirme pas.",
+        result: "<b>Ce qui change :</b> les deux systèmes tournent ensemble — chaque demande est traitée tout de suite, et chaque rendez-vous terminé nourrit votre fiche Google."
+      },
+      {
         title: "Menu de saison et banquets relancent vos habitués.",
         body: "Vos anciens clients reçoivent la nouvelle carte ou le menu de fête avant tout le monde. Une demande de banquet restée sans réponse est relancée poliment, avec les dates encore libres.",
         body2: "Le rapport mensuel distingue réservations, relances et avis, pour savoir ce qui remplit vraiment la salle.",
@@ -1606,6 +1688,12 @@
         body: "Réponse immédiate, questions simples pour préparer la séance — ordonnance ou non, première consultation ou suivi — sans aucun diagnostic à distance.",
         body2: "Rendez-vous posé dans l’agenda, rappel avec les documents à apporter, relance douce si le patient ne confirme pas.",
         result: "<b>Le matin :</b> vous ouvrez l’agenda, la première séance est déjà organisée."
+      },
+      {
+        title: "Le soir, une demande lombalgie trouve son créneau.",
+        body: "Réponse immédiate, questions simples pour préparer la séance — ordonnance ou non, première consultation ou suivi — sans aucun diagnostic à distance.",
+        body2: "Rendez-vous posé dans l’agenda, rappel avec les documents à apporter, relance douce si le patient ne confirme pas.",
+        result: "<b>Ce qui change :</b> les deux systèmes tournent ensemble — chaque demande est traitée tout de suite, et chaque rendez-vous terminé nourrit votre fiche Google."
       },
       {
         title: "Les suivis interrompus reprennent le fil.",
@@ -1628,6 +1716,12 @@
         result: "<b>Pour l’étude :</b> des premiers rendez-vous préparés, au lieu de messages vagues à trier le matin."
       },
       {
+        title: "Une première demande le soir est qualifiée, pas conseillée.",
+        body: "Le système répond tout de suite, recueille le type de besoin et l’urgence, puis propose un premier échange — sans jamais donner d’avis juridique automatique.",
+        body2: "Confirmation avec la liste des documents à préparer, rappel avant l’entretien, relance si la personne ne répond plus.",
+        result: "<b>Ce qui change :</b> les deux systèmes tournent ensemble — chaque demande est traitée tout de suite, et chaque rendez-vous terminé nourrit votre fiche Google."
+      },
+      {
         title: "Pièces manquantes et échéances sont suivies.",
         body: "Un dossier en attente de documents est relancé au rythme défini ensemble. Vos anciens clients reçoivent un rappel utile quand une échéance approche, selon vos règles.",
         body2: "Le rapport suit demandes, rendez-vous et relances, sans exposer le contenu des dossiers.",
@@ -1646,6 +1740,12 @@
         body: "Réponse immédiate et questions de cadrage : taille de l’entreprise, TVA, nombre de salaires, logiciel actuel. Puis un rendez-vous de découverte dans votre agenda.",
         body2: "Rappel avec les pièces à préparer, relance si le prospect se tait, demande d’avis après le premier bouclement.",
         result: "<b>Le lendemain :</b> vous recevez un prospect déjà cadré, pas un simple « vos tarifs ? »."
+      },
+      {
+        title: "Une PME demande un devis compta à 21 h.",
+        body: "Réponse immédiate et questions de cadrage : taille de l’entreprise, TVA, nombre de salaires, logiciel actuel. Puis un rendez-vous de découverte dans votre agenda.",
+        body2: "Rappel avec les pièces à préparer, relance si le prospect se tait, demande d’avis après le premier bouclement.",
+        result: "<b>Ce qui change :</b> les deux systèmes tournent ensemble — chaque demande est traitée tout de suite, et chaque rendez-vous terminé nourrit votre fiche Google."
       },
       {
         title: "Documents manquants relancés avant les échéances.",
@@ -1668,6 +1768,12 @@
         result: "<b>Pour vos équipes :</b> des demandes complètes et datées, au lieu de demandes floues entre deux chantiers."
       },
       {
+        title: "Une fin de bail urgente est cadrée en une minute.",
+        body: "« Nettoyage 3 pièces avant le 30, possible ? » Le système demande surface, date d’état des lieux et accès, puis propose un créneau de visite ou d’intervention selon vos règles.",
+        body2: "Confirmation, rappel avant le passage, relance si le client ne répond plus.",
+        result: "<b>Ce qui change :</b> les deux systèmes tournent ensemble — chaque demande est traitée tout de suite, et chaque rendez-vous terminé nourrit votre fiche Google."
+      },
+      {
         title: "Le ponctuel devient régulier.",
         body: "Un devis sans réponse est relancé après 3 puis 7 jours. Vos clients d’un seul nettoyage reçoivent une proposition d’entretien régulier, et le rappel vitres avant le printemps.",
         body2: "Le rapport distingue demandes, interventions, relances et avis.",
@@ -1686,6 +1792,12 @@
         body: "Volume approximatif, étages, ascenseur, distance : les bonnes questions partent immédiatement, puis un créneau de visite d’estimation est proposé.",
         body2: "Confirmation, rappel avant la visite, relance si le prospect compare encore.",
         result: "<b>Le lundi :</b> des estimations déjà planifiées et documentées, pas une pile de demandes incomplètes."
+      },
+      {
+        title: "Une demande du samedi est qualifiée tout de suite.",
+        body: "Volume approximatif, étages, ascenseur, distance : les bonnes questions partent immédiatement, puis un créneau de visite d’estimation est proposé.",
+        body2: "Confirmation, rappel avant la visite, relance si le prospect compare encore.",
+        result: "<b>Ce qui change :</b> les deux systèmes tournent ensemble — chaque demande est traitée tout de suite, et chaque rendez-vous terminé nourrit votre fiche Google."
       },
       {
         title: "Les devis sans réponse sont relancés avant que les dates se remplissent.",
@@ -1708,6 +1820,12 @@
         result: "<b>Sur le terrain :</b> vous visitez des jardins déjà documentés, au lieu de courir après les informations."
       },
       {
+        title: "Une demande d’élagage reçoit les bonnes questions.",
+        body: "Réponse immédiate, demande de photos et de surface, puis un créneau de visite selon vos tournées — sans promettre un prix avant d’avoir vu.",
+        body2: "Confirmation, rappel avant la visite, relance si le client ne répond plus, avis après le chantier.",
+        result: "<b>Ce qui change :</b> les deux systèmes tournent ensemble — chaque demande est traitée tout de suite, et chaque rendez-vous terminé nourrit votre fiche Google."
+      },
+      {
         title: "Printemps et automne, vos clients sont rappelés à temps.",
         body: "Taille, scarification, mise en hivernage : les invitations partent au bon moment de la saison. Un devis d’aménagement sans suite est relancé poliment.",
         body2: "Le rapport suit demandes, visites, relances et avis, saison après saison.",
@@ -1726,6 +1844,12 @@
         body: "Le système répond immédiatement, recueille le type d’installation et le degré d’urgence selon vos règles, puis propose un créneau d’intervention.",
         body2: "Confirmation, rappel avant le passage, relance si le client ne confirme pas, demande d’avis après la réparation.",
         result: "<b>Pour l’astreinte :</b> des urgences qualifiées et planifiées, au lieu de demandes perdues la nuit."
+      },
+      {
+        title: "Panne de chauffage un soir d’hiver, triée sans attendre.",
+        body: "Le système répond immédiatement, recueille le type d’installation et le degré d’urgence selon vos règles, puis propose un créneau d’intervention.",
+        body2: "Confirmation, rappel avant le passage, relance si le client ne confirme pas, demande d’avis après la réparation.",
+        result: "<b>Ce qui change :</b> les deux systèmes tournent ensemble — chaque demande est traitée tout de suite, et chaque rendez-vous terminé nourrit votre fiche Google."
       },
       {
         title: "Entretiens annuels et devis sont suivis tout seuls.",
@@ -1748,6 +1872,12 @@
         result: "<b>Le matin :</b> une consultation déjà posée et préparée, au lieu d’un message angoissé découvert tard."
       },
       {
+        title: "Le soir, un propriétaire inquiet est orienté, pas diagnostiqué.",
+        body: "Réponse immédiate, questions simples pour préparer la consultation, puis un créneau du lendemain — ou l’orientation vers le service d’urgence selon les règles que vous avez fixées.",
+        body2: "Confirmation, rappel avec le carnet de vaccination à apporter, relance si le rendez-vous n’est pas confirmé.",
+        result: "<b>Ce qui change :</b> les deux systèmes tournent ensemble — chaque demande est traitée tout de suite, et chaque rendez-vous terminé nourrit votre fiche Google."
+      },
+      {
         title: "Vaccins et contrôles ne passent plus à la trappe.",
         body: "Rappels de vaccination, antiparasitaires, bilan senior : chaque animal est rappelé à son échéance, au nom de son propriétaire.",
         body2: "Le rapport suit demandes, rendez-vous, rappels envoyés et avis reçus.",
@@ -1768,6 +1898,12 @@
         result: "<b>En magasin :</b> des rendez-vous posés hors horaires, sans interrompre un essayage en cours."
       },
       {
+        title: "Un examen de vue réservé depuis le canapé, à 21 h.",
+        body: "Réponse immédiate, questions simples — première paire, renouvellement, lentilles — puis les créneaux d’examen ou d’essayage dans votre agenda.",
+        body2: "Confirmation, rappel la veille, relance si le client hésite, demande d’avis après la livraison.",
+        result: "<b>Ce qui change :</b> les deux systèmes tournent ensemble — chaque demande est traitée tout de suite, et chaque rendez-vous terminé nourrit votre fiche Google."
+      },
+      {
         title: "Renouvellements et lentilles rappelés au bon moment.",
         body: "Deux ans après l’achat, le client reçoit une invitation au contrôle et au renouvellement. Les porteurs de lentilles sont rappelés avant la fin de leur stock.",
         body2: "Un devis de verres resté sans suite est relancé, et le rapport suit l’ensemble.",
@@ -1786,6 +1922,12 @@
         body: "« Je peux essayer demain ? » Réponse immédiate, deux questions sur l’objectif et le niveau, puis un créneau d’essai posé dans le planning du coach.",
         body2: "Rappel avec quoi apporter, relance si le prospect ne confirme pas, demande d’avis après l’essai.",
         result: "<b>Conversion :</b> la motivation du soir devient un rendez-vous, avant qu’elle ne retombe."
+      },
+      {
+        title: "Une séance d’essai réservée à 21 h, pour le lendemain.",
+        body: "« Je peux essayer demain ? » Réponse immédiate, deux questions sur l’objectif et le niveau, puis un créneau d’essai posé dans le planning du coach.",
+        body2: "Rappel avec quoi apporter, relance si le prospect ne confirme pas, demande d’avis après l’essai.",
+        result: "<b>Ce qui change :</b> les deux systèmes tournent ensemble — chaque demande est traitée tout de suite, et chaque rendez-vous terminé nourrit votre fiche Google."
       },
       {
         title: "Membres inactifs et fins d’abonnement sont relancés.",
@@ -1991,13 +2133,13 @@
     loss3H: "The quote with no follow-up",
     loss3P: "Quote sent, then silence. With no follow-up, that nearly-won customer signs elsewhere — even though they were within reach.",
     offEyebrow: "The plans",
-    offH2: "Three levels. One <span class=\"serif\">goal.</span>",
+    offH2: "Four plans. One <span class=\"serif\">goal.</span>",
     offHeadP: "Start with your reputation, or cover the whole customer journey. One-off setup, then a monthly subscription charged automatically by card via Stripe.",
     o1kicker: "Plan 1",
     o1h: "Google Reviews",
     o1for: "A simple start: your Google reputation, and nothing else.",
     o1per: "/ month",
-    o1install: "One-off setup: <b>790 CHF</b>",
+    o1install: "One-off setup: <b>690 CHF</b>",
     o1li1: "<b>Automatic Google review requests</b> after every appointment",
     o1li2: "<b>Direct link and QR code</b> to show your customers",
     o1li3: "<b>Replies to reviews</b>, in your tone of voice",
@@ -2006,12 +2148,12 @@
     o1note: "<b>Best if</b> You're starting out and first want a Google listing that builds trust.",
     o1btn: "Choose plan 1",
     o2badge: "Recommended",
-    o2kicker: "Plan 2",
+    o2kicker: "Plan 3",
     o2h: "No Lost Customers",
     o2for: "Everything you need to never lose a written enquiry again — and keep your diary full.",
     o2per: "/ month",
-    o2install: "One-off setup: <b>1,990 CHF</b>",
-    o2li1: "<b>Everything in plan 1 included</b> — automatic Google review requests after every appointment, link and QR code, replies to reviews",
+    o2install: "One-off setup: <b>990 CHF</b>",
+    o2li1: "<b>Plans 1 and 2 combined</b> — automatic Google review requests, replies to reviews and the full WhatsApp assistant",
     o2li2: "<b>Instant automatic replies, 24/7</b>, to your customers' written enquiries",
     o2li3: "<b>Smart chatbot</b> that answers common questions and qualifies enquiries",
     o2li4: "<b>WhatsApp first</b> — your customers write, the system replies right away; Messenger and Instagram included",
@@ -2022,21 +2164,45 @@
     o2li9: "<b>Support</b> — handled within 4 business hours",
     o2li10: "<b>Automatic summary</b> of your bookings and callback requests (every morning or on Mondays — your choice)",
     o2note: "<b>Best if</b> Your customers write in the evening, at weekends or while you work — and every enquiry counts.",
-    o2btn: "Choose plan 2",
-    o3kicker: "Plan 3",
-    o3h: "Complete System",
+    o2btn: "Choose plan 3",
+    o3kicker: "Plan 4",
+    o3h: "Complete System Premium",
     o3for: "For busy businesses that also want to recover the money already on the table.",
     o3per: "/ month",
-    o3install: "One-off setup: <b>2,990 CHF</b>",
-    o3li1: "<b>Everything in plan 2</b> — reviews, automatic replies, WhatsApp chatbot, booking and reminders",
+    o3install: "One-off setup: <b>1,990 CHF</b>",
+    o3li1: "<b>Everything in plan 3</b> — reviews, WhatsApp assistant, booking, reminders and summary",
     o3li2: "<b>Automatic quote follow-ups</b> after 3 and 7 days",
     o3li3: "<b>Reactivation of past customers</b>: return visits, seasonal offers",
     o3li4: "<b>Detailed monthly report</b>: enquiries, appointments, quotes followed up, reviews",
     o3li5: "<b>1,500 messages included</b> per month — beyond that, 0.10 CHF per extra message, billed monthly",
-    o3li6: "<b>Support</b> — handled within 4 business hours",
+    o3li6: "<b>Priority support</b> — your requests come first, handled within 1 business hour",
     o3li7: "<b>Automatic summary</b> of your bookings and callback requests (every morning or on Mondays — your choice)",
     o3note: "<b>Best if</b> You send a lot of quotes, or have a customer base to bring back.",
-    o3btn: "Choose plan 3",
+    o3btn: "Choose plan 4",
+    o3badge: "Premium",
+    oWkicker: "Plan 2",
+    oWh: "WhatsApp Only",
+    oWfor: "So no enquiry ever goes unanswered again — and your diary fills itself.",
+    oWper: "/ month",
+    oWinstall: "One-off setup: <b>690 CHF</b>",
+    oWli1: "<b>Instant automatic replies, 24/7</b>, to your customers' written enquiries",
+    oWli2: "<b>WhatsApp first</b> — your customers write, the system replies right away; Messenger and Instagram included",
+    oWli3: "<b>Smart chatbot</b> that answers frequent questions and qualifies enquiries",
+    oWli4: "<b>You take over at any time</b> — as soon as you reply yourself, the system pauses",
+    oWli5: "<b>Online booking</b> connected to your diary",
+    oWli6: "<b>Automatic appointment reminders</b> — fewer no-shows and last-minute cancellations",
+    oWli7: "<b>500 messages included</b> per month — beyond that, 0.10 CHF per extra message, billed monthly",
+    oWli8: "<b>Support</b> — handled within 4 business hours",
+    oWli9: "<b>Automatic summary</b> of your appointments and callback requests (each morning or on Monday, your choice)",
+    oWnote: "<b>Best if</b> Your customers write to you on WhatsApp in the evening or while you work — and the reply comes too late.",
+    oWbtn: "Choose plan 2",
+    o3li8: "<b>Priority express setup</b> — live within 24 business hours",
+    o3li9: "<b>2 locations included</b> — two numbers, two sites, one subscription",
+    o3li10: "<b>Personalised quarterly review</b> with your dedicated contact: your numbers, then the adjustments",
+    o1roi: "The equivalent of one recovered booking per month.",
+    oWroi: "The equivalent of one recovered booking per month.",
+    o2roi: "The equivalent of two recovered bookings per month.",
+    o3roi: "The equivalent of three recovered bookings per month.",
     offersNote: "Prices in CHF. Setup is paid before installation via a Stripe payment link; the subscription is charged automatically each month by card via Stripe. Beyond your plan's included message quota, extra messages are billed at 0.10 CHF per message, once a month — the service keeps running without interruption. No results are guaranteed: the system replies, follows up and organises — your customers decide. Cancellable in writing with 30 days' notice to the end of a month. <a href=\"#exemples\"><b>See what it looks like in your trade ↓</b></a>",
     siteEyebrow: "Add-on · No website yet",
     siteH2: "No website? <span class=\"serif\">We'll build you one.</span>",
@@ -2062,7 +2228,7 @@
     step4p: "The system replies and follows up 24/7. You receive a clear monthly report, and you only step in when a case needs you.",
     stripeH: "Automated payment via Stripe, zero paperwork",
     stripeP: "Every month, your subscription is charged automatically by card via Stripe, at your plan's amount, with an email receipt — nothing to chase, nobody to remind. Setup fees are paid once, via a Stripe payment link.",
-    stripeAmtB: "190 to 790 CHF",
+    stripeAmtB: "290 to 790 CHF",
     stripeAmtS: "per month, depending on the plan",
     dlEyebrow: "Demo of the service in action · by plan",
     dlH2: "See what your customers receive, <span class=\"serif\">plan by plan.</span>",
@@ -2073,9 +2239,10 @@
     dlTrade3: "Hair salon / barber",
     dlTrade4: "Real estate agency",
     dlLabel2: "2 · The plan to see in action",
-    dlOffer1: "<b>Plan 1</b><span>Google Reviews · 190 CHF/month</span>",
-    dlOffer2: "<b>Plan 2</b><span>No Lost Customers · 590 CHF/month</span>",
-    dlOffer3: "<b>Plan 3</b><span>Complete System · 790 CHF/month</span>",
+    dlOffer1: "<b>Plan 1</b><span>Google Reviews · 290 CHF/month</span>",
+    dlOffer2: "<b>Plan 2</b><span>WhatsApp Only · 290 CHF/month</span>",
+    dlOffer3: "<b>Plan 3</b><span>No Lost Customers · 490 CHF/month</span>",
+    dlOffer4: "<b>Plan 4</b><span>Complete System Premium · 790 CHF/month</span>",
     dlNote: "Illustrative example: fictitious messages and figures, no real customers, no promise of results. During setup, everything is adapted to your trade, your hours and your Google review link. Subscription charged automatically each month by card via Stripe.",
     faqEyebrow: "Frequently asked questions",
     faqH2: "Simple, <span class=\"serif\">no surprises.</span>",
@@ -2103,7 +2270,7 @@
     faqA11: "You receive an automatic summary — every morning or on Mondays, your choice — with the bookings made and the customers to call back.",
     exEyebrow: "Examples by trade",
     exH2: "Click your trade, <span class=\"serif\">compare the plans.</span>",
-    exHeadP: "16 trades covered, illustrative situations, no real customers: pick yours, then compare the three plans.",
+    exHeadP: "16 trades covered, illustrative situations, no real customers: pick yours, then compare the four plans.",
     exLabel1: "1 · Your trade",
     grp1: "Auto &amp; trades",
     grp2: "Health &amp; fitness",
@@ -2126,9 +2293,10 @@
     bizAvocat: "Lawyer / notary",
     bizFiduciaire: "Fiduciary / accountant",
     exLabel2: "2 · The plan to compare",
-    offTab1: "Plan 1 · 190 CHF/month",
-    offTab2: "Plan 2 · 590 CHF/month",
-    offTab3: "Plan 3 · 790 CHF/month",
+    offTab1: "Plan 1 · 290 CHF/month",
+    offTab2: "Plan 2 · 290 CHF/month",
+    offTab3: "Plan 3 · 490 CHF/month",
+    offTab4: "Plan 4 · 790 CHF/month",
     demoEyebrow: "Free demo · 15 minutes",
     demoH2: "See what you're losing <span class=\"serif\">today.</span>",
     demoP: "Fill in the form: it prepares an email ready to send. Nothing is sent automatically — you review it, then send it from your own mailbox.",
@@ -2174,9 +2342,10 @@
   var SELECT_EN = {
     offre: [
       "Not sure yet — advise me",
-      "Plan 1 — Google Reviews (790 CHF + 190 CHF/month)",
-      "Plan 2 — No Lost Customers (1,990 CHF + 590 CHF/month)",
-      "Plan 3 — Complete System (2,990 CHF + 790 CHF/month)"
+      "Plan 1 — Google Reviews (690 CHF + 290 CHF/month)",
+      "Plan 2 — WhatsApp Only (690 CHF + 290 CHF/month)",
+      "Plan 3 — No Lost Customers (990 CHF + 490 CHF/month)",
+      "Plan 4 — Complete System Premium (1,990 CHF + 790 CHF/month)"
     ],
     site: [
       "I already have a website",
@@ -2258,18 +2427,23 @@
   var DEMO_OFFERS_EN = {
     1: {
       name: "Plan 1 · Google Reviews",
-      price: "190 CHF",
-      summary: "<b>Plan 1 — Google Reviews (190 CHF/month).</b> Reputation only: review requests, one gentle nudge, replies to reviews and a simple report, support handled within 4 business hours and 100 messages included per month (beyond that: 0.10 CHF per extra message, billed monthly). No automatic replies to enquiries and no bookings — that's plan 2."
+      price: "290 CHF",
+      summary: "<b>Plan 1 — Google Reviews (290 CHF/month).</b> Reputation only: review requests, one gentle nudge, replies to reviews and a simple report, support handled within 4 business hours and 100 messages included per month (beyond that: 0.10 CHF per extra message, billed monthly). No automatic replies to enquiries and no bookings — that's plan 2."
     },
     2: {
-      name: "Plan 2 · No Lost Customers",
-      price: "590 CHF",
-      summary: "<b>Plan 2 — No Lost Customers (590 CHF/month).</b> Everything in plan 1, plus instant automatic replies 24/7 on WhatsApp (Messenger and Instagram included), online booking connected to your diary, appointment reminders, support handled within 4 business hours and 500 messages included per month (beyond that: 0.10 CHF per extra message, billed monthly)."
+      name: "Plan 2 · WhatsApp Only",
+      price: "290 CHF",
+      summary: "<b>Plan 2 — WhatsApp Only (290 CHF/month).</b> The assistant only: instant automatic replies 24/7 on WhatsApp (Messenger and Instagram included), online booking connected to your diary, appointment reminders, an automatic summary, support handled within 4 business hours and 500 messages included per month (beyond that: 0.10 CHF per extra message, billed monthly). Without Google reviews — both together are plan 3."
     },
     3: {
-      name: "Plan 3 · Complete System",
+      name: "Plan 3 · No Lost Customers",
+      price: "490 CHF",
+      summary: "<b>Plan 3 — No Lost Customers (490 CHF/month).</b> Plans 1 and 2 combined: full Google reviews and the full WhatsApp assistant — automatic replies, online booking, reminders, automatic summary — support handled within 4 business hours and 500 messages included per month (beyond that: 0.10 CHF per extra message, billed monthly)."
+    },
+    4: {
+      name: "Plan 4 · Complete System Premium",
       price: "790 CHF",
-      summary: "<b>Plan 3 — Complete System (790 CHF/month).</b> Everything in plan 2, plus quote follow-ups, reactivation of past customers, a detailed report, support handled within 4 business hours and 1,500 messages included per month (beyond that: 0.10 CHF per extra message, billed monthly)."
+      summary: "<b>Plan 4 — Complete System Premium (790 CHF/month).</b> Everything in plan 3, plus quote follow-ups, reactivation of past customers, 2 locations included, express setup within 24 business hours, priority support handled within 1 business hour, a personalised quarterly review and 1,500 messages included per month (beyond that: 0.10 CHF per extra message, billed monthly)."
     }
   };
   function stripeStepEN(offer){
@@ -2412,11 +2586,12 @@
   }
   /* ---------- Examples by trade, English ---------- */
   var OFFER_WHEN_EN = [
-    "Plan 1 · Google Reviews — 190 CHF/month",
-    "Plan 2 · No Lost Customers — 590 CHF/month",
-    "Plan 3 · Complete System — 790 CHF/month"
+    "Plan 1 · Google Reviews — 290 CHF/month",
+    "Plan 2 · WhatsApp Only — 290 CHF/month",
+    "Plan 3 · No Lost Customers — 490 CHF/month",
+    "Plan 4 · Complete System Premium — 790 CHF/month"
   ];
-  var EXAMPLES_EN = {
+    var EXAMPLES_EN = {
     garage: { label: "Garage", offers: [
       {
         title: "After the service, the review asks itself.",
@@ -2429,6 +2604,12 @@
         body: "\"Brakes need changing — any slot this week?\" arrives on WhatsApp. Instant reply, two slots offered — Tuesday 9 AM or Wednesday 2 PM — and the appointment lands in your calendar.",
         body2: "Automatic reminder the day before, a follow-up if the customer doesn't reply, then a review request after the repair.",
         result: "<b>What changes:</b> the customer is booked before you even open, instead of writing to the next garage."
+      },
+      {
+        title: "Sunday 9 PM: a brake enquiry is handled.",
+        body: "\"Brakes need changing — any slot this week?\" arrives on WhatsApp. Instant reply, two slots offered — Tuesday 9 AM or Wednesday 2 PM — and the appointment lands in your calendar.",
+        body2: "Automatic reminder the day before, a follow-up if the customer doesn't reply, then a review request after the repair.",
+        result: "<b>What changes:</b> both systems run together — every enquiry is handled right away, and every finished appointment feeds your Google listing."
       },
       {
         title: "Clutch quotes and forgotten services get followed up.",
@@ -2451,6 +2632,12 @@
         result: "<b>What changes:</b> reception arrives in the morning with an appointment already booked, not an inbox to sort."
       },
       {
+        title: "Tooth pain reported in the evening finds a slot.",
+        body: "At 8:30 PM, a patient writes via the website. Instant reply, a few simple questions to prepare the visit, then the next day's emergency slots according to your rules — with no medical advice.",
+        body2: "Confirmation, a reminder the day before to cut no-shows, and a gentle follow-up if she doesn't confirm.",
+        result: "<b>What changes:</b> both systems run together — every enquiry is handled right away, and every finished appointment feeds your Google listing."
+      },
+      {
         title: "Annual check-ups no longer fall through the cracks.",
         body: "Patients who haven't been back for 12 months receive an invitation for their check-up. A treatment plan left unanswered is followed up politely, with the option to ask questions.",
         body2: "Detailed report every month: enquiries, appointments, follow-ups and reviews.",
@@ -2469,6 +2656,12 @@
         body: "\"Water under the sink — can you come by?\" The system replies right away, asks for the address and how urgent it is, then offers a visit based on your availability.",
         body2: "Confirmation and reminder before the visit, a follow-up if the customer goes quiet, a review request once the work is done.",
         result: "<b>What changes:</b> you're on a job site, and the enquiry is handled instead of slipping to someone else."
+      },
+      {
+        title: "A leak on a Saturday, answered before the competitor.",
+        body: "\"Water under the sink — can you come by?\" The system replies right away, asks for the address and how urgent it is, then offers a visit based on your availability.",
+        body2: "Confirmation and reminder before the visit, a follow-up if the customer goes quiet, a review request once the work is done.",
+        result: "<b>What changes:</b> both systems run together — every enquiry is handled right away, and every finished appointment feeds your Google listing."
       },
       {
         title: "Renovation quotes chased, services reminded.",
@@ -2491,6 +2684,12 @@
         result: "<b>What changes:</b> the prospect views with you instead of moving to the next listing."
       },
       {
+        title: "A viewing request at 10 PM gets time slots.",
+        body: "A prospect writes about a listing in the evening. Instant reply, a few simple questions, then viewing times placed straight into the agent's diary.",
+        body2: "Reminder before the viewing, follow-up if the prospect goes quiet, review request after the transaction.",
+        result: "<b>What changes:</b> both systems run together — every enquiry is handled right away, and every finished appointment feeds your Google listing."
+      },
+      {
         title: "Hesitant sellers and past contacts are followed up.",
         body: "A valuation sent with no follow-up is chased at the right pace. Your past clients receive an update on their neighbourhood or something new that may interest them.",
         body2: "Detailed report: enquiries, viewings, follow-ups and reviews, month after month.",
@@ -2509,6 +2708,12 @@
         body: "\"Do you do balayage on long hair?\" Instant reply, two questions about length and colour history, then slots long enough for the service — not a 30-minute gap.",
         body2: "Confirmation, reminder the day before with useful prep notes, follow-up if she hesitates, review request after the appointment.",
         result: "<b>Diary-wise:</b> the right service, in the right slot, booked without interrupting your work in the salon."
+      },
+      {
+        title: "Tuesday 8 PM: a balayage enquiry is scoped properly.",
+        body: "\"Do you do balayage on long hair?\" Instant reply, two questions about length and colour history, then slots long enough for the service — not a 30-minute gap.",
+        body2: "Confirmation, reminder the day before with useful prep notes, follow-up if she hesitates, review request after the appointment.",
+        result: "<b>What changes:</b> both systems run together — every enquiry is handled right away, and every finished appointment feeds your Google listing."
       },
       {
         title: "10-week roots are no longer forgotten.",
@@ -2531,6 +2736,12 @@
         result: "<b>On the floor:</b> fewer tables held for phantom guests, fewer enquiries to handle mid-service."
       },
       {
+        title: "Friday 5 PM: a table for six for Saturday is handled.",
+        body: "\"A table for six on Saturday night?\" The system replies right away, checks your booking rules, offers the times still open and notes any allergies mentioned.",
+        body2: "Instant confirmation, a reminder on the day to cut no-shows, follow-up if the guest doesn't confirm.",
+        result: "<b>What changes:</b> both systems run together — every enquiry is handled right away, and every finished appointment feeds your Google listing."
+      },
+      {
         title: "Seasonal menus and banquets bring regulars back.",
         body: "Your past guests receive the new menu or the festive menu before everyone else. A banquet enquiry left unanswered is followed up politely, with the dates still free.",
         body2: "The monthly report separates bookings, follow-ups and reviews, so you know what actually fills the room.",
@@ -2549,6 +2760,12 @@
         body: "Instant reply, simple questions to prepare the session — prescription or not, first visit or follow-up — with no remote diagnosis.",
         body2: "Appointment placed in the diary, reminder with the documents to bring, gentle follow-up if the patient doesn't confirm.",
         result: "<b>In the morning:</b> you open the diary and the first session is already organised."
+      },
+      {
+        title: "In the evening, a back-pain enquiry finds its slot.",
+        body: "Instant reply, simple questions to prepare the session — prescription or not, first visit or follow-up — with no remote diagnosis.",
+        body2: "Appointment placed in the diary, reminder with the documents to bring, gentle follow-up if the patient doesn't confirm.",
+        result: "<b>What changes:</b> both systems run together — every enquiry is handled right away, and every finished appointment feeds your Google listing."
       },
       {
         title: "Interrupted follow-ups pick up the thread.",
@@ -2571,6 +2788,12 @@
         result: "<b>For the firm:</b> first appointments prepared, instead of vague messages to sort in the morning."
       },
       {
+        title: "A first enquiry in the evening is qualified, not advised.",
+        body: "The system replies right away, gathers the type of need and the urgency, then offers a first meeting — never giving automatic legal advice.",
+        body2: "Confirmation with the list of documents to prepare, reminder before the meeting, follow-up if the person goes quiet.",
+        result: "<b>What changes:</b> both systems run together — every enquiry is handled right away, and every finished appointment feeds your Google listing."
+      },
+      {
         title: "Missing documents and deadlines are tracked.",
         body: "A case waiting on documents is chased at the pace agreed together. Your past clients receive a useful reminder when a deadline approaches, according to your rules.",
         body2: "The report tracks enquiries, appointments and follow-ups, without exposing case contents.",
@@ -2589,6 +2812,12 @@
         body: "Instant reply and scoping questions: company size, VAT, number of salaries, current software. Then a discovery meeting in your diary.",
         body2: "Reminder with the documents to prepare, follow-up if the prospect goes quiet, review request after the first closing.",
         result: "<b>The next day:</b> you receive a prospect already scoped, not a bare \"your prices?\"."
+      },
+      {
+        title: "An SMB asks for an accounting quote at 9 PM.",
+        body: "Instant reply and scoping questions: company size, VAT, number of salaries, current software. Then a discovery meeting in your diary.",
+        body2: "Reminder with the documents to prepare, follow-up if the prospect goes quiet, review request after the first closing.",
+        result: "<b>What changes:</b> both systems run together — every enquiry is handled right away, and every finished appointment feeds your Google listing."
       },
       {
         title: "Missing documents chased before deadlines.",
@@ -2611,6 +2840,12 @@
         result: "<b>For your teams:</b> complete, dated enquiries, instead of vague requests between two job sites."
       },
       {
+        title: "An urgent end-of-lease clean is scoped in a minute.",
+        body: "\"3-room clean before the 30th — possible?\" The system asks for the size, the handover date and access, then offers a visit or a cleaning slot according to your rules.",
+        body2: "Confirmation, reminder before the visit, follow-up if the client goes quiet.",
+        result: "<b>What changes:</b> both systems run together — every enquiry is handled right away, and every finished appointment feeds your Google listing."
+      },
+      {
         title: "One-off becomes regular.",
         body: "A quote with no reply is followed up after 3, then 7 days. Your one-time cleaning clients receive an offer for regular upkeep, and the window reminder before spring.",
         body2: "The report separates enquiries, jobs, follow-ups and reviews.",
@@ -2629,6 +2864,12 @@
         body: "Rough volume, floors, lift, distance: the right questions go out immediately, then a slot for an estimation visit is offered.",
         body2: "Confirmation, reminder before the visit, follow-up if the prospect is still comparing.",
         result: "<b>On Monday:</b> estimations already planned and documented, not a pile of incomplete enquiries."
+      },
+      {
+        title: "A Saturday enquiry is qualified right away.",
+        body: "Rough volume, floors, lift, distance: the right questions go out immediately, then a slot for an estimation visit is offered.",
+        body2: "Confirmation, reminder before the visit, follow-up if the prospect is still comparing.",
+        result: "<b>What changes:</b> both systems run together — every enquiry is handled right away, and every finished appointment feeds your Google listing."
       },
       {
         title: "Unanswered quotes are chased before dates fill up.",
@@ -2651,6 +2892,12 @@
         result: "<b>On site:</b> you visit gardens already documented, instead of chasing information."
       },
       {
+        title: "A tree-pruning enquiry gets the right questions.",
+        body: "Instant reply, a request for photos and surface area, then a visit slot that fits your rounds — without promising a price before seeing the job.",
+        body2: "Confirmation, reminder before the visit, follow-up if the client goes quiet, review after the work.",
+        result: "<b>What changes:</b> both systems run together — every enquiry is handled right away, and every finished appointment feeds your Google listing."
+      },
+      {
         title: "Spring and autumn, your clients are reminded in time.",
         body: "Pruning, scarifying, winter prep: invitations go out at the right moment of the season. A landscaping quote with no follow-up is chased politely.",
         body2: "The report tracks enquiries, visits, follow-ups and reviews, season after season.",
@@ -2669,6 +2916,12 @@
         body: "The system replies immediately, gathers the type of system and how urgent it is according to your rules, then offers a call-out slot.",
         body2: "Confirmation, reminder before the visit, follow-up if the client doesn't confirm, review request after the repair.",
         result: "<b>For the on-call rota:</b> emergencies qualified and scheduled, instead of enquiries lost overnight."
+      },
+      {
+        title: "Heating breakdown on a winter evening, sorted without delay.",
+        body: "The system replies immediately, gathers the type of system and how urgent it is according to your rules, then offers a call-out slot.",
+        body2: "Confirmation, reminder before the visit, follow-up if the client doesn't confirm, review request after the repair.",
+        result: "<b>What changes:</b> both systems run together — every enquiry is handled right away, and every finished appointment feeds your Google listing."
       },
       {
         title: "Annual services and quotes follow themselves up.",
@@ -2691,6 +2944,12 @@
         result: "<b>In the morning:</b> a consultation already booked and prepared, instead of an anxious message discovered late."
       },
       {
+        title: "In the evening, a worried owner is guided, not diagnosed.",
+        body: "Instant reply, simple questions to prepare the consultation, then a slot the next day — or direction to the emergency service according to the rules you set.",
+        body2: "Confirmation, reminder to bring the vaccination record, follow-up if the appointment isn't confirmed.",
+        result: "<b>What changes:</b> both systems run together — every enquiry is handled right away, and every finished appointment feeds your Google listing."
+      },
+      {
         title: "Vaccines and check-ups no longer slip through.",
         body: "Vaccination reminders, parasite treatments, senior check-ups: each animal is reminded at its due date, in its owner's name.",
         body2: "The report tracks enquiries, appointments, reminders sent and reviews received.",
@@ -2711,6 +2970,12 @@
         result: "<b>In store:</b> appointments booked out of hours, without interrupting a fitting in progress."
       },
       {
+        title: "An eye test booked from the sofa, at 9 PM.",
+        body: "Instant reply, simple questions — first pair, renewal, lenses — then eye-test or fitting slots in your diary.",
+        body2: "Confirmation, reminder the day before, follow-up if the client hesitates, review request after delivery.",
+        result: "<b>What changes:</b> both systems run together — every enquiry is handled right away, and every finished appointment feeds your Google listing."
+      },
+      {
         title: "Renewals and lenses reminded at the right moment.",
         body: "Two years after purchase, the client receives an invitation for a check-up and renewal. Lens wearers are reminded before their stock runs out.",
         body2: "A lens quote left unanswered is followed up, and the report tracks it all.",
@@ -2729,6 +2994,12 @@
         body: "\"Can I try tomorrow?\" Instant reply, two questions about goal and level, then a trial slot placed in the coach's schedule.",
         body2: "Reminder with what to bring, follow-up if the prospect doesn't confirm, review request after the trial.",
         result: "<b>Conversion:</b> evening motivation becomes an appointment, before it fades."
+      },
+      {
+        title: "A trial session booked at 9 PM, for the next day.",
+        body: "\"Can I try tomorrow?\" Instant reply, two questions about goal and level, then a trial slot placed in the coach's schedule.",
+        body2: "Reminder with what to bring, follow-up if the prospect doesn't confirm, review request after the trial.",
+        result: "<b>What changes:</b> both systems run together — every enquiry is handled right away, and every finished appointment feeds your Google listing."
       },
       {
         title: "Inactive members and expiring memberships are followed up.",
@@ -2788,13 +3059,13 @@
     loss3H: "Die Offerte ohne Nachfassung",
     loss3P: "Offerte gesendet, dann Funkstille. Ohne Nachfassung unterschreibt dieser fast gewonnene Kunde anderswo — obwohl er greifbar nahe war.",
     offEyebrow: "Die Angebote",
-    offH2: "Drei Stufen. Ein <span class=\"serif\">Ziel.</span>",
+    offH2: "Vier Angebote. Ein <span class=\"serif\">Ziel.</span>",
     offHeadP: "Beginnen Sie mit Ihrem Ruf — oder decken Sie die ganze Kundenreise ab. Einmalige Installation, danach ein Monatsabonnement, das automatisch per Karte über Stripe abgebucht wird.",
     o1kicker: "Angebot 1",
     o1h: "Google-Bewertungen",
     o1for: "Für einen einfachen Start: Ihr Ruf auf Google — und sonst nichts.",
     o1per: "/ Monat",
-    o1install: "Einmalige Installation: <b>790 CHF</b>",
+    o1install: "Einmalige Installation: <b>690 CHF</b>",
     o1li1: "<b>Automatische Anfragen für Google-Bewertungen</b> nach jedem Termin",
     o1li2: "<b>Direktlink und QR-Code</b> zum Vorzeigen an Ihre Kunden",
     o1li3: "<b>Antworten auf Bewertungen</b>, in Ihrem Ton",
@@ -2803,12 +3074,12 @@
     o1note: "<b>Ideal, wenn</b> Sie starten und zuerst einen Google-Eintrag wollen, der Vertrauen schafft.",
     o1btn: "Angebot 1 wählen",
     o2badge: "Empfohlen",
-    o2kicker: "Angebot 2",
+    o2kicker: "Angebot 3",
     o2h: "Keine Kunden verlieren",
     o2for: "Alles, was Sie brauchen, um keine schriftliche Anfrage mehr zu verlieren — und Ihre Agenda zu füllen.",
     o2per: "/ Monat",
-    o2install: "Einmalige Installation: <b>1'990 CHF</b>",
-    o2li1: "<b>Alles aus Angebot 1 inklusive</b> — automatische Anfragen für Google-Bewertungen nach jedem Termin, Link und QR-Code, Antworten auf Bewertungen",
+    o2install: "Einmalige Installation: <b>990 CHF</b>",
+    o2li1: "<b>Die Angebote 1 und 2 vereint</b> — automatische Google-Bewertungsanfragen, Antworten auf Bewertungen und der vollständige WhatsApp-Assistent",
     o2li2: "<b>Sofortige automatische Antworten, rund um die Uhr</b>, auf schriftliche Anfragen Ihrer Kunden",
     o2li3: "<b>Intelligenter Chatbot</b>, der häufige Fragen beantwortet und Anfragen qualifiziert",
     o2li4: "<b>WhatsApp zuerst</b> — Ihre Kunden schreiben, das System antwortet sofort; Messenger und Instagram inklusive",
@@ -2819,21 +3090,45 @@
     o2li9: "<b>Support</b> — Bearbeitung innerhalb von 4 Arbeitsstunden",
     o2li10: "<b>Automatische Übersicht</b> Ihrer Termine und Rückrufwünsche (jeden Morgen oder montags — nach Wahl)",
     o2note: "<b>Ideal, wenn</b> Ihre Kunden abends, am Wochenende oder während Ihrer Arbeit schreiben — und jede Anfrage zählt.",
-    o2btn: "Angebot 2 wählen",
-    o3kicker: "Angebot 3",
-    o3h: "Komplettsystem",
+    o2btn: "Angebot 3 wählen",
+    o3kicker: "Angebot 4",
+    o3h: "Komplettsystem Premium",
     o3for: "Für ausgelastete Betriebe, die auch das Geld zurückholen wollen, das bereits auf dem Tisch liegt.",
     o3per: "/ Monat",
-    o3install: "Einmalige Installation: <b>2'990 CHF</b>",
-    o3li1: "<b>Alles aus Angebot 2</b> — Bewertungen, automatische Antworten, WhatsApp-Chatbot, Buchung und Erinnerungen",
+    o3install: "Einmalige Installation: <b>1'990 CHF</b>",
+    o3li1: "<b>Alles aus Angebot 3</b> — Bewertungen, WhatsApp-Assistent, Buchung, Erinnerungen und Zusammenfassung",
     o3li2: "<b>Automatische Nachfassung von Offerten</b> nach 3 und 7 Tagen",
     o3li3: "<b>Reaktivierung früherer Kunden</b>: Rückkehr, saisonale Angebote",
     o3li4: "<b>Detaillierter Monatsbericht</b>: Anfragen, Termine, nachgefasste Offerten, Bewertungen",
     o3li5: "<b>1'500 Nachrichten inklusive</b> pro Monat — darüber hinaus 0,10 CHF pro zusätzlicher Nachricht, monatlich abgerechnet",
-    o3li6: "<b>Support</b> — Bearbeitung innerhalb von 4 Arbeitsstunden",
+    o3li6: "<b>Priority-Support</b> — Ihre Anfragen werden zuerst bearbeitet, innerhalb von 1 Arbeitsstunde",
     o3li7: "<b>Automatische Übersicht</b> Ihrer Termine und Rückrufwünsche (jeden Morgen oder montags — nach Wahl)",
     o3note: "<b>Ideal, wenn</b> Sie viele Offerten senden oder einen Kundenstamm haben, den Sie zurückholen möchten.",
-    o3btn: "Angebot 3 wählen",
+    o3btn: "Angebot 4 wählen",
+    o3badge: "Premium",
+    oWkicker: "Angebot 2",
+    oWh: "Nur WhatsApp",
+    oWfor: "Damit keine Anfrage mehr unbeantwortet bleibt — und sich Ihre Agenda von selbst füllt.",
+    oWper: "/ Monat",
+    oWinstall: "Einmalige Installation: <b>690 CHF</b>",
+    oWli1: "<b>Sofortige automatische Antworten, rund um die Uhr</b>, auf die schriftlichen Anfragen Ihrer Kunden",
+    oWli2: "<b>WhatsApp zuerst</b> — Ihre Kunden schreiben, das System antwortet sofort; Messenger und Instagram inklusive",
+    oWli3: "<b>Intelligenter Chatbot</b>, der häufige Fragen beantwortet und Anfragen qualifiziert",
+    oWli4: "<b>Sie übernehmen jederzeit</b> — sobald Sie selbst antworten, pausiert das System",
+    oWli5: "<b>Online-Buchung</b> mit Ihrer Agenda verbunden",
+    oWli6: "<b>Automatische Terminerinnerungen</b> — weniger vergessene und kurzfristig abgesagte Termine",
+    oWli7: "<b>500 Nachrichten inklusive</b> pro Monat — darüber hinaus 0,10 CHF pro zusätzlicher Nachricht, monatlich abgerechnet",
+    oWli8: "<b>Support</b> — Bearbeitung innerhalb von 4 Arbeitsstunden",
+    oWli9: "<b>Automatische Zusammenfassung</b> Ihrer Termine und Rückrufbitten (jeden Morgen oder montags, nach Wahl)",
+    oWnote: "<b>Ideal, wenn</b> Ihre Kunden Ihnen abends oder während Ihrer Arbeit per WhatsApp schreiben — und die Antwort zu spät kommt.",
+    oWbtn: "Angebot 2 wählen",
+    o3li8: "<b>Express-Einrichtung mit Priorität</b> — Inbetriebnahme innerhalb von 24 Arbeitsstunden",
+    o3li9: "<b>2 Standorte inklusive</b> — zwei Nummern, zwei Standorte, ein Abonnement",
+    o3li10: "<b>Persönliche Quartalsbilanz</b> mit Ihrem festen Ansprechpartner: Ihre Zahlen, dann die Anpassungen",
+    o1roi: "Entspricht einem zurückgewonnenen Termin pro Monat.",
+    oWroi: "Entspricht einem zurückgewonnenen Termin pro Monat.",
+    o2roi: "Entspricht zwei zurückgewonnenen Terminen pro Monat.",
+    o3roi: "Entspricht drei zurückgewonnenen Terminen pro Monat.",
     offersNote: "Preise in CHF. Die Installation wird vor der Einrichtung über einen Stripe-Zahlungslink bezahlt; das Abonnement wird jeden Monat automatisch per Karte über Stripe abgebucht. Über das in Ihrem Angebot enthaltene Nachrichtenkontingent hinaus werden zusätzliche Nachrichten mit 0,10 CHF pro Nachricht einmal pro Monat verrechnet — der Service läuft ohne Unterbruch weiter. Resultate werden nicht garantiert: Das System antwortet, fasst nach und organisiert — Ihre Kunden entscheiden. Schriftlich kündbar mit einer Frist von 30 Tagen auf das Ende eines Monats. <a href=\"#exemples\"><b>Sehen Sie, wie das in Ihrem Beruf aussieht ↓</b></a>",
     siteEyebrow: "Option · Noch keine Website",
     siteH2: "Keine Website? <span class=\"serif\">Wir erstellen Ihnen eine.</span>",
@@ -2859,7 +3154,7 @@
     step4p: "Das System antwortet und fasst rund um die Uhr nach. Sie erhalten einen klaren Monatsbericht und greifen nur ein, wenn ein Fall Sie braucht.",
     stripeH: "Automatisierte Zahlung über Stripe, null Papierkram",
     stripeP: "Jeden Monat wird Ihr Abonnement automatisch per Karte über Stripe abgebucht, zum Betrag Ihres Angebots, mit Quittung per E-Mail — nichts zu suchen, niemanden zu mahnen. Die Installationskosten werden einmalig über einen Stripe-Zahlungslink bezahlt.",
-    stripeAmtB: "190 bis 790 CHF",
+    stripeAmtB: "290 bis 790 CHF",
     stripeAmtS: "pro Monat, je nach Angebot",
     dlEyebrow: "Demo des Service in Aktion · pro Angebot",
     dlH2: "Sehen Sie, was Ihre Kunden erhalten, <span class=\"serif\">Angebot für Angebot.</span>",
@@ -2870,9 +3165,10 @@
     dlTrade3: "Coiffeur / Barbier",
     dlTrade4: "Immobilienagentur",
     dlLabel2: "2 · Das Angebot in Aktion",
-    dlOffer1: "<b>Angebot 1</b><span>Google-Bewertungen · 190 CHF/Monat</span>",
-    dlOffer2: "<b>Angebot 2</b><span>Keine Kunden verlieren · 590 CHF/Monat</span>",
-    dlOffer3: "<b>Angebot 3</b><span>Komplettsystem · 790 CHF/Monat</span>",
+    dlOffer1: "<b>Angebot 1</b><span>Google-Bewertungen · 290 CHF/Monat</span>",
+    dlOffer2: "<b>Angebot 2</b><span>Nur WhatsApp · 290 CHF/Monat</span>",
+    dlOffer3: "<b>Angebot 3</b><span>Keine Kunden verlieren · 490 CHF/Monat</span>",
+    dlOffer4: "<b>Angebot 4</b><span>Komplettsystem Premium · 790 CHF/Monat</span>",
     dlNote: "Illustratives Beispiel: fiktive Nachrichten und Zahlen, keine echten Kunden, kein Resultatversprechen. Bei der Installation wird alles an Ihren Beruf, Ihre Öffnungszeiten und Ihren Google-Bewertungslink angepasst. Das Abonnement wird jeden Monat automatisch per Karte über Stripe abgebucht.",
     faqEyebrow: "Häufige Fragen",
     faqH2: "Einfach, <span class=\"serif\">ohne Überraschungen.</span>",
@@ -2900,7 +3196,7 @@
     faqA11: "Sie erhalten eine automatische Übersicht — jeden Morgen oder montags, wie Sie wünschen — mit den gebuchten Terminen und den Kunden, die Sie zurückrufen sollten.",
     exEyebrow: "Beispiele nach Beruf",
     exH2: "Klicken Sie auf Ihren Beruf, <span class=\"serif\">vergleichen Sie die Angebote.</span>",
-    exHeadP: "16 abgedeckte Berufe, illustrative Situationen, keine echten Kunden: Wählen Sie Ihren, dann vergleichen Sie die drei Angebote.",
+    exHeadP: "16 abgedeckte Berufe, illustrative Situationen, keine echten Kunden: Wählen Sie Ihren, dann vergleichen Sie die vier Angebote.",
     exLabel1: "1 · Ihr Beruf",
     grp1: "Auto &amp; Handwerk",
     grp2: "Gesundheit &amp; Fitness",
@@ -2923,9 +3219,10 @@
     bizAvocat: "Anwalt / Notar",
     bizFiduciaire: "Treuhänder / Buchhalter",
     exLabel2: "2 · Das zu vergleichende Angebot",
-    offTab1: "Angebot 1 · 190 CHF/Monat",
-    offTab2: "Angebot 2 · 590 CHF/Monat",
-    offTab3: "Angebot 3 · 790 CHF/Monat",
+    offTab1: "Angebot 1 · 290 CHF/Monat",
+    offTab2: "Angebot 2 · 290 CHF/Monat",
+    offTab3: "Angebot 3 · 490 CHF/Monat",
+    offTab4: "Angebot 4 · 790 CHF/Monat",
     demoEyebrow: "Kostenlose Demo · 15 Minuten",
     demoH2: "Sehen Sie, was Sie <span class=\"serif\">heute verlieren.</span>",
     demoP: "Füllen Sie das Formular aus: Es bereitet eine versandfertige E-Mail vor. Nichts wird automatisch gesendet — Sie lesen sie durch und senden sie dann aus Ihrem eigenen Postfach.",
@@ -2971,9 +3268,10 @@
   var SELECT_DE = {
     offre: [
       "Noch unsicher — beraten Sie mich",
-      "Angebot 1 — Google-Bewertungen (790 CHF + 190 CHF/Monat)",
-      "Angebot 2 — Keine Kunden verlieren (1'990 CHF + 590 CHF/Monat)",
-      "Angebot 3 — Komplettsystem (2'990 CHF + 790 CHF/Monat)"
+      "Angebot 1 — Google-Bewertungen (690 CHF + 290 CHF/Monat)",
+      "Angebot 2 — Nur WhatsApp (690 CHF + 290 CHF/Monat)",
+      "Angebot 3 — Keine Kunden verlieren (990 CHF + 490 CHF/Monat)",
+      "Angebot 4 — Komplettsystem Premium (1'990 CHF + 790 CHF/Monat)"
     ],
     site: [
       "Ich habe bereits eine Website",
@@ -3055,18 +3353,23 @@
   var DEMO_OFFERS_DE = {
     1: {
       name: "Angebot 1 · Google-Bewertungen",
-      price: "190 CHF",
-      summary: "<b>Angebot 1 — Google-Bewertungen (190 CHF/Monat).</b> Nur der Ruf: Bewertungsanfrage, eine sanfte Erinnerung, Antworten auf Bewertungen und ein einfacher Bericht, Support mit Bearbeitung innerhalb von 4 Arbeitsstunden und 100 Nachrichten pro Monat inklusive (darüber hinaus: 0,10 CHF pro zusätzlicher Nachricht, monatlich abgerechnet). Keine automatischen Antworten auf Anfragen und keine Buchungen — das ist Angebot 2."
+      price: "290 CHF",
+      summary: "<b>Angebot 1 — Google-Bewertungen (290 CHF/Monat).</b> Nur der Ruf: Bewertungsanfrage, eine sanfte Erinnerung, Antworten auf Bewertungen und ein einfacher Bericht, Support mit Bearbeitung innerhalb von 4 Arbeitsstunden und 100 Nachrichten pro Monat inklusive (darüber hinaus: 0,10 CHF pro zusätzlicher Nachricht, monatlich abgerechnet). Keine automatischen Antworten auf Anfragen und keine Buchungen — das ist Angebot 2."
     },
     2: {
-      name: "Angebot 2 · Keine Kunden verlieren",
-      price: "590 CHF",
-      summary: "<b>Angebot 2 — Keine Kunden verlieren (590 CHF/Monat).</b> Alles aus Angebot 1, plus sofortige automatische Antworten rund um die Uhr per WhatsApp (Messenger und Instagram inklusive), Online-Buchung mit Ihrer Agenda verbunden, Terminerinnerungen, Support mit Bearbeitung innerhalb von 4 Arbeitsstunden und 500 Nachrichten pro Monat inklusive (darüber hinaus: 0,10 CHF pro zusätzlicher Nachricht, monatlich abgerechnet)."
+      name: "Angebot 2 · Nur WhatsApp",
+      price: "290 CHF",
+      summary: "<b>Angebot 2 — Nur WhatsApp (290 CHF/Monat).</b> Nur der Assistent: sofortige automatische Antworten rund um die Uhr per WhatsApp (Messenger und Instagram inklusive), Online-Buchung mit Ihrer Agenda verbunden, Terminerinnerungen, automatische Zusammenfassung, Support mit Bearbeitung innerhalb von 4 Arbeitsstunden und 500 Nachrichten pro Monat inklusive (darüber hinaus: 0,10 CHF pro zusätzlicher Nachricht, monatlich abgerechnet). Ohne Google-Bewertungen — beides zusammen ist Angebot 3."
     },
     3: {
-      name: "Angebot 3 · Komplettsystem",
+      name: "Angebot 3 · Keine Kunden verlieren",
+      price: "490 CHF",
+      summary: "<b>Angebot 3 — Keine Kunden verlieren (490 CHF/Monat).</b> Die Angebote 1 und 2 vereint: vollständige Google-Bewertungen und der vollständige WhatsApp-Assistent — automatische Antworten, Online-Buchung, Erinnerungen, automatische Zusammenfassung — Support mit Bearbeitung innerhalb von 4 Arbeitsstunden und 500 Nachrichten pro Monat inklusive (darüber hinaus: 0,10 CHF pro zusätzlicher Nachricht, monatlich abgerechnet)."
+    },
+    4: {
+      name: "Angebot 4 · Komplettsystem Premium",
       price: "790 CHF",
-      summary: "<b>Angebot 3 — Komplettsystem (790 CHF/Monat).</b> Alles aus Angebot 2, plus Nachfassung von Offerten, Reaktivierung früherer Kunden, detaillierter Bericht, Support mit Bearbeitung innerhalb von 4 Arbeitsstunden und 1'500 Nachrichten pro Monat inklusive (darüber hinaus: 0,10 CHF pro zusätzlicher Nachricht, monatlich abgerechnet)."
+      summary: "<b>Angebot 4 — Komplettsystem Premium (790 CHF/Monat).</b> Alles aus Angebot 3, plus Nachfassung von Offerten, Reaktivierung früherer Kunden, 2 Standorte inklusive, Express-Einrichtung innerhalb von 24 Arbeitsstunden, Priority-Support mit Bearbeitung innerhalb von 1 Arbeitsstunde, persönliche Quartalsbilanz und 1'500 Nachrichten pro Monat inklusive (darüber hinaus: 0,10 CHF pro zusätzlicher Nachricht, monatlich abgerechnet)."
     }
   };
   function stripeStepDE(offer){
@@ -3208,13 +3511,14 @@
     return [demande, reponse, canaux, rdv, rappel, avis, rapport, stripeStepDE(2)];
   }
   var OFFER_WHEN_DE = [
-    "Angebot 1 · Google-Bewertungen — 190 CHF/Monat",
-    "Angebot 2 · Keine Kunden verlieren — 590 CHF/Monat",
-    "Angebot 3 · Komplettsystem — 790 CHF/Monat"
+    "Angebot 1 · Google-Bewertungen — 290 CHF/Monat",
+    "Angebot 2 · Nur WhatsApp — 290 CHF/Monat",
+    "Angebot 3 · Keine Kunden verlieren — 490 CHF/Monat",
+    "Angebot 4 · Komplettsystem Premium — 790 CHF/Monat"
   ];
 
   /* ---------- Examples by trade, German ---------- */
-  var EXAMPLES_DE = {
+    var EXAMPLES_DE = {
     garage: { label: "Garage", offers: [
       {
         title: "Nach dem Service fragt sich die Bewertung von selbst.",
@@ -3227,6 +3531,12 @@
         body: "«Bremsen zu wechseln — diese Woche ein Termin?» trifft per WhatsApp ein. Sofortige Antwort, zwei Termine zur Auswahl — Dienstag 9:00 Uhr oder Mittwoch 14:00 Uhr — und der Termin landet in Ihrem Kalender.",
         body2: "Automatische Erinnerung am Vortag, Nachfassung, falls der Kunde nicht antwortet, dann Bewertungsanfrage nach der Reparatur.",
         result: "<b>Was sich ändert:</b> Der Kunde ist gebucht, bevor Sie überhaupt öffnen — statt bei der nächsten Garage anzufragen."
+      },
+      {
+        title: "Sonntag, 21:00 Uhr: Eine Bremsanfrage wird behandelt.",
+        body: "«Bremsen zu wechseln — diese Woche ein Termin?» trifft per WhatsApp ein. Sofortige Antwort, zwei Termine zur Auswahl — Dienstag 9:00 Uhr oder Mittwoch 14:00 Uhr — und der Termin landet in Ihrem Kalender.",
+        body2: "Automatische Erinnerung am Vortag, Nachfassung, falls der Kunde nicht antwortet, dann Bewertungsanfrage nach der Reparatur.",
+        result: "<b>Was sich ändert:</b> Beide Systeme laufen zusammen — jede Anfrage wird sofort bearbeitet, und jeder abgeschlossene Termin stärkt Ihren Google-Eintrag."
       },
       {
         title: "Kupplungs-Offerten und vergessene Services werden nachgefasst.",
@@ -3249,6 +3559,12 @@
         result: "<b>Was sich ändert:</b> Der Empfang findet am Morgen einen bereits gebuchten Termin vor — kein Postfach zum Sortieren."
       },
       {
+        title: "Abends gemeldete Zahnschmerzen finden einen Termin.",
+        body: "Um 20:30 Uhr schreibt eine Patientin über die Website. Sofortige Antwort, einige einfache Fragen zur Vorbereitung des Besuchs, dann die Notfalltermine des nächsten Tages nach Ihren Regeln — ohne jede medizinische Beratung.",
+        body2: "Bestätigung, Erinnerung am Vortag gegen vergessene Termine und eine sanfte Nachfassung, falls sie nicht bestätigt.",
+        result: "<b>Was sich ändert:</b> Beide Systeme laufen zusammen — jede Anfrage wird sofort bearbeitet, und jeder abgeschlossene Termin stärkt Ihren Google-Eintrag."
+      },
+      {
         title: "Jahreskontrollen gehen nicht mehr vergessen.",
         body: "Patienten, die seit 12 Monaten nicht da waren, erhalten eine Einladung zu ihrer Kontrolle. Ein unbeantworteter Behandlungsplan wird höflich nachgefasst, mit der Möglichkeit, Fragen zu stellen.",
         body2: "Detaillierter Bericht jeden Monat: Anfragen, Termine, Nachfassungen und Bewertungen.",
@@ -3267,6 +3583,12 @@
         body: "«Wasser unter dem Spülbecken — können Sie vorbeikommen?» Das System antwortet sofort, fragt nach Adresse und Dringlichkeit und schlägt dann einen Besuch nach Ihrer Verfügbarkeit vor.",
         body2: "Bestätigung und Erinnerung vor dem Einsatz, Nachfassung bei Schweigen, Bewertungsanfrage nach getaner Arbeit.",
         result: "<b>Was sich ändert:</b> Sie sind auf einer Baustelle, und die Anfrage wird übernommen, statt an einen anderen zu gehen."
+      },
+      {
+        title: "Ein Leck am Samstag — Antwort vor dem Mitbewerber.",
+        body: "«Wasser unter dem Spülbecken — können Sie vorbeikommen?» Das System antwortet sofort, fragt nach Adresse und Dringlichkeit und schlägt dann einen Besuch nach Ihrer Verfügbarkeit vor.",
+        body2: "Bestätigung und Erinnerung vor dem Einsatz, Nachfassung bei Schweigen, Bewertungsanfrage nach getaner Arbeit.",
+        result: "<b>Was sich ändert:</b> Beide Systeme laufen zusammen — jede Anfrage wird sofort bearbeitet, und jeder abgeschlossene Termin stärkt Ihren Google-Eintrag."
       },
       {
         title: "Renovations-Offerten nachgefasst, Wartungen erinnert.",
@@ -3289,6 +3611,12 @@
         result: "<b>Was sich ändert:</b> Der Interessent besichtigt bei Ihnen, statt zum nächsten Inserat zu wechseln."
       },
       {
+        title: "Eine Besichtigungsanfrage um 22:00 Uhr erhält Termine.",
+        body: "Ein Interessent schreibt abends zu einem Inserat. Sofortige Antwort, einige einfache Fragen, dann Besichtigungstermine direkt in der Agenda des Maklers.",
+        body2: "Erinnerung vor der Besichtigung, Nachfassung bei Schweigen, Bewertungsanfrage nach der Transaktion.",
+        result: "<b>Was sich ändert:</b> Beide Systeme laufen zusammen — jede Anfrage wird sofort bearbeitet, und jeder abgeschlossene Termin stärkt Ihren Google-Eintrag."
+      },
+      {
         title: "Zögernde Verkäufer und frühere Kontakte werden betreut.",
         body: "Eine Schätzung ohne Rückmeldung wird im richtigen Rhythmus nachgefasst. Ihre früheren Kunden erhalten einen Bericht zu ihrem Quartier oder eine Neuigkeit, die sie interessieren könnte.",
         body2: "Detaillierter Bericht: Anfragen, Besichtigungen, Nachfassungen und Bewertungen, Monat für Monat.",
@@ -3307,6 +3635,12 @@
         body: "«Machen Sie Balayage auf langem Haar?» Sofortige Antwort, zwei Fragen zu Länge und Farbgeschichte, dann Termine, die lang genug für die Leistung sind — keine 30-Minuten-Lücke.",
         body2: "Bestätigung, Erinnerung am Vortag mit nützlichen Hinweisen, Nachfassung bei Zögern, Bewertungsanfrage nach dem Termin.",
         result: "<b>Für die Agenda:</b> Die richtige Leistung, im richtigen Zeitfenster, gebucht, ohne Ihre Arbeit im Salon zu unterbrechen."
+      },
+      {
+        title: "Dienstag, 20:00 Uhr: Eine Balayage-Anfrage wird richtig gerahmt.",
+        body: "«Machen Sie Balayage auf langem Haar?» Sofortige Antwort, zwei Fragen zu Länge und Farbgeschichte, dann Termine, die lang genug für die Leistung sind — keine 30-Minuten-Lücke.",
+        body2: "Bestätigung, Erinnerung am Vortag mit nützlichen Hinweisen, Nachfassung bei Zögern, Bewertungsanfrage nach dem Termin.",
+        result: "<b>Was sich ändert:</b> Beide Systeme laufen zusammen — jede Anfrage wird sofort bearbeitet, und jeder abgeschlossene Termin stärkt Ihren Google-Eintrag."
       },
       {
         title: "Ansätze nach 10 Wochen gehen nicht mehr vergessen.",
@@ -3329,6 +3663,12 @@
         result: "<b>Im Saal:</b> Weniger Tische, die für Phantomgäste blockiert sind, weniger Anfragen mitten im Service zu behandeln."
       },
       {
+        title: "Freitag, 17:00 Uhr: Ein Tisch für sechs am Samstag wird behandelt.",
+        body: "«Ein Tisch für sechs am Samstagabend?» Das System antwortet sofort, prüft Ihre Reservationsregeln, schlägt die noch offenen Zeiten vor und notiert gemeldete Allergien.",
+        body2: "Sofortige Bestätigung, Erinnerung am selben Tag gegen No-Shows, Nachfassung, falls der Gast nicht bestätigt.",
+        result: "<b>Was sich ändert:</b> Beide Systeme laufen zusammen — jede Anfrage wird sofort bearbeitet, und jeder abgeschlossene Termin stärkt Ihren Google-Eintrag."
+      },
+      {
         title: "Saisonale Menüs und Bankette bringen Stammgäste zurück.",
         body: "Ihre früheren Gäste erhalten die neue Karte oder das Festmenü vor allen anderen. Eine unbeantwortete Bankettanfrage wird höflich nachgefasst, mit den noch freien Daten.",
         body2: "Der Monatsbericht trennt Reservationen, Nachfassungen und Bewertungen, damit Sie wissen, was den Saal wirklich füllt.",
@@ -3347,6 +3687,12 @@
         body: "Sofortige Antwort, einfache Fragen zur Vorbereitung der Sitzung — Verordnung oder nicht, Erstkonsultation oder Folgebehandlung — ohne jede Ferndiagnose.",
         body2: "Termin in der Agenda, Erinnerung mit den mitzubringenden Dokumenten, sanfte Nachfassung, falls der Patient nicht bestätigt.",
         result: "<b>Am Morgen:</b> Sie öffnen die Agenda, und die erste Sitzung ist bereits organisiert."
+      },
+      {
+        title: "Abends findet eine Anfrage wegen Rückenschmerzen ihren Termin.",
+        body: "Sofortige Antwort, einfache Fragen zur Vorbereitung der Sitzung — Verordnung oder nicht, Erstkonsultation oder Folgebehandlung — ohne jede Ferndiagnose.",
+        body2: "Termin in der Agenda, Erinnerung mit den mitzubringenden Dokumenten, sanfte Nachfassung, falls der Patient nicht bestätigt.",
+        result: "<b>Was sich ändert:</b> Beide Systeme laufen zusammen — jede Anfrage wird sofort bearbeitet, und jeder abgeschlossene Termin stärkt Ihren Google-Eintrag."
       },
       {
         title: "Unterbrochene Behandlungen nehmen den Faden wieder auf.",
@@ -3369,6 +3715,12 @@
         result: "<b>Für die Kanzlei:</b> Vorbereitete Ersttermine statt vager Nachrichten, die am Morgen zu sortieren sind."
       },
       {
+        title: "Eine erste Anfrage am Abend wird qualifiziert, nicht beraten.",
+        body: "Das System antwortet sofort, erfasst die Art des Anliegens und die Dringlichkeit und schlägt dann ein erstes Gespräch vor — ohne je automatisch Rechtsauskünfte zu geben.",
+        body2: "Bestätigung mit der Liste der vorzubereitenden Dokumente, Erinnerung vor dem Gespräch, Nachfassung bei Schweigen.",
+        result: "<b>Was sich ändert:</b> Beide Systeme laufen zusammen — jede Anfrage wird sofort bearbeitet, und jeder abgeschlossene Termin stärkt Ihren Google-Eintrag."
+      },
+      {
         title: "Fehlende Unterlagen und Fristen werden verfolgt.",
         body: "Ein Dossier, das auf Dokumente wartet, wird im gemeinsam definierten Rhythmus nachgefasst. Ihre früheren Mandanten erhalten eine nützliche Erinnerung, wenn eine Frist naht — nach Ihren Regeln.",
         body2: "Der Bericht verfolgt Anfragen, Termine und Nachfassungen, ohne den Inhalt der Dossiers offenzulegen.",
@@ -3387,6 +3739,12 @@
         body: "Sofortige Antwort und Rahmungsfragen: Firmengrösse, MwSt, Anzahl Löhne, aktuelle Software. Dann ein Kennenlerntermin in Ihrer Agenda.",
         body2: "Erinnerung mit den vorzubereitenden Unterlagen, Nachfassung bei Schweigen, Bewertungsanfrage nach dem ersten Abschluss.",
         result: "<b>Am nächsten Tag:</b> Sie erhalten einen bereits gerahmten Interessenten — kein blosses «Ihre Tarife?»."
+      },
+      {
+        title: "Ein KMU fragt um 21:00 Uhr eine Buchhaltungs-Offerte an.",
+        body: "Sofortige Antwort und Rahmungsfragen: Firmengrösse, MwSt, Anzahl Löhne, aktuelle Software. Dann ein Kennenlerntermin in Ihrer Agenda.",
+        body2: "Erinnerung mit den vorzubereitenden Unterlagen, Nachfassung bei Schweigen, Bewertungsanfrage nach dem ersten Abschluss.",
+        result: "<b>Was sich ändert:</b> Beide Systeme laufen zusammen — jede Anfrage wird sofort bearbeitet, und jeder abgeschlossene Termin stärkt Ihren Google-Eintrag."
       },
       {
         title: "Fehlende Dokumente werden vor den Fristen nachgefasst.",
@@ -3409,6 +3767,12 @@
         result: "<b>Für Ihre Teams:</b> Vollständige, datierte Anfragen statt vager Anfragen zwischen zwei Baustellen."
       },
       {
+        title: "Eine dringende Endreinigung wird in einer Minute gerahmt.",
+        body: "«Reinigung 3 Zimmer vor dem 30., möglich?» Das System fragt nach Fläche, Übergabedatum und Zugang und schlägt dann einen Besichtigungs- oder Einsatztermin nach Ihren Regeln vor.",
+        body2: "Bestätigung, Erinnerung vor dem Einsatz, Nachfassung bei Schweigen.",
+        result: "<b>Was sich ändert:</b> Beide Systeme laufen zusammen — jede Anfrage wird sofort bearbeitet, und jeder abgeschlossene Termin stärkt Ihren Google-Eintrag."
+      },
+      {
         title: "Aus einmalig wird regelmässig.",
         body: "Eine Offerte ohne Antwort wird nach 3, dann nach 7 Tagen nachgefasst. Ihre Einmal-Kunden erhalten einen Vorschlag für regelmässige Reinigung und die Fenster-Erinnerung vor dem Frühling.",
         body2: "Der Bericht trennt Anfragen, Einsätze, Nachfassungen und Bewertungen.",
@@ -3427,6 +3791,12 @@
         body: "Ungefähres Volumen, Stockwerke, Lift, Distanz: Die richtigen Fragen gehen sofort raus, dann wird ein Termin für eine Schätzungsbesichtigung vorgeschlagen.",
         body2: "Bestätigung, Erinnerung vor der Besichtigung, Nachfassung, falls der Interessent noch vergleicht.",
         result: "<b>Am Montag:</b> Bereits geplante und dokumentierte Schätzungen — kein Stapel unvollständiger Anfragen."
+      },
+      {
+        title: "Eine Anfrage am Samstag wird sofort qualifiziert.",
+        body: "Ungefähres Volumen, Stockwerke, Lift, Distanz: Die richtigen Fragen gehen sofort raus, dann wird ein Termin für eine Schätzungsbesichtigung vorgeschlagen.",
+        body2: "Bestätigung, Erinnerung vor der Besichtigung, Nachfassung, falls der Interessent noch vergleicht.",
+        result: "<b>Was sich ändert:</b> Beide Systeme laufen zusammen — jede Anfrage wird sofort bearbeitet, und jeder abgeschlossene Termin stärkt Ihren Google-Eintrag."
       },
       {
         title: "Unbeantwortete Offerten werden nachgefasst, bevor die Daten voll sind.",
@@ -3449,6 +3819,12 @@
         result: "<b>Vor Ort:</b> Sie besichtigen bereits dokumentierte Gärten, statt Informationen hinterherzulaufen."
       },
       {
+        title: "Eine Anfrage zum Baumschnitt erhält die richtigen Fragen.",
+        body: "Sofortige Antwort, Bitte um Fotos und Fläche, dann ein Besichtigungstermin nach Ihren Touren — ohne einen Preis zu versprechen, bevor Sie gesehen haben.",
+        body2: "Bestätigung, Erinnerung vor der Besichtigung, Nachfassung bei Schweigen, Bewertung nach der Arbeit.",
+        result: "<b>Was sich ändert:</b> Beide Systeme laufen zusammen — jede Anfrage wird sofort bearbeitet, und jeder abgeschlossene Termin stärkt Ihren Google-Eintrag."
+      },
+      {
         title: "Frühling und Herbst: Ihre Kunden werden rechtzeitig erinnert.",
         body: "Schnitt, Vertikutieren, Einwinterung: Die Einladungen gehen im richtigen Moment der Saison raus. Eine Gestaltungs-Offerte ohne Rückmeldung wird höflich nachgefasst.",
         body2: "Der Bericht verfolgt Anfragen, Besichtigungen, Nachfassungen und Bewertungen, Saison für Saison.",
@@ -3467,6 +3843,12 @@
         body: "Das System antwortet sofort, erfasst die Art der Anlage und den Grad der Dringlichkeit nach Ihren Regeln und schlägt dann einen Einsatztermin vor.",
         body2: "Bestätigung, Erinnerung vor dem Einsatz, Nachfassung, falls der Kunde nicht bestätigt, Bewertungsanfrage nach der Reparatur.",
         result: "<b>Für den Pikettdienst:</b> Qualifizierte und geplante Notfälle statt Anfragen, die über Nacht verloren gehen."
+      },
+      {
+        title: "Heizungspanne an einem Winterabend — ohne Warten sortiert.",
+        body: "Das System antwortet sofort, erfasst die Art der Anlage und den Grad der Dringlichkeit nach Ihren Regeln und schlägt dann einen Einsatztermin vor.",
+        body2: "Bestätigung, Erinnerung vor dem Einsatz, Nachfassung, falls der Kunde nicht bestätigt, Bewertungsanfrage nach der Reparatur.",
+        result: "<b>Was sich ändert:</b> Beide Systeme laufen zusammen — jede Anfrage wird sofort bearbeitet, und jeder abgeschlossene Termin stärkt Ihren Google-Eintrag."
       },
       {
         title: "Jährliche Wartungen und Offerten fassen sich von selbst nach.",
@@ -3489,6 +3871,12 @@
         result: "<b>Am Morgen:</b> Eine bereits gebuchte und vorbereitete Konsultation statt einer ängstlichen Nachricht, die spät entdeckt wird."
       },
       {
+        title: "Abends wird ein besorgter Besitzer orientiert, nicht diagnostiziert.",
+        body: "Sofortige Antwort, einfache Fragen zur Vorbereitung der Konsultation, dann ein Termin am nächsten Tag — oder die Weiterleitung an den Notfalldienst nach den Regeln, die Sie festgelegt haben.",
+        body2: "Bestätigung, Erinnerung mit dem mitzubringenden Impfausweis, Nachfassung, falls der Termin nicht bestätigt wird.",
+        result: "<b>Was sich ändert:</b> Beide Systeme laufen zusammen — jede Anfrage wird sofort bearbeitet, und jeder abgeschlossene Termin stärkt Ihren Google-Eintrag."
+      },
+      {
         title: "Impfungen und Kontrollen gehen nicht mehr unter.",
         body: "Impferinnerungen, Parasitenschutz, Senioren-Check: Jedes Tier wird zu seiner Fälligkeit erinnert, im Namen seines Besitzers.",
         body2: "Der Bericht verfolgt Anfragen, Termine, gesendete Erinnerungen und erhaltene Bewertungen.",
@@ -3509,6 +3897,12 @@
         result: "<b>Im Geschäft:</b> Termine ausserhalb der Öffnungszeiten gebucht, ohne eine laufende Anprobe zu unterbrechen."
       },
       {
+        title: "Ein Sehtest, vom Sofa aus um 21:00 Uhr reserviert.",
+        body: "Sofortige Antwort, einfache Fragen — erste Brille, Erneuerung, Linsen — dann die Test- oder Anprobetermine in Ihrer Agenda.",
+        body2: "Bestätigung, Erinnerung am Vortag, Nachfassung bei Zögern, Bewertungsanfrage nach der Lieferung.",
+        result: "<b>Was sich ändert:</b> Beide Systeme laufen zusammen — jede Anfrage wird sofort bearbeitet, und jeder abgeschlossene Termin stärkt Ihren Google-Eintrag."
+      },
+      {
         title: "Erneuerungen und Linsen werden im richtigen Moment erinnert.",
         body: "Zwei Jahre nach dem Kauf erhält der Kunde eine Einladung zur Kontrolle und Erneuerung. Linsenträger werden erinnert, bevor ihr Vorrat ausgeht.",
         body2: "Eine unbeantwortete Gläser-Offerte wird nachgefasst, und der Bericht verfolgt alles.",
@@ -3527,6 +3921,12 @@
         body: "«Kann ich morgen probieren?» Sofortige Antwort, zwei Fragen zu Ziel und Niveau, dann ein Probetermin im Plan des Coaches.",
         body2: "Erinnerung, was mitzubringen ist, Nachfassung, falls der Interessent nicht bestätigt, Bewertungsanfrage nach dem Probetraining.",
         result: "<b>Umwandlung:</b> Die Motivation des Abends wird zu einem Termin, bevor sie wieder abfällt."
+      },
+      {
+        title: "Ein Probetraining um 21:00 Uhr reserviert — für den nächsten Tag.",
+        body: "«Kann ich morgen probieren?» Sofortige Antwort, zwei Fragen zu Ziel und Niveau, dann ein Probetermin im Plan des Coaches.",
+        body2: "Erinnerung, was mitzubringen ist, Nachfassung, falls der Interessent nicht bestätigt, Bewertungsanfrage nach dem Probetraining.",
+        result: "<b>Was sich ändert:</b> Beide Systeme laufen zusammen — jede Anfrage wird sofort bearbeitet, und jeder abgeschlossene Termin stärkt Ihren Google-Eintrag."
       },
       {
         title: "Inaktive Mitglieder und auslaufende Abos werden nachgefasst.",
@@ -3586,13 +3986,13 @@
     loss3H: "Il preventivo senza seguito",
     loss3P: "Preventivo inviato, poi silenzio. Senza un sollecito, quel cliente quasi convinto firma altrove — anche se era a portata di mano.",
     offEyebrow: "Le offerte",
-    offH2: "Tre livelli. Un solo <span class=\"serif\">obiettivo.</span>",
+    offH2: "Quattro offerte. Un solo <span class=\"serif\">obiettivo.</span>",
     offHeadP: "Partite dalla reputazione, oppure coprite l'intero percorso del cliente. Installazione unica, poi abbonamento mensile addebitato automaticamente su carta tramite Stripe.",
     o1kicker: "Offerta 1",
     o1h: "Recensioni Google",
     o1for: "Per partire in modo semplice: la vostra reputazione su Google, e nient'altro.",
     o1per: "/ mese",
-    o1install: "Installazione unica: <b>790 CHF</b>",
+    o1install: "Installazione unica: <b>690 CHF</b>",
     o1li1: "<b>Richieste automatiche di recensioni Google</b> dopo ogni appuntamento",
     o1li2: "<b>Link diretto e codice QR</b> da mostrare ai vostri clienti",
     o1li3: "<b>Risposte alle recensioni</b>, nel vostro tono",
@@ -3601,12 +4001,12 @@
     o1note: "<b>Ideale se</b> partite ora e volete prima una scheda Google che ispira fiducia.",
     o1btn: "Scegliere l'offerta 1",
     o2badge: "Consigliata",
-    o2kicker: "Offerta 2",
+    o2kicker: "Offerta 3",
     o2h: "Clienti senza perdite",
     o2for: "Tutto ciò che serve per non perdere più nessuna richiesta scritta — e riempire la vostra agenda.",
     o2per: "/ mese",
-    o2install: "Installazione unica: <b>1'990 CHF</b>",
-    o2li1: "<b>Tutta l'offerta 1 inclusa</b> — richieste automatiche di recensioni Google dopo ogni appuntamento, link e codice QR, risposte alle recensioni",
+    o2install: "Installazione unica: <b>990 CHF</b>",
+    o2li1: "<b>Le offerte 1 e 2 riunite</b> — richieste di recensione Google automatiche, risposte alle recensioni e l'assistente WhatsApp completo",
     o2li2: "<b>Risposte automatiche immediate, 24 ore su 24 e 7 giorni su 7</b>, alle richieste scritte dei vostri clienti",
     o2li3: "<b>Chatbot intelligente</b> che risponde alle domande frequenti e qualifica le richieste",
     o2li4: "<b>WhatsApp prima di tutto</b> — i vostri clienti scrivono, il sistema risponde subito; Messenger e Instagram inclusi",
@@ -3617,21 +4017,45 @@
     o2li9: "<b>Assistenza</b> — presa in carico entro 4 ore lavorative",
     o2li10: "<b>Riepilogo automatico</b> di appuntamenti e richieste di richiamata (ogni mattina o il lunedì, a scelta)",
     o2note: "<b>Ideale se</b> i vostri clienti vi scrivono la sera, nel fine settimana o mentre lavorate — e ogni richiesta conta.",
-    o2btn: "Scegliere l'offerta 2",
-    o3kicker: "Offerta 3",
-    o3h: "Sistema completo",
+    o2btn: "Scegliere l'offerta 3",
+    o3kicker: "Offerta 4",
+    o3h: "Sistema completo Premium",
     o3for: "Per le aziende con molto lavoro che vogliono anche recuperare il denaro già sul tavolo.",
     o3per: "/ mese",
-    o3install: "Installazione unica: <b>2'990 CHF</b>",
-    o3li1: "<b>Tutta l'offerta 2</b> — recensioni, risposte automatiche, chatbot WhatsApp, prenotazione e promemoria",
+    o3install: "Installazione unica: <b>1'990 CHF</b>",
+    o3li1: "<b>Tutta l'offerta 3</b> — recensioni, assistente WhatsApp, prenotazione, promemoria e riepilogo",
     o3li2: "<b>Solleciti automatici dei preventivi</b> dopo 3 e 7 giorni",
     o3li3: "<b>Riattivazione dei vecchi clienti</b>: ritorni, offerte stagionali",
     o3li4: "<b>Rapporto mensile dettagliato</b>: richieste, appuntamenti, preventivi sollecitati, recensioni",
     o3li5: "<b>1'500 messaggi inclusi</b> al mese — oltre, 0,10 CHF per messaggio aggiuntivo, fatturati mensilmente",
-    o3li6: "<b>Assistenza</b> — presa in carico entro 4 ore lavorative",
+    o3li6: "<b>Assistenza prioritaria</b> — le vostre richieste passano prima, presa in carico entro 1 ora lavorativa",
     o3li7: "<b>Riepilogo automatico</b> di appuntamenti e richieste di richiamata (ogni mattina o il lunedì, a scelta)",
     o3note: "<b>Ideale se</b> inviate molti preventivi o avete una clientela da far tornare.",
-    o3btn: "Scegliere l'offerta 3",
+    o3btn: "Scegliere l'offerta 4",
+    o3badge: "Premium",
+    oWkicker: "Offerta 2",
+    oWh: "Solo WhatsApp",
+    oWfor: "Per non lasciare mai più una richiesta senza risposta — e riempire la vostra agenda da sola.",
+    oWper: "/ mese",
+    oWinstall: "Installazione unica: <b>690 CHF</b>",
+    oWli1: "<b>Risposte automatiche immediate, 24 ore su 24 e 7 giorni su 7</b>, alle richieste scritte dei vostri clienti",
+    oWli2: "<b>WhatsApp prima di tutto</b> — i vostri clienti scrivono, il sistema risponde subito; Messenger e Instagram inclusi",
+    oWli3: "<b>Chatbot intelligente</b> che risponde alle domande frequenti e qualifica le richieste",
+    oWli4: "<b>Riprendete la mano in qualsiasi momento</b> — appena rispondete voi stessi, il sistema si mette in pausa",
+    oWli5: "<b>Prenotazione online</b> collegata alla vostra agenda",
+    oWli6: "<b>Promemoria automatici degli appuntamenti</b> — meno dimenticanze e annullamenti all'ultimo minuto",
+    oWli7: "<b>500 messaggi inclusi</b> al mese — oltre, 0,10 CHF per messaggio aggiuntivo, fatturati mensilmente",
+    oWli8: "<b>Assistenza</b> — presa in carico entro 4 ore lavorative",
+    oWli9: "<b>Riepilogo automatico</b> dei vostri appuntamenti e richieste di richiamata (ogni mattina o il lunedì, a scelta)",
+    oWnote: "<b>Ideale se</b> i vostri clienti vi scrivono su WhatsApp la sera o mentre lavorate — e la risposta arriva troppo tardi.",
+    oWbtn: "Scegliere l'offerta 2",
+    o3li8: "<b>Attivazione express prioritaria</b> — operativa entro 24 ore lavorative",
+    o3li9: "<b>2 sedi incluse</b> — due numeri, due sedi, un solo abbonamento",
+    o3li10: "<b>Bilancio trimestrale personalizzato</b> con il vostro referente dedicato: i vostri numeri, poi gli aggiustamenti",
+    o1roi: "L'equivalente di un appuntamento recuperato al mese.",
+    oWroi: "L'equivalente di un appuntamento recuperato al mese.",
+    o2roi: "L'equivalente di due appuntamenti recuperati al mese.",
+    o3roi: "L'equivalente di tre appuntamenti recuperati al mese.",
     offersNote: "Prezzi in CHF. L'installazione si paga prima dell'attivazione tramite un link di pagamento Stripe; l'abbonamento viene addebitato automaticamente ogni mese su carta tramite Stripe. Oltre la quota di messaggi inclusa nella vostra offerta, i messaggi aggiuntivi vengono fatturati a 0,10 CHF per messaggio, una volta al mese — il servizio continua senza interruzioni. Nessun risultato è garantito: il sistema risponde, sollecita e organizza — i vostri clienti decidono. Disdetta per iscritto con un preavviso di 30 giorni per la fine di un mese. <a href=\"#exemples\"><b>Guardate cosa significa nella vostra attività ↓</b></a>",
     siteEyebrow: "Opzione · Ancora senza sito",
     siteH2: "Niente sito? <span class=\"serif\">Ve ne creiamo uno.</span>",
@@ -3657,7 +4081,7 @@
     step4p: "Il sistema risponde e sollecita 24 ore su 24. Ricevete un rapporto mensile chiaro e intervenite solo quando un caso lo richiede.",
     stripeH: "Pagamento automatizzato con Stripe, zero burocrazia",
     stripeP: "Ogni mese, il vostro abbonamento viene addebitato automaticamente su carta tramite Stripe, per l'importo della vostra offerta, con ricevuta via e-mail — niente da cercare, nessuno da sollecitare. I costi di installazione si pagano una sola volta, tramite un link di pagamento Stripe.",
-    stripeAmtB: "Da 190 a 790 CHF",
+    stripeAmtB: "Da 290 a 790 CHF",
     stripeAmtS: "al mese, a seconda dell'offerta",
     dlEyebrow: "Demo del servizio in azione · per offerta",
     dlH2: "Guardate cosa ricevono i vostri clienti, <span class=\"serif\">offerta per offerta.</span>",
@@ -3668,9 +4092,10 @@
     dlTrade3: "Parrucchiere / barbiere",
     dlTrade4: "Agenzia immobiliare",
     dlLabel2: "2 · L'offerta da vedere in azione",
-    dlOffer1: "<b>Offerta 1</b><span>Recensioni Google · 190 CHF/mese</span>",
-    dlOffer2: "<b>Offerta 2</b><span>Clienti senza perdite · 590 CHF/mese</span>",
-    dlOffer3: "<b>Offerta 3</b><span>Sistema completo · 790 CHF/mese</span>",
+    dlOffer1: "<b>Offerta 1</b><span>Recensioni Google · 290 CHF/mese</span>",
+    dlOffer2: "<b>Offerta 2</b><span>Solo WhatsApp · 290 CHF/mese</span>",
+    dlOffer3: "<b>Offerta 3</b><span>Clienti senza perdite · 490 CHF/mese</span>",
+    dlOffer4: "<b>Offerta 4</b><span>Sistema completo Premium · 790 CHF/mese</span>",
     dlNote: "Esempio illustrativo: messaggi e cifre fittizi, nessun cliente reale, nessuna promessa di risultati. Durante l'installazione, tutto viene adattato alla vostra attività, ai vostri orari e al vostro link per le recensioni Google. Abbonamento addebitato automaticamente ogni mese su carta tramite Stripe.",
     faqEyebrow: "Domande frequenti",
     faqH2: "Semplice, <span class=\"serif\">senza sorprese.</span>",
@@ -3698,7 +4123,7 @@
     faqA11: "Riceve un riepilogo automatico — ogni mattina o il lunedì, a scelta — con gli appuntamenti presi e i clienti da richiamare.",
     exEyebrow: "Esempi per attività",
     exH2: "Cliccate sulla vostra attività, <span class=\"serif\">confrontate le offerte.</span>",
-    exHeadP: "16 attività coperte, situazioni illustrative, nessun cliente reale: scegliete la vostra, poi confrontate le tre offerte.",
+    exHeadP: "16 attività coperte, situazioni illustrative, nessun cliente reale: scegliete la vostra, poi confrontate le quattro offerte.",
     exLabel1: "1 · La vostra attività",
     grp1: "Auto e artigianato",
     grp2: "Salute e forma",
@@ -3721,9 +4146,10 @@
     bizAvocat: "Avvocato / notaio",
     bizFiduciaire: "Fiduciaria / contabile",
     exLabel2: "2 · L'offerta da confrontare",
-    offTab1: "Offerta 1 · 190 CHF/mese",
-    offTab2: "Offerta 2 · 590 CHF/mese",
-    offTab3: "Offerta 3 · 790 CHF/mese",
+    offTab1: "Offerta 1 · 290 CHF/mese",
+    offTab2: "Offerta 2 · 290 CHF/mese",
+    offTab3: "Offerta 3 · 490 CHF/mese",
+    offTab4: "Offerta 4 · 790 CHF/mese",
     demoEyebrow: "Demo gratuita · 15 minuti",
     demoH2: "Guardate cosa perdete <span class=\"serif\">oggi.</span>",
     demoP: "Compilate il modulo: prepara un'e-mail pronta da inviare. Niente viene inviato automaticamente — la rileggete voi, poi la inviate dalla vostra casella e-mail.",
@@ -3769,9 +4195,10 @@
   var SELECT_IT = {
     offre: [
       "Non lo so ancora — consigliatemi",
-      "Offerta 1 — Recensioni Google (790 CHF + 190 CHF/mese)",
-      "Offerta 2 — Clienti senza perdite (1'990 CHF + 590 CHF/mese)",
-      "Offerta 3 — Sistema completo (2'990 CHF + 790 CHF/mese)"
+      "Offerta 1 — Recensioni Google (690 CHF + 290 CHF/mese)",
+      "Offerta 2 — Solo WhatsApp (690 CHF + 290 CHF/mese)",
+      "Offerta 3 — Clienti senza perdite (990 CHF + 490 CHF/mese)",
+      "Offerta 4 — Sistema completo Premium (1'990 CHF + 790 CHF/mese)"
     ],
     site: [
       "Ho già un sito",
@@ -3853,18 +4280,23 @@
   var DEMO_OFFERS_IT = {
     1: {
       name: "Offerta 1 · Recensioni Google",
-      price: "190 CHF",
-      summary: "<b>Offerta 1 — Recensioni Google (190 CHF/mese).</b> Solo la reputazione: richiesta di recensione, un unico sollecito gentile, risposte alle recensioni e un rapporto semplice, l'assistenza con presa in carico entro 4 ore lavorative e 100 messaggi inclusi al mese (oltre: 0,10 CHF per messaggio aggiuntivo, fatturati mensilmente). Nessuna risposta automatica alle richieste e nessuna prenotazione — è l'offerta 2."
+      price: "290 CHF",
+      summary: "<b>Offerta 1 — Recensioni Google (290 CHF/mese).</b> Solo la reputazione: richiesta di recensione, un unico sollecito gentile, risposte alle recensioni e un rapporto semplice, l'assistenza con presa in carico entro 4 ore lavorative e 100 messaggi inclusi al mese (oltre: 0,10 CHF per messaggio aggiuntivo, fatturati mensilmente). Nessuna risposta automatica alle richieste e nessuna prenotazione — è l'offerta 2."
     },
     2: {
-      name: "Offerta 2 · Clienti senza perdite",
-      price: "590 CHF",
-      summary: "<b>Offerta 2 — Clienti senza perdite (590 CHF/mese).</b> Tutta l'offerta 1, più le risposte automatiche immediate 24 ore su 24 e 7 giorni su 7 su WhatsApp (Messenger e Instagram inclusi), la prenotazione online collegata alla vostra agenda, i promemoria degli appuntamenti, l'assistenza con presa in carico entro 4 ore lavorative e 500 messaggi inclusi al mese (oltre: 0,10 CHF per messaggio aggiuntivo, fatturati mensilmente)."
+      name: "Offerta 2 · Solo WhatsApp",
+      price: "290 CHF",
+      summary: "<b>Offerta 2 — Solo WhatsApp (290 CHF/mese).</b> Solo l'assistente: risposte automatiche immediate 24 ore su 24 e 7 giorni su 7 su WhatsApp (Messenger e Instagram inclusi), prenotazione online collegata alla vostra agenda, promemoria degli appuntamenti, riepilogo automatico, l'assistenza con presa in carico entro 4 ore lavorative e 500 messaggi inclusi al mese (oltre: 0,10 CHF per messaggio aggiuntivo, fatturati mensilmente). Senza le recensioni Google — le due insieme sono l'offerta 3."
     },
     3: {
-      name: "Offerta 3 · Sistema completo",
+      name: "Offerta 3 · Clienti senza perdite",
+      price: "490 CHF",
+      summary: "<b>Offerta 3 — Clienti senza perdite (490 CHF/mese).</b> Le offerte 1 e 2 riunite: recensioni Google complete e assistente WhatsApp completo — risposte automatiche, prenotazione online, promemoria, riepilogo automatico — l'assistenza con presa in carico entro 4 ore lavorative e 500 messaggi inclusi al mese (oltre: 0,10 CHF per messaggio aggiuntivo, fatturati mensilmente)."
+    },
+    4: {
+      name: "Offerta 4 · Sistema completo Premium",
       price: "790 CHF",
-      summary: "<b>Offerta 3 — Sistema completo (790 CHF/mese).</b> Tutta l'offerta 2, più il sollecito dei preventivi, la riattivazione dei vecchi clienti, il rapporto dettagliato, l'assistenza con presa in carico entro 4 ore lavorative e 1'500 messaggi inclusi al mese (oltre: 0,10 CHF per messaggio aggiuntivo, fatturati mensilmente)."
+      summary: "<b>Offerta 4 — Sistema completo Premium (790 CHF/mese).</b> Tutta l'offerta 3, più il sollecito dei preventivi, la riattivazione dei vecchi clienti, 2 sedi incluse, l'attivazione express entro 24 ore lavorative, l'assistenza prioritaria con presa in carico entro 1 ora lavorativa, il bilancio trimestrale personalizzato e 1'500 messaggi inclusi al mese (oltre: 0,10 CHF per messaggio aggiuntivo, fatturati mensilmente)."
     }
   };
   function stripeStepIT(offer){
@@ -4006,13 +4438,14 @@
     return [demande, reponse, canaux, rdv, rappel, avis, rapport, stripeStepIT(2)];
   }
   var OFFER_WHEN_IT = [
-    "Offerta 1 · Recensioni Google — 190 CHF/mese",
-    "Offerta 2 · Clienti senza perdite — 590 CHF/mese",
-    "Offerta 3 · Sistema completo — 790 CHF/mese"
+    "Offerta 1 · Recensioni Google — 290 CHF/mese",
+    "Offerta 2 · Solo WhatsApp — 290 CHF/mese",
+    "Offerta 3 · Clienti senza perdite — 490 CHF/mese",
+    "Offerta 4 · Sistema completo Premium — 790 CHF/mese"
   ];
 
   /* ---------- Examples by trade, Italian ---------- */
-  var EXAMPLES_IT = {
+    var EXAMPLES_IT = {
     garage: { label: "Garage / officina", offers: [
       {
         title: "Dopo la manutenzione, la recensione si chiede da sola.",
@@ -4025,6 +4458,12 @@
         body: "«Freni da cambiare, un posto questa settimana?» arriva su WhatsApp. Risposta immediata, due orari proposti — martedì alle 9:00 o mercoledì alle 14:00 — e l'appuntamento entra nel vostro calendario.",
         body2: "Promemoria automatico il giorno prima, sollecito se il cliente non risponde, poi richiesta di recensione dopo la riparazione.",
         result: "<b>Cosa cambia:</b> il cliente è prenotato prima ancora che apriate, invece di scrivere all'officina successiva."
+      },
+      {
+        title: "Domenica alle 21:00, una richiesta per i freni viene gestita.",
+        body: "«Freni da cambiare, un posto questa settimana?» arriva su WhatsApp. Risposta immediata, due orari proposti — martedì alle 9:00 o mercoledì alle 14:00 — e l'appuntamento entra nel vostro calendario.",
+        body2: "Promemoria automatico il giorno prima, sollecito se il cliente non risponde, poi richiesta di recensione dopo la riparazione.",
+        result: "<b>Cosa cambia:</b> i due sistemi lavorano insieme — ogni richiesta è gestita subito, e ogni appuntamento concluso alimenta la vostra scheda Google."
       },
       {
         title: "Preventivi frizione e manutenzioni dimenticate vengono sollecitati.",
@@ -4047,6 +4486,12 @@
         result: "<b>Cosa cambia:</b> la segreteria arriva al mattino con un appuntamento già fissato, non una casella di messaggi da smistare."
       },
       {
+        title: "Un dolore segnalato la sera trova un appuntamento.",
+        body: "Alle 20:30, una paziente scrive tramite il sito. Risposta immediata, alcune domande semplici per preparare la visita, poi gli orari di urgenza del giorno dopo secondo le vostre regole — senza alcun consiglio medico.",
+        body2: "Conferma, promemoria il giorno prima per limitare le dimenticanze e un sollecito gentile se non conferma.",
+        result: "<b>Cosa cambia:</b> i due sistemi lavorano insieme — ogni richiesta è gestita subito, e ogni appuntamento concluso alimenta la vostra scheda Google."
+      },
+      {
         title: "I controlli annuali non cadono più nel dimenticatoio.",
         body: "I pazienti che non si vedono da 12 mesi ricevono un invito per il loro controllo. Un piano di trattamento rimasto senza risposta viene sollecitato cortesemente, con la possibilità di fare domande.",
         body2: "Rapporto dettagliato ogni mese: richieste, appuntamenti, solleciti e recensioni.",
@@ -4065,6 +4510,12 @@
         body: "«Acqua sotto il lavello, potete passare?» Il sistema risponde subito, chiede l'indirizzo e il grado di urgenza, poi propone un passaggio secondo le vostre disponibilità.",
         body2: "Conferma e promemoria prima dell'intervento, sollecito se il cliente tace, richiesta di recensione una volta fatto il lavoro.",
         result: "<b>Cosa cambia:</b> voi siete in cantiere e la richiesta viene presa in carico, invece di scivolare da un altro."
+      },
+      {
+        title: "Una perdita di sabato, risposta prima del concorrente.",
+        body: "«Acqua sotto il lavello, potete passare?» Il sistema risponde subito, chiede l'indirizzo e il grado di urgenza, poi propone un passaggio secondo le vostre disponibilità.",
+        body2: "Conferma e promemoria prima dell'intervento, sollecito se il cliente tace, richiesta di recensione una volta fatto il lavoro.",
+        result: "<b>Cosa cambia:</b> i due sistemi lavorano insieme — ogni richiesta è gestita subito, e ogni appuntamento concluso alimenta la vostra scheda Google."
       },
       {
         title: "Preventivi di ristrutturazione sollecitati, manutenzioni ricordate.",
@@ -4087,6 +4538,12 @@
         result: "<b>Cosa cambia:</b> il potenziale cliente visita da voi, invece di passare all'annuncio successivo."
       },
       {
+        title: "Una richiesta di visita alle 22:00 riceve degli orari.",
+        body: "Un potenziale cliente scrive la sera per un annuncio. Risposta immediata, alcune domande semplici, poi orari di visita inseriti direttamente nell'agenda dell'agente.",
+        body2: "Promemoria prima della visita, sollecito se il potenziale cliente non risponde più, richiesta di recensione dopo la transazione.",
+        result: "<b>Cosa cambia:</b> i due sistemi lavorano insieme — ogni richiesta è gestita subito, e ogni appuntamento concluso alimenta la vostra scheda Google."
+      },
+      {
         title: "Venditori esitanti e vecchi contatti vengono seguiti.",
         body: "Una stima inviata senza seguito viene sollecitata al ritmo giusto. I vostri vecchi clienti ricevono un aggiornamento sul loro quartiere o una novità che può interessarli.",
         body2: "Rapporto dettagliato: richieste, visite, solleciti e recensioni, mese dopo mese.",
@@ -4105,6 +4562,12 @@
         body: "«Fate il balayage sui capelli lunghi?» Risposta immediata, due domande su lunghezza e storia del colore, poi gli orari abbastanza lunghi per la prestazione — non un buco di 30 minuti.",
         body2: "Conferma, promemoria il giorno prima con le indicazioni utili, sollecito se esita, richiesta di recensione dopo l'appuntamento.",
         result: "<b>Lato agenda:</b> la prestazione giusta, nell'orario giusto, prenotata senza interrompere il vostro lavoro in salone."
+      },
+      {
+        title: "Martedì alle 20:00, una richiesta di balayage viene inquadrata.",
+        body: "«Fate il balayage sui capelli lunghi?» Risposta immediata, due domande su lunghezza e storia del colore, poi gli orari abbastanza lunghi per la prestazione — non un buco di 30 minuti.",
+        body2: "Conferma, promemoria il giorno prima con le indicazioni utili, sollecito se esita, richiesta di recensione dopo l'appuntamento.",
+        result: "<b>Cosa cambia:</b> i due sistemi lavorano insieme — ogni richiesta è gestita subito, e ogni appuntamento concluso alimenta la vostra scheda Google."
       },
       {
         title: "Le radici di 10 settimane non si dimenticano più.",
@@ -4127,6 +4590,12 @@
         result: "<b>In sala:</b> meno tavoli bloccati per clienti fantasma, meno richieste da gestire durante il servizio."
       },
       {
+        title: "Venerdì alle 17:00, un tavolo per sei per sabato viene gestito.",
+        body: "«Un tavolo per sei sabato sera?» Il sistema risponde subito, verifica le vostre regole di prenotazione, propone gli orari ancora liberi e annota le allergie segnalate.",
+        body2: "Conferma immediata, promemoria il giorno stesso per limitare i no-show, sollecito se il cliente non conferma.",
+        result: "<b>Cosa cambia:</b> i due sistemi lavorano insieme — ogni richiesta è gestita subito, e ogni appuntamento concluso alimenta la vostra scheda Google."
+      },
+      {
         title: "Menu di stagione e banchetti fanno tornare i clienti abituali.",
         body: "I vostri vecchi clienti ricevono il nuovo menu o il menu delle feste prima di tutti. Una richiesta di banchetto rimasta senza risposta viene sollecitata cortesemente, con le date ancora libere.",
         body2: "Il rapporto mensile distingue prenotazioni, solleciti e recensioni, per sapere cosa riempie davvero la sala.",
@@ -4145,6 +4614,12 @@
         body: "Risposta immediata, domande semplici per preparare la seduta — prescrizione o no, prima consultazione o seguito — senza alcuna diagnosi a distanza.",
         body2: "Appuntamento inserito in agenda, promemoria con i documenti da portare, sollecito gentile se il paziente non conferma.",
         result: "<b>Al mattino:</b> aprite l'agenda e la prima seduta è già organizzata."
+      },
+      {
+        title: "La sera, una richiesta per il mal di schiena trova il suo appuntamento.",
+        body: "Risposta immediata, domande semplici per preparare la seduta — prescrizione o no, prima consultazione o seguito — senza alcuna diagnosi a distanza.",
+        body2: "Appuntamento inserito in agenda, promemoria con i documenti da portare, sollecito gentile se il paziente non conferma.",
+        result: "<b>Cosa cambia:</b> i due sistemi lavorano insieme — ogni richiesta è gestita subito, e ogni appuntamento concluso alimenta la vostra scheda Google."
       },
       {
         title: "I percorsi interrotti riprendono il filo.",
@@ -4167,6 +4642,12 @@
         result: "<b>Per lo studio:</b> primi appuntamenti preparati, invece di messaggi vaghi da smistare al mattino."
       },
       {
+        title: "Una prima richiesta la sera viene qualificata, non consigliata.",
+        body: "Il sistema risponde subito, raccoglie il tipo di bisogno e l'urgenza, poi propone un primo incontro — senza mai dare consigli legali automatici.",
+        body2: "Conferma con l'elenco dei documenti da preparare, promemoria prima dell'incontro, sollecito se la persona non risponde più.",
+        result: "<b>Cosa cambia:</b> i due sistemi lavorano insieme — ogni richiesta è gestita subito, e ogni appuntamento concluso alimenta la vostra scheda Google."
+      },
+      {
         title: "Documenti mancanti e scadenze vengono seguiti.",
         body: "Una pratica in attesa di documenti viene sollecitata al ritmo definito insieme. I vostri vecchi clienti ricevono un promemoria utile quando una scadenza si avvicina, secondo le vostre regole.",
         body2: "Il rapporto segue richieste, appuntamenti e solleciti, senza esporre il contenuto delle pratiche.",
@@ -4185,6 +4666,12 @@
         body: "Risposta immediata e domande di inquadramento: dimensioni dell'azienda, IVA, numero di salari, software attuale. Poi un incontro di scoperta nella vostra agenda.",
         body2: "Promemoria con i documenti da preparare, sollecito se il potenziale cliente tace, richiesta di recensione dopo la prima chiusura.",
         result: "<b>Il giorno dopo:</b> ricevete un potenziale cliente già inquadrato, non un semplice «le vostre tariffe?»."
+      },
+      {
+        title: "Una PMI chiede un preventivo di contabilità alle 21:00.",
+        body: "Risposta immediata e domande di inquadramento: dimensioni dell'azienda, IVA, numero di salari, software attuale. Poi un incontro di scoperta nella vostra agenda.",
+        body2: "Promemoria con i documenti da preparare, sollecito se il potenziale cliente tace, richiesta di recensione dopo la prima chiusura.",
+        result: "<b>Cosa cambia:</b> i due sistemi lavorano insieme — ogni richiesta è gestita subito, e ogni appuntamento concluso alimenta la vostra scheda Google."
       },
       {
         title: "Documenti mancanti sollecitati prima delle scadenze.",
@@ -4207,6 +4694,12 @@
         result: "<b>Per le vostre squadre:</b> richieste complete e datate, invece di richieste vaghe tra un cantiere e l'altro."
       },
       {
+        title: "Una pulizia di fine locazione urgente viene inquadrata in un minuto.",
+        body: "«Pulizia 3 locali prima del 30, possibile?» Il sistema chiede superficie, data di riconsegna e accesso, poi propone un appuntamento di sopralluogo o di intervento secondo le vostre regole.",
+        body2: "Conferma, promemoria prima del passaggio, sollecito se il cliente non risponde più.",
+        result: "<b>Cosa cambia:</b> i due sistemi lavorano insieme — ogni richiesta è gestita subito, e ogni appuntamento concluso alimenta la vostra scheda Google."
+      },
+      {
         title: "L'occasionale diventa regolare.",
         body: "Un preventivo senza risposta viene sollecitato dopo 3, poi 7 giorni. I vostri clienti di una sola pulizia ricevono una proposta di manutenzione regolare e il promemoria vetri prima della primavera.",
         body2: "Il rapporto distingue richieste, interventi, solleciti e recensioni.",
@@ -4225,6 +4718,12 @@
         body: "Volume approssimativo, piani, ascensore, distanza: le domande giuste partono immediatamente, poi viene proposto un appuntamento per il sopralluogo di stima.",
         body2: "Conferma, promemoria prima del sopralluogo, sollecito se il potenziale cliente sta ancora confrontando.",
         result: "<b>Il lunedì:</b> stime già pianificate e documentate, non un mucchio di richieste incomplete."
+      },
+      {
+        title: "Una richiesta del sabato viene qualificata subito.",
+        body: "Volume approssimativo, piani, ascensore, distanza: le domande giuste partono immediatamente, poi viene proposto un appuntamento per il sopralluogo di stima.",
+        body2: "Conferma, promemoria prima del sopralluogo, sollecito se il potenziale cliente sta ancora confrontando.",
+        result: "<b>Cosa cambia:</b> i due sistemi lavorano insieme — ogni richiesta è gestita subito, e ogni appuntamento concluso alimenta la vostra scheda Google."
       },
       {
         title: "I preventivi senza risposta vengono sollecitati prima che le date si riempiano.",
@@ -4247,6 +4746,12 @@
         result: "<b>Sul campo:</b> visitate giardini già documentati, invece di inseguire le informazioni."
       },
       {
+        title: "Una richiesta di potatura riceve le domande giuste.",
+        body: "Risposta immediata, richiesta di foto e superficie, poi un appuntamento di sopralluogo secondo i vostri giri — senza promettere un prezzo prima di aver visto.",
+        body2: "Conferma, promemoria prima del sopralluogo, sollecito se il cliente non risponde più, recensione dopo il lavoro.",
+        result: "<b>Cosa cambia:</b> i due sistemi lavorano insieme — ogni richiesta è gestita subito, e ogni appuntamento concluso alimenta la vostra scheda Google."
+      },
+      {
         title: "Primavera e autunno, i vostri clienti vengono ricordati in tempo.",
         body: "Potatura, scarificazione, preparazione invernale: gli inviti partono al momento giusto della stagione. Un preventivo di sistemazione senza seguito viene sollecitato cortesemente.",
         body2: "Il rapporto segue richieste, sopralluoghi, solleciti e recensioni, stagione dopo stagione.",
@@ -4265,6 +4770,12 @@
         body: "Il sistema risponde immediatamente, raccoglie il tipo di impianto e il grado di urgenza secondo le vostre regole, poi propone un orario di intervento.",
         body2: "Conferma, promemoria prima del passaggio, sollecito se il cliente non conferma, richiesta di recensione dopo la riparazione.",
         result: "<b>Per il servizio di reperibilità:</b> urgenze qualificate e pianificate, invece di richieste perse durante la notte."
+      },
+      {
+        title: "Guasto al riscaldamento una sera d'inverno, gestito senza attesa.",
+        body: "Il sistema risponde immediatamente, raccoglie il tipo di impianto e il grado di urgenza secondo le vostre regole, poi propone un orario di intervento.",
+        body2: "Conferma, promemoria prima del passaggio, sollecito se il cliente non conferma, richiesta di recensione dopo la riparazione.",
+        result: "<b>Cosa cambia:</b> i due sistemi lavorano insieme — ogni richiesta è gestita subito, e ogni appuntamento concluso alimenta la vostra scheda Google."
       },
       {
         title: "Manutenzioni annuali e preventivi si sollecitano da soli.",
@@ -4287,6 +4798,12 @@
         result: "<b>Al mattino:</b> una consultazione già prenotata e preparata, invece di un messaggio angosciato scoperto tardi."
       },
       {
+        title: "La sera, un proprietario preoccupato viene orientato, non diagnosticato.",
+        body: "Risposta immediata, domande semplici per preparare la consultazione, poi un appuntamento il giorno dopo — o l'orientamento verso il servizio di urgenza secondo le regole che avete fissato.",
+        body2: "Conferma, promemoria con il libretto di vaccinazione da portare, sollecito se l'appuntamento non viene confermato.",
+        result: "<b>Cosa cambia:</b> i due sistemi lavorano insieme — ogni richiesta è gestita subito, e ogni appuntamento concluso alimenta la vostra scheda Google."
+      },
+      {
         title: "Vaccini e controlli non passano più inosservati.",
         body: "Promemoria di vaccinazione, antiparassitari, bilancio senior: ogni animale viene ricordato alla sua scadenza, a nome del suo proprietario.",
         body2: "Il rapporto segue richieste, appuntamenti, promemoria inviati e recensioni ricevute.",
@@ -4307,6 +4824,12 @@
         result: "<b>In negozio:</b> appuntamenti prenotati fuori orario, senza interrompere una prova in corso."
       },
       {
+        title: "Un esame della vista prenotato dal divano, alle 21:00.",
+        body: "Risposta immediata, domande semplici — primo paio, rinnovo, lenti — poi gli orari di esame o di prova nella vostra agenda.",
+        body2: "Conferma, promemoria il giorno prima, sollecito se il cliente esita, richiesta di recensione dopo la consegna.",
+        result: "<b>Cosa cambia:</b> i due sistemi lavorano insieme — ogni richiesta è gestita subito, e ogni appuntamento concluso alimenta la vostra scheda Google."
+      },
+      {
         title: "Rinnovi e lenti ricordati al momento giusto.",
         body: "Due anni dopo l'acquisto, il cliente riceve un invito al controllo e al rinnovo. I portatori di lenti vengono ricordati prima che la loro scorta finisca.",
         body2: "Un preventivo per lenti rimasto senza seguito viene sollecitato, e il rapporto segue tutto.",
@@ -4325,6 +4848,12 @@
         body: "«Posso provare domani?» Risposta immediata, due domande su obiettivo e livello, poi un orario di prova inserito nel piano del coach.",
         body2: "Promemoria con cosa portare, sollecito se il potenziale cliente non conferma, richiesta di recensione dopo la prova.",
         result: "<b>Conversione:</b> la motivazione della sera diventa un appuntamento, prima che svanisca."
+      },
+      {
+        title: "Una seduta di prova prenotata alle 21:00, per il giorno dopo.",
+        body: "«Posso provare domani?» Risposta immediata, due domande su obiettivo e livello, poi un orario di prova inserito nel piano del coach.",
+        body2: "Promemoria con cosa portare, sollecito se il potenziale cliente non conferma, richiesta di recensione dopo la prova.",
+        result: "<b>Cosa cambia:</b> i due sistemi lavorano insieme — ogni richiesta è gestita subito, e ogni appuntamento concluso alimenta la vostra scheda Google."
       },
       {
         title: "Membri inattivi e abbonamenti in scadenza vengono sollecitati.",
