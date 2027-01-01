@@ -661,7 +661,7 @@
             <li data-i18n="o2li5"><b>Vous reprenez la main à tout moment</b> — dès que vous répondez vous-même, le système se met en pause</li>
             <li data-i18n="o2li6"><b>Réservation en ligne</b> connectée à votre agenda</li>
             <li data-i18n="o2li7"><b>Rappels automatiques de rendez-vous</b> — moins d’oublis et d’annulations de dernière minute</li>
-            <li data-i18n="o2li8"><b>300 messages inclus</b> par mois — au-delà, 0,10&nbsp;CHF par message supplémentaire, facturés mensuellement</li>
+            <li data-i18n="o2li8"><b>500 messages inclus</b> par mois — au-delà, 0,10&nbsp;CHF par message supplémentaire, facturés mensuellement</li>
             <li data-i18n="o2li9"><b>Support</b> — prise en charge sous 4 heures ouvrées</li>
       <li data-i18n="o2li10"><b>Récapitulatif automatique</b> de vos rendez-vous et demandes de rappel (chaque matin ou le lundi, au choix)</li>
           </ul>
@@ -684,7 +684,7 @@
             <li data-i18n="o3li2"><b>Relances devis automatiques</b> après 3 et 7 jours</li>
             <li data-i18n="o3li3"><b>Réactivation des anciens clients</b>&nbsp;: retours, offres saisonnières</li>
             <li data-i18n="o3li4"><b>Rapport mensuel détaillé</b>&nbsp;: demandes, rendez-vous, devis relancés, avis</li>
-            <li data-i18n="o3li5"><b>800 messages inclus</b> par mois — au-delà, 0,10&nbsp;CHF par message supplémentaire, facturés mensuellement</li>
+            <li data-i18n="o3li5"><b>1 500 messages inclus</b> par mois — au-delà, 0,10&nbsp;CHF par message supplémentaire, facturés mensuellement</li>
             <li data-i18n="o3li6"><b>Support</b> — prise en charge sous 4 heures ouvrées</li>
       <li data-i18n="o3li7"><b>Récapitulatif automatique</b> de vos rendez-vous et demandes de rappel (chaque matin ou le lundi, au choix)</li>
           </ul>
@@ -1214,12 +1214,12 @@
     2: {
       name: "Offre 2 · Clients sans perte",
       price: "590 CHF",
-      summary: "<b>Offre 2 — Clients sans perte (590 CHF/mois).</b> Toute l’offre 1, plus les réponses automatiques immédiates 24 h/24 et 7 j/7 sur WhatsApp (Messenger et Instagram inclus), la réservation en ligne connectée à votre agenda, les rappels de rendez-vous, le support avec prise en charge sous 4 heures ouvrées et 300 messages inclus par mois (au-delà : 0,10 CHF par message supplémentaire, facturés mensuellement)."
+      summary: "<b>Offre 2 — Clients sans perte (590 CHF/mois).</b> Toute l’offre 1, plus les réponses automatiques immédiates 24 h/24 et 7 j/7 sur WhatsApp (Messenger et Instagram inclus), la réservation en ligne connectée à votre agenda, les rappels de rendez-vous, le support avec prise en charge sous 4 heures ouvrées et 500 messages inclus par mois (au-delà : 0,10 CHF par message supplémentaire, facturés mensuellement)."
     },
     3: {
       name: "Offre 3 · Système complet",
       price: "790 CHF",
-      summary: "<b>Offre 3 — Système complet (790 CHF/mois).</b> Toute l’offre 2, plus la relance des devis, la réactivation des anciens clients, le rapport détaillé, le support avec prise en charge sous 4 heures ouvrées et 800 messages inclus par mois (au-delà : 0,10 CHF par message supplémentaire, facturés mensuellement)."
+      summary: "<b>Offre 3 — Système complet (790 CHF/mois).</b> Toute l’offre 2, plus la relance des devis, la réactivation des anciens clients, le rapport détaillé, le support avec prise en charge sous 4 heures ouvrées et 1 500 messages inclus par mois (au-delà : 0,10 CHF par message supplémentaire, facturés mensuellement)."
     }
   };
   function reportVisual(rows){
@@ -1257,10 +1257,10 @@
     var canaux = {
       min: "En continu · WhatsApp, Messenger et Instagram",
       title: "Tous vos canaux écrits répondent tout de suite",
-      text: "WhatsApp, Messenger ou Instagram : où que le client écrive, le chatbot répond immédiatement, 24 h/24 et 7 j/7, dans votre ton — 300 messages inclus par mois avec l’offre 2, au-delà 0,10 CHF par message supplémentaire.",
+      text: "WhatsApp, Messenger ou Instagram : où que le client écrive, le chatbot répond immédiatement, 24 h/24 et 7 j/7, dans votre ton — 500 messages inclus par mois avec l’offre 2, au-delà 0,10 CHF par message supplémentaire.",
       visual: '<div class="msg in">Bonjour, vous êtes ouverts samedi ?<span class="time">WhatsApp · question fréquente</span></div>' +
               '<div class="msg out">Bonjour, oui, samedi de 9 h à 17 h. Souhaitez-vous réserver un créneau ?<span class="time">Réponse automatique · immédiate</span></div>' +
-              '<div class="rdv-card"><div class="tick" aria-hidden="true">✓</div><div><b>WhatsApp, Messenger et Instagram couverts</b><span>300 messages inclus par mois · réponses 24 h/24 et 7 j/7</span></div></div>'
+              '<div class="rdv-card"><div class="tick" aria-hidden="true">✓</div><div><b>WhatsApp, Messenger et Instagram couverts</b><span>500 messages inclus par mois · réponses 24 h/24 et 7 j/7</span></div></div>'
     };
     var rdv = {
       min: "21 h 03 · Rendez-vous confirmé",
@@ -2018,7 +2018,7 @@
     o2li5: "<b>You can take over at any time</b> — as soon as you reply yourself, the system pauses",
     o2li6: "<b>Online booking</b> connected to your diary",
     o2li7: "<b>Automatic appointment reminders</b> — fewer no-shows and last-minute cancellations",
-    o2li8: "<b>300 messages included</b> per month — beyond that, 0.10 CHF per extra message, billed monthly",
+    o2li8: "<b>500 messages included</b> per month — beyond that, 0.10 CHF per extra message, billed monthly",
     o2li9: "<b>Support</b> — handled within 4 business hours",
     o2li10: "<b>Automatic summary</b> of your bookings and callback requests (every morning or on Mondays — your choice)",
     o2note: "<b>Best if</b> Your customers write in the evening, at weekends or while you work — and every enquiry counts.",
@@ -2032,7 +2032,7 @@
     o3li2: "<b>Automatic quote follow-ups</b> after 3 and 7 days",
     o3li3: "<b>Reactivation of past customers</b>: return visits, seasonal offers",
     o3li4: "<b>Detailed monthly report</b>: enquiries, appointments, quotes followed up, reviews",
-    o3li5: "<b>800 messages included</b> per month — beyond that, 0.10 CHF per extra message, billed monthly",
+    o3li5: "<b>1,500 messages included</b> per month — beyond that, 0.10 CHF per extra message, billed monthly",
     o3li6: "<b>Support</b> — handled within 4 business hours",
     o3li7: "<b>Automatic summary</b> of your bookings and callback requests (every morning or on Mondays — your choice)",
     o3note: "<b>Best if</b> You send a lot of quotes, or have a customer base to bring back.",
@@ -2264,12 +2264,12 @@
     2: {
       name: "Plan 2 · No Lost Customers",
       price: "590 CHF",
-      summary: "<b>Plan 2 — No Lost Customers (590 CHF/month).</b> Everything in plan 1, plus instant automatic replies 24/7 on WhatsApp (Messenger and Instagram included), online booking connected to your diary, appointment reminders, support handled within 4 business hours and 300 messages included per month (beyond that: 0.10 CHF per extra message, billed monthly)."
+      summary: "<b>Plan 2 — No Lost Customers (590 CHF/month).</b> Everything in plan 1, plus instant automatic replies 24/7 on WhatsApp (Messenger and Instagram included), online booking connected to your diary, appointment reminders, support handled within 4 business hours and 500 messages included per month (beyond that: 0.10 CHF per extra message, billed monthly)."
     },
     3: {
       name: "Plan 3 · Complete System",
       price: "790 CHF",
-      summary: "<b>Plan 3 — Complete System (790 CHF/month).</b> Everything in plan 2, plus quote follow-ups, reactivation of past customers, a detailed report, support handled within 4 business hours and 800 messages included per month (beyond that: 0.10 CHF per extra message, billed monthly)."
+      summary: "<b>Plan 3 — Complete System (790 CHF/month).</b> Everything in plan 2, plus quote follow-ups, reactivation of past customers, a detailed report, support handled within 4 business hours and 1,500 messages included per month (beyond that: 0.10 CHF per extra message, billed monthly)."
     }
   };
   function stripeStepEN(offer){
@@ -2301,10 +2301,10 @@
     var canaux = {
       min: "Around the clock · WhatsApp, Messenger and Instagram",
       title: "All your written channels reply right away",
-      text: "WhatsApp, Messenger or Instagram: wherever the customer writes, the chatbot replies immediately, 24/7, in your tone — 300 messages included per month with plan 2, beyond that 0.10 CHF per extra message.",
+      text: "WhatsApp, Messenger or Instagram: wherever the customer writes, the chatbot replies immediately, 24/7, in your tone — 500 messages included per month with plan 2, beyond that 0.10 CHF per extra message.",
       visual: '<div class="msg in">Hi, are you open on Saturday?<span class="time">WhatsApp · common question</span></div>' +
               '<div class="msg out">Hi, yes, Saturday from 9:00 AM to 5:00 PM. Would you like to book a slot?<span class="time">Automatic reply · instant</span></div>' +
-              '<div class="rdv-card"><div class="tick" aria-hidden="true">✓</div><div><b>WhatsApp, Messenger and Instagram covered</b><span>300 messages included per month · replies 24/7</span></div></div>'
+              '<div class="rdv-card"><div class="tick" aria-hidden="true">✓</div><div><b>WhatsApp, Messenger and Instagram covered</b><span>500 messages included per month · replies 24/7</span></div></div>'
     };
     var rdv = {
       min: "9:03 PM · Appointment confirmed",
@@ -2815,7 +2815,7 @@
     o2li5: "<b>Sie übernehmen jederzeit</b> — sobald Sie selbst antworten, pausiert das System",
     o2li6: "<b>Online-Buchung</b>, mit Ihrer Agenda verbunden",
     o2li7: "<b>Automatische Terminerinnerungen</b> — weniger vergessene Termine und Absagen in letzter Minute",
-    o2li8: "<b>300 Nachrichten inklusive</b> pro Monat — darüber hinaus 0,10 CHF pro zusätzlicher Nachricht, monatlich abgerechnet",
+    o2li8: "<b>500 Nachrichten inklusive</b> pro Monat — darüber hinaus 0,10 CHF pro zusätzlicher Nachricht, monatlich abgerechnet",
     o2li9: "<b>Support</b> — Bearbeitung innerhalb von 4 Arbeitsstunden",
     o2li10: "<b>Automatische Übersicht</b> Ihrer Termine und Rückrufwünsche (jeden Morgen oder montags — nach Wahl)",
     o2note: "<b>Ideal, wenn</b> Ihre Kunden abends, am Wochenende oder während Ihrer Arbeit schreiben — und jede Anfrage zählt.",
@@ -2829,7 +2829,7 @@
     o3li2: "<b>Automatische Nachfassung von Offerten</b> nach 3 und 7 Tagen",
     o3li3: "<b>Reaktivierung früherer Kunden</b>: Rückkehr, saisonale Angebote",
     o3li4: "<b>Detaillierter Monatsbericht</b>: Anfragen, Termine, nachgefasste Offerten, Bewertungen",
-    o3li5: "<b>800 Nachrichten inklusive</b> pro Monat — darüber hinaus 0,10 CHF pro zusätzlicher Nachricht, monatlich abgerechnet",
+    o3li5: "<b>1'500 Nachrichten inklusive</b> pro Monat — darüber hinaus 0,10 CHF pro zusätzlicher Nachricht, monatlich abgerechnet",
     o3li6: "<b>Support</b> — Bearbeitung innerhalb von 4 Arbeitsstunden",
     o3li7: "<b>Automatische Übersicht</b> Ihrer Termine und Rückrufwünsche (jeden Morgen oder montags — nach Wahl)",
     o3note: "<b>Ideal, wenn</b> Sie viele Offerten senden oder einen Kundenstamm haben, den Sie zurückholen möchten.",
@@ -3061,12 +3061,12 @@
     2: {
       name: "Angebot 2 · Keine Kunden verlieren",
       price: "590 CHF",
-      summary: "<b>Angebot 2 — Keine Kunden verlieren (590 CHF/Monat).</b> Alles aus Angebot 1, plus sofortige automatische Antworten rund um die Uhr per WhatsApp (Messenger und Instagram inklusive), Online-Buchung mit Ihrer Agenda verbunden, Terminerinnerungen, Support mit Bearbeitung innerhalb von 4 Arbeitsstunden und 300 Nachrichten pro Monat inklusive (darüber hinaus: 0,10 CHF pro zusätzlicher Nachricht, monatlich abgerechnet)."
+      summary: "<b>Angebot 2 — Keine Kunden verlieren (590 CHF/Monat).</b> Alles aus Angebot 1, plus sofortige automatische Antworten rund um die Uhr per WhatsApp (Messenger und Instagram inklusive), Online-Buchung mit Ihrer Agenda verbunden, Terminerinnerungen, Support mit Bearbeitung innerhalb von 4 Arbeitsstunden und 500 Nachrichten pro Monat inklusive (darüber hinaus: 0,10 CHF pro zusätzlicher Nachricht, monatlich abgerechnet)."
     },
     3: {
       name: "Angebot 3 · Komplettsystem",
       price: "790 CHF",
-      summary: "<b>Angebot 3 — Komplettsystem (790 CHF/Monat).</b> Alles aus Angebot 2, plus Nachfassung von Offerten, Reaktivierung früherer Kunden, detaillierter Bericht, Support mit Bearbeitung innerhalb von 4 Arbeitsstunden und 800 Nachrichten pro Monat inklusive (darüber hinaus: 0,10 CHF pro zusätzlicher Nachricht, monatlich abgerechnet)."
+      summary: "<b>Angebot 3 — Komplettsystem (790 CHF/Monat).</b> Alles aus Angebot 2, plus Nachfassung von Offerten, Reaktivierung früherer Kunden, detaillierter Bericht, Support mit Bearbeitung innerhalb von 4 Arbeitsstunden und 1'500 Nachrichten pro Monat inklusive (darüber hinaus: 0,10 CHF pro zusätzlicher Nachricht, monatlich abgerechnet)."
     }
   };
   function stripeStepDE(offer){
@@ -3098,10 +3098,10 @@
     var canaux = {
       min: "Rund um die Uhr · WhatsApp, Messenger und Instagram",
       title: "Alle Ihre schriftlichen Kanäle antworten sofort",
-      text: "WhatsApp, Messenger oder Instagram: Wo auch immer der Kunde schreibt, der Chatbot antwortet sofort, rund um die Uhr, in Ihrem Ton — 300 Nachrichten pro Monat mit Angebot 2 inklusive, darüber hinaus 0,10 CHF pro zusätzlicher Nachricht.",
+      text: "WhatsApp, Messenger oder Instagram: Wo auch immer der Kunde schreibt, der Chatbot antwortet sofort, rund um die Uhr, in Ihrem Ton — 500 Nachrichten pro Monat mit Angebot 2 inklusive, darüber hinaus 0,10 CHF pro zusätzlicher Nachricht.",
       visual: '<div class="msg in">Guten Tag, sind Sie am Samstag geöffnet?<span class="time">WhatsApp · häufige Frage</span></div>' +
               '<div class="msg out">Guten Tag, ja, samstags von 9:00 bis 17:00 Uhr. Möchten Sie einen Termin reservieren?<span class="time">Automatische Antwort · sofort</span></div>' +
-              '<div class="rdv-card"><div class="tick" aria-hidden="true">✓</div><div><b>WhatsApp, Messenger und Instagram abgedeckt</b><span>300 Nachrichten pro Monat inklusive · Antworten rund um die Uhr</span></div></div>'
+              '<div class="rdv-card"><div class="tick" aria-hidden="true">✓</div><div><b>WhatsApp, Messenger und Instagram abgedeckt</b><span>500 Nachrichten pro Monat inklusive · Antworten rund um die Uhr</span></div></div>'
     };
     var rdv = {
       min: "21:03 Uhr · Termin bestätigt",
@@ -3613,7 +3613,7 @@
     o2li5: "<b>Riprendete la mano in qualsiasi momento</b> — appena rispondete voi, il sistema si mette in pausa",
     o2li6: "<b>Prenotazione online</b> collegata alla vostra agenda",
     o2li7: "<b>Promemoria automatici degli appuntamenti</b> — meno dimenticanze e annullamenti all'ultimo minuto",
-    o2li8: "<b>300 messaggi inclusi</b> al mese — oltre, 0,10 CHF per messaggio aggiuntivo, fatturati mensilmente",
+    o2li8: "<b>500 messaggi inclusi</b> al mese — oltre, 0,10 CHF per messaggio aggiuntivo, fatturati mensilmente",
     o2li9: "<b>Assistenza</b> — presa in carico entro 4 ore lavorative",
     o2li10: "<b>Riepilogo automatico</b> di appuntamenti e richieste di richiamata (ogni mattina o il lunedì, a scelta)",
     o2note: "<b>Ideale se</b> i vostri clienti vi scrivono la sera, nel fine settimana o mentre lavorate — e ogni richiesta conta.",
@@ -3627,7 +3627,7 @@
     o3li2: "<b>Solleciti automatici dei preventivi</b> dopo 3 e 7 giorni",
     o3li3: "<b>Riattivazione dei vecchi clienti</b>: ritorni, offerte stagionali",
     o3li4: "<b>Rapporto mensile dettagliato</b>: richieste, appuntamenti, preventivi sollecitati, recensioni",
-    o3li5: "<b>800 messaggi inclusi</b> al mese — oltre, 0,10 CHF per messaggio aggiuntivo, fatturati mensilmente",
+    o3li5: "<b>1'500 messaggi inclusi</b> al mese — oltre, 0,10 CHF per messaggio aggiuntivo, fatturati mensilmente",
     o3li6: "<b>Assistenza</b> — presa in carico entro 4 ore lavorative",
     o3li7: "<b>Riepilogo automatico</b> di appuntamenti e richieste di richiamata (ogni mattina o il lunedì, a scelta)",
     o3note: "<b>Ideale se</b> inviate molti preventivi o avete una clientela da far tornare.",
@@ -3859,12 +3859,12 @@
     2: {
       name: "Offerta 2 · Clienti senza perdite",
       price: "590 CHF",
-      summary: "<b>Offerta 2 — Clienti senza perdite (590 CHF/mese).</b> Tutta l'offerta 1, più le risposte automatiche immediate 24 ore su 24 e 7 giorni su 7 su WhatsApp (Messenger e Instagram inclusi), la prenotazione online collegata alla vostra agenda, i promemoria degli appuntamenti, l'assistenza con presa in carico entro 4 ore lavorative e 300 messaggi inclusi al mese (oltre: 0,10 CHF per messaggio aggiuntivo, fatturati mensilmente)."
+      summary: "<b>Offerta 2 — Clienti senza perdite (590 CHF/mese).</b> Tutta l'offerta 1, più le risposte automatiche immediate 24 ore su 24 e 7 giorni su 7 su WhatsApp (Messenger e Instagram inclusi), la prenotazione online collegata alla vostra agenda, i promemoria degli appuntamenti, l'assistenza con presa in carico entro 4 ore lavorative e 500 messaggi inclusi al mese (oltre: 0,10 CHF per messaggio aggiuntivo, fatturati mensilmente)."
     },
     3: {
       name: "Offerta 3 · Sistema completo",
       price: "790 CHF",
-      summary: "<b>Offerta 3 — Sistema completo (790 CHF/mese).</b> Tutta l'offerta 2, più il sollecito dei preventivi, la riattivazione dei vecchi clienti, il rapporto dettagliato, l'assistenza con presa in carico entro 4 ore lavorative e 800 messaggi inclusi al mese (oltre: 0,10 CHF per messaggio aggiuntivo, fatturati mensilmente)."
+      summary: "<b>Offerta 3 — Sistema completo (790 CHF/mese).</b> Tutta l'offerta 2, più il sollecito dei preventivi, la riattivazione dei vecchi clienti, il rapporto dettagliato, l'assistenza con presa in carico entro 4 ore lavorative e 1'500 messaggi inclusi al mese (oltre: 0,10 CHF per messaggio aggiuntivo, fatturati mensilmente)."
     }
   };
   function stripeStepIT(offer){
@@ -3896,10 +3896,10 @@
     var canaux = {
       min: "In continuo · WhatsApp, Messenger e Instagram",
       title: "Tutti i vostri canali scritti rispondono subito",
-      text: "WhatsApp, Messenger o Instagram: ovunque il cliente scriva, il chatbot risponde immediatamente, 24 ore su 24 e 7 giorni su 7, nel vostro tono — 300 messaggi inclusi al mese con l'offerta 2, oltre 0,10 CHF per messaggio aggiuntivo.",
+      text: "WhatsApp, Messenger o Instagram: ovunque il cliente scriva, il chatbot risponde immediatamente, 24 ore su 24 e 7 giorni su 7, nel vostro tono — 500 messaggi inclusi al mese con l'offerta 2, oltre 0,10 CHF per messaggio aggiuntivo.",
       visual: '<div class="msg in">Buongiorno, siete aperti sabato?<span class="time">WhatsApp · domanda frequente</span></div>' +
               '<div class="msg out">Buongiorno, sì, sabato dalle 9:00 alle 17:00. Desiderate prenotare un appuntamento?<span class="time">Risposta automatica · immediata</span></div>' +
-              '<div class="rdv-card"><div class="tick" aria-hidden="true">✓</div><div><b>WhatsApp, Messenger e Instagram coperti</b><span>300 messaggi inclusi al mese · risposte 24 ore su 24, 7 giorni su 7</span></div></div>'
+              '<div class="rdv-card"><div class="tick" aria-hidden="true">✓</div><div><b>WhatsApp, Messenger e Instagram coperti</b><span>500 messaggi inclusi al mese · risposte 24 ore su 24, 7 giorni su 7</span></div></div>'
     };
     var rdv = {
       min: "21:03 · Appuntamento confermato",
